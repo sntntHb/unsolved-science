@@ -12,7 +12,8 @@
   "references": [
     "https://arxiv.org/abs/2011.10700",
     "https://doi.org/10.48550/arxiv.2011.10700",
-    "https://github.com/sntntHb/form-20619-haridis-arrangements"
+    "https://github.com/sntntHb/form-20619-haridis-arrangements",
+    "https://doi.org/10.5281/zenodo.24702977"
   ],
   "artifact_file": "artifacts/sntnthb-haridis-arrangements/SOLUTION.md",
   "proof_file": "artifacts/sntnthb-haridis-arrangements/FORM20619Arrangements.lean"

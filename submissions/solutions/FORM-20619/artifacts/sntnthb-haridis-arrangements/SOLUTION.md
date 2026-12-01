@@ -3,6 +3,7 @@
 - **Problem ID**: `FORM-20619`
 - **Source**: Alexandros Haridis (MIT), *"Some Open Problems Regarding the Number of Lines and Slopes in Arrangements that Determine Shapes"*, [`arXiv:2011.10700`](https://arxiv.org/abs/2011.10700) ([`doi:10.48550/arxiv.2011.10700`](https://doi.org/10.48550/arxiv.2011.10700)).
 - **Standalone Repository**: [`sntntHb/form-20619-haridis-arrangements`](https://github.com/sntntHb/form-20619-haridis-arrangements)
+- **Zenodo Archive (`v1.0.0`)**: [`doi:10.5281/zenodo.24702977`](https://doi.org/10.5281/zenodo.24702977)
 - **Background & Attribution (including open PR `#2910`)**:
   - Open PR **`#2910`** (`albertojrigail`, currently open at filing time) formalizes Conjecture 1, Problem 1, Problem 2, and Section 4 linear-space classification over `ℝ²` using Lean 4.36.0 + Mathlib (`Form20619.lean`).
   - **What this independent contribution adds**:
