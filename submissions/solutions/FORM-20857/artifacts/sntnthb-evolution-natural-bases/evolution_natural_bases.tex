@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Natural bases of non-perfect evolution algebras:\\
+a block-orthogonal description, a finiteness dichotomy,\\
+rigid examples, and exact finite-field counts}
+\author{Keito Takeyama}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We address Question~14 of Kaygorodov, Mart\'{\i}n Gonz\'alez and Viruel
+(\emph{Evolution algebras: a survey of results and a list of open problems},
+arXiv:2610.22248), which asks to describe the natural bases of non-perfect
+evolution algebras, to decide when there are finitely many of them, and to find
+algebras with infinitely many natural bases but a finite automorphism group.
+For a non-degenerate evolution algebra $A$ with natural basis
+$e_1,\dots,e_n$ we prove: (1) a basis is natural if and only if each vector is
+supported in one collinearity class of the squares $e_i^2$ and vectors in the
+same class are orthogonal for an explicit diagonal form; (2) over every infinite
+field, of any characteristic, the number of natural bases up to permutation and
+scaling is either exactly $1$ (when the squares are pairwise non-collinear) or
+infinite; (3) explicit algebras $A_2$ and $A_n$ ($n\ge 3$) over every field with
+infinitely many natural bases over infinite fields, with $|\mathrm{Aut}(A_2)|\le 2$
+and $\mathrm{Aut}(A_n)$ trivial; (4) exact counting identities over finite
+fields relating natural bases to orthogonal groups, in odd and even
+characteristic. Theorems (1)--(4), apart from the multi-block product formula
+of Corollary~\ref{cor:product}, are formalized in Lean~4 with no external
+imports and only the standard axioms \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}; the product formula is proved on paper and checked by an
+independent computation.
+\end{abstract}
+
+\section{Setting and prior work}
+An evolution algebra over a field $K$ is a commutative algebra with a basis
+$e_1,\dots,e_n$ such that $e_ie_j=0$ for $i\neq j$; such a basis is called
+\emph{natural}. Writing $e_i^2=\sum_k a_{ik}e_k$, the product is
+$xy=\sum_i x_iy_i\,e_i^2$. The algebra is \emph{non-degenerate} if $e_i^2\neq 0$
+for all $i$ and \emph{perfect} if $A^2=A$.
+
+For perfect algebras the natural basis is unique up to permutation and scaling.
+Boudi, Cabrera Casado and Siles Molina (arXiv:2006.14460, Publ.\ Mat.\ 2022)
+characterized the natural bases of arbitrary evolution algebras in terms of
+ideals and orthogonal families, and introduced property (2LI). The survey
+arXiv:2610.22248 lists, as Question~14, the problems of describing all natural
+bases of non-perfect algebras up to permutation and scaling, characterizing when
+there are finitely many, and constructing algebras with infinitely many natural
+bases and finite automorphism group. Our results build directly on the work of
+Boudi--Cabrera Casado--Siles Molina and give explicit, coordinate-level answers.
+
+\section{Block-orthogonal description}
+Call $i\sim j$ (collinear) if $e_i^2=c\,e_j^2$ for some $c\neq 0$. Fix a
+representative $r$ of each class $C$ and weights $w_i\neq0$ with
+$e_i^2=w_ie_r^2$ for $i\in C$. Define the diagonal form
+$b_C(x,y)=\sum_{i\in C}w_ix_iy_i$.
+
+\begin{theorem}[Theorem 1]\label{thm:block}
+Let $A$ be non-degenerate and $f_1,\dots,f_n$ a basis. Then $(f_p)$ is natural
+if and only if (a) each $f_p$ is supported in a single collinearity class, and
+(b) $b_C(f_p,f_q)=0$ whenever $p\ne q$ and $f_p,f_q$ are supported in the same
+class $C$.
+\end{theorem}
+\begin{proof}[Sketch]
+If $f_p$ had nonzero coordinates in two non-collinear classes, expanding
+$e_i$ in the basis $(f_q)$ and multiplying by $f_p$ forces $e_i^2$ and $e_j^2$ to
+be proportional, a contradiction. For $f_p,f_q$ in the same class,
+$f_pf_q=b_C(f_p,f_q)e_r^2$, and products across different classes vanish.
+\end{proof}
+
+\section{Finiteness dichotomy}
+\begin{theorem}[Theorem 2]
+Let $A$ be non-degenerate over an infinite field $K$ (any characteristic).
+Then $A$ has finitely many natural bases up to permutation and scaling if and
+only if the squares $e_i^2$ are pairwise non-collinear, in which case the
+natural basis is unique.
+\end{theorem}
+\begin{proof}[Sketch]
+Uniqueness follows from Theorem~\ref{thm:block}. If $e_i^2=\gamma e_j^2$ with
+$i\ne j$, the vectors $u_t=e_j+te_i$, $v_t=t\gamma e_j-e_i$ together with the
+remaining $e_k$ form a natural basis whenever $1+\gamma t^2\neq0$; at most two
+values of $t$ are excluded, and distinct $t$ give inequivalent bases, so any
+finite list misses one.
+\end{proof}
+
+\section{Rigid examples}
+Let $A_2$ be defined by $e_1^2=e_2^2=e_1$, and for $n\ge3$ let $A_n$ be defined
+by $e_1^2=e_2^2=e_1$, $e_3^2=e_1+e_2+e_3$, $e_i^2=e_{i-1}+e_i$ ($i\ge4$).
+Both are non-degenerate and non-perfect.
+\begin{theorem}[Theorem 3]
+Over every infinite field $A_2$ and $A_n$ have infinitely many natural bases.
+Over every field every automorphism of $A_2$ fixes $e_1$ and sends $e_2$ to
+$\pm e_2$, and every automorphism of $A_n$ ($n\ge3$) is the identity.
+\end{theorem}
+This answers the third part of Question~14: infinitely many natural bases with
+$|\mathrm{Aut}|\le2$ ($=1$ in characteristic $2$), and even with trivial
+automorphism group. A characteristic-zero two-dimensional example with
+$|\mathrm{Aut}|=2$ was given independently in the unsolved-science submission
+\#2287 (Brean0, 2026), which leaves the first two parts of Question~14 open;
+Theorem~3 extends that part to every field.
+
+\section{Finite fields}
+For a diagonal form $a=(a_1,\dots,a_d)$ over $\mathbb{F}_q$ let $OB(a)$ be the
+set of orthogonal bases up to permutation and scaling, $O_{\mathrm{self}}(a)$ the
+set of ordered frames with $b(f_p,f_q)=a_p\delta_{pq}$ (an orthogonal group
+torsor), and $O_{\mathrm{unit}}(a)$ the frames with $b(f_p,f_q)=\delta_{pq}$.
+\begin{theorem}[Theorem 4]
+If $q$ is odd and all $a_i\ne0$, then $2\cdot d!\cdot|OB(a)|=|O_{\mathrm{self}}(a)|$.
+If $q$ is even, then $d!\cdot|OB(a)|=|O_{\mathrm{unit}}(a)|$.
+\end{theorem}
+\begin{proof}[Sketch]
+In odd characteristic every orthogonal basis rescales uniquely up to sign to a
+frame with norms in $\{1,\nu\}$ ($\nu$ a fixed non-square). Counting such frames
+in two ways---by Gram diagonal (there are $2^{d-1}$ admissible diagonals, each
+fiber in bijection with $O_{\mathrm{self}}(a)$ via an isometry built from
+two-variable representations and Witt reflections) and by equivalence class
+(fibers of size $d!\,2^d$)---gives the identity. In even characteristic squaring
+is a bijection, so every orthogonal basis normalizes uniquely to a unit frame,
+and fibers have size $d!$.
+\end{proof}
+
+\begin{corollary}[multi-block product formula]\label{cor:product}
+Over a finite field, the number of natural bases of a non-degenerate evolution
+algebra up to permutation and scaling equals $\prod_C|OB(b_C)|$, the product
+over collinearity classes.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{thm:block} a natural basis is the union over classes $C$ of
+families supported in $C$ that are $b_C$-orthogonal; by a dimension count each
+class receives exactly $|C|$ vectors, which form a $b_C$-orthogonal basis of the
+coordinate space of $C$. Equivalence classes correspond bijectively to tuples of
+equivalence classes of block orthogonal bases.
+\end{proof}
+\begin{remark}
+Corollary~\ref{cor:product} is not formalized in Lean; it is verified
+computationally in \texttt{verify\_all.py} on several algebras over
+$\mathbb{F}_2,\mathbb{F}_3,\mathbb{F}_4,\mathbb{F}_5$.
+\end{remark}
+
+\section{Verification}
+The Lean file \texttt{EvolutionNaturalBases.lean} (Lean 4.36.0, no imports)
+proves Theorems 1--4 and bundles them as
+\texttt{EvolutionNaturalBases.main\_question14\_resolution}, whose axiom
+report is \texttt{[propext, Classical.choice, Quot.sound]}. The script
+\texttt{verify\_all.py} independently checks the examples, the counting
+identities (including the classical closed forms for $|O(d,q)|$, $d\le4$), and
+the product formula.
+
+\begin{thebibliography}{9}
+\bibitem{KMV} I.~Kaygorodov, C.~Mart\'{\i}n Gonz\'alez, A.~Viruel,
+\emph{Evolution algebras: a survey of results and a list of open problems},
+arXiv:2610.22248 (2026).
+\bibitem{BCS} N.~Boudi, Y.~Cabrera Casado, M.~Siles Molina,
+\emph{Natural families in evolution algebras}, Publ.\ Mat.\ 66 (2022);
+arXiv:2006.14460.
+\bibitem{TV} J.~P.~Tian, P.~Vojt\v{e}chovsk\'y, \emph{Mathematical concepts of
+evolution algebras in non-Mendelian genetics}, Quasigroups Related Systems 14 (2006).
+\end{thebibliography}
+\end{document}

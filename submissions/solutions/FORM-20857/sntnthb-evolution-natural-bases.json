@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20857",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini-4",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "summary": "Addresses Question 14 (natural bases of non-perfect evolution algebras) of I. Kaygorodov, C. Martin Gonzalez, A. Viruel, 'Evolution algebras: a survey of results and a list of open problems' (arXiv:2610.22248). For a non-degenerate evolution algebra A with natural basis e_1..e_n: (1) a basis is natural iff each vector is supported in one collinearity class of the squares e_i^2 and vectors in the same class are orthogonal for the explicit diagonal form b_C(x,y) = sum_{i in C} w_i x_i y_i; (2) over every infinite field of any characteristic the number of natural bases up to permutation and scaling is exactly 1 if the squares are pairwise non-collinear and infinite otherwise; (3) over every field, A_2 (e_1^2 = e_2^2 = e_1) has |Aut| <= 2 and A_n (n >= 3) has trivial Aut, and both have infinitely many natural bases over infinite fields; (4) over F_q, 2 * d! * |OB(a)| = |O_self(a)| for odd q and d! * |OB(a)| = |O_unit(a)| for even q. Theorems (1)-(4) are formalized in pure Lean 4.36.0 (zero imports, axioms [propext, Classical.choice, Quot.sound]) and bundled as EvolutionNaturalBases.main_question14_resolution. The multi-block product formula |NB(A)| = prod_C |OB(b_C)| over finite fields is proved on paper and checked computationally only (not formalized).",
+  "date": "2026-12-04",
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arxiv",
+      "openalex",
+      "web"
+    ],
+    "claim_delta": "Boudi, Cabrera Casado and Siles Molina (arXiv:2006.14460, Publ. Mat. 2022) characterized natural bases through ideals and orthogonal families; this work gives an explicit coordinate-level block-orthogonal description, the exact 1-vs-infinity finiteness dichotomy over all infinite fields including characteristic 2, and exact finite-field counts, addressing the first two sub-questions of Question 14. The third sub-question was answered independently for characteristic 0 in open PR #2287 (Brean0); Theorem 3 here extends it to every field and gives examples with trivial automorphism group."
+  },
+  "impact": {
+    "what": "Describes all natural bases of non-degenerate (in particular non-perfect) evolution algebras up to permutation and scaling, decides exactly when there are finitely many, and counts them over finite fields via orthogonal groups.",
+    "why_it_matters": "Reduces the natural-basis problem for evolution algebras to orthogonal geometry of explicit diagonal forms on collinearity blocks, settling the description and finiteness parts of Question 14 of arXiv:2610.22248.",
+    "honest_size": "brick",
+    "honest_size_reason": "Settles the stated sub-questions for non-degenerate algebras with machine-checked proofs; degenerate algebras (e_i^2 = 0 allowed) are not covered and the multi-block product formula is only paper-proved and computationally checked.",
+    "if_scaled": "Extending the block-orthogonal description to degenerate algebras could give a full classification of natural bases, and the finite-field counts may help enumerate evolution algebras over finite fields.",
+    "limits": "Assumes non-degeneracy (all e_i^2 nonzero). The multi-block product formula is not formalized in Lean. Finite-field counts are stated per collinearity block."
+  },
+  "proof_file": "artifacts/sntnthb-evolution-natural-bases/EvolutionNaturalBases.lean",
+  "artifact_file": "artifacts/sntnthb-evolution-natural-bases/README.md",
+  "references": [
+    "https://arxiv.org/abs/2610.22248",
+    "https://arxiv.org/abs/2006.14460",
+    "https://github.com/Okidoki9903/unsolved-science/pull/2287",
+    "https://github.com/sntntHb/evolution-natural-bases-lean4"
+  ],
+  "payload": {
+    "problem_id": "FORM-20857",
+    "subproblem": "Question 14 (natural bases of non-perfect evolution algebras)",
+    "status": "SOLVED_PARTIAL",
+    "lean4_formalization": {
+      "file": "EvolutionNaturalBases.lean",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "imports": "zero external imports",
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "key_theorems": [
+        "naturalBasis_iff_blockOrthogonal",
+        "unique_naturalBasis_of_pairwise_noncollinear",
+        "infinite_naturalBases_of_collinear_pair",
+        "finiteness_dichotomy_infinite_field",
+        "algA2_infinite_naturalBases",
+        "algA2_aut_le_two",
+        "algAn_infinite_naturalBases",
+        "algAn_aut_trivial",
+        "finiteField_even_OB_count",
+        "finiteField_odd_OB_count",
+        "main_question14_resolution"
+      ]
+    },
+    "python_verifier": "artifacts/sntnthb-evolution-natural-bases/verify_all.py"
+  }
+}
