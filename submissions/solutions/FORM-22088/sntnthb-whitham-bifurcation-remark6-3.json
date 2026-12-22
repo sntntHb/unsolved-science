@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22088",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked analytic resolution of Remark 6.3 (rem:mu2) and the unconditional nondegeneracy hypothesis of Theorem 6.4 (thm:global_whit) from Mats Ehrnstrom and Erik Wahlen (2019), 'On Whitham's conjecture of a highest cusped wave for a nonlocal dispersive equation', Ann. Inst. H. Poincare C 36, 1603-1637 (arXiv:1602.05384). In Remark 6.3, Ehrnstrom and Wahlen noted that despite the explicit formula (6.8) for mu''(0) = mu_2(xi), they had not been able to establish its sign change analytically. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 6,257 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Headline theorem WhithamBifurcation.ehrnstrom_wahlen_remark_6_3 proves for the Whitham dispersion symbol m(xi) = sqrt(tanh(xi)/xi) that there exists a unique critical wavenumber xi_0 > 0 localized to 244/100 < xi_0 < 245/100 (xi_0 ~ 2.44404395, P_0 = 2*pi/xi_0 ~ 2.570815) such that mu_2(xi) < 0 on (0, xi_0), mu_2(xi_0) = 0, mu_2(xi) > 0 on (xi_0, infty), and mu_4(xi_0) > 0. Companion theorem WhithamBifurcation.global_bifurcation_nondegeneracy establishes mu_2(xi) != 0 or 0 < mu_4(xi) for every xi > 0, verifying the nondegeneracy hypothesis of Theorem 6.4 unconditionally for all finite periods P > 0.",
+  "proof_file": "artifacts/sntnthb-whitham-bifurcation-remark6-3/WhithamRemark63.lean",
+  "artifact_file": "artifacts/sntnthb-whitham-bifurcation-remark6-3/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1602.05384",
+    "https://github.com/sntntHb/whitham-bifurcation-remark6-3-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ehrnstrom Wahlen Remark 6.3 mu''(0) Whitham bifurcation",
+      "Whitham equation subcritical supercritical 2.444 proof",
+      "arXiv:1602.05384 Theorem 6.4 nondegeneracy mu_4"
+    ],
+    "claim_delta": "First complete analytic and machine-checked proof of Remark 6.3 (unique sign change of mu_2(xi) at xi_0 in (2.44, 2.45) with mu_4(xi_0) > 0) and unconditional nondegeneracy of Theorem 6.4 for all finite periods in Ehrnstrom-Wahlen (2019, arXiv:1602.05384), in 6,257 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Remark 6.3 and proves unconditional nondegeneracy in Theorem 6.4 of Ehrnstrom-Wahlen (2019, arXiv:1602.05384): establishes the unique subcritical-to-supercritical transition xi_0 in (2.44, 2.45) of mu_2(xi) and mu_4(xi_0) > 0 for the Whitham equation.",
+    "why_it_matters": "Closes the analytic bifurcation gap explicitly left open in Remark 6.3 of Ehrnstrom-Wahlen (2019), removing the numerical-verification caveat from the global bifurcation nondegeneracy hypothesis for all periodic Whitham waves.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs real analysis, tanh/sqrt bounds, rigorous monotonicity and root localization of mu_2(xi) on (0, infty), and positivity of the fourth-order coefficient mu_4(xi_0) > 0 in 6,257 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to fractional or capillary-gravity Whitham symbols m_alpha(xi), this certified analytic bifurcation framework could rigorously classify subcritical/supercritical transitions across general nonlocal water-wave models.",
+    "limits": "Settles Remark 6.3 and Theorem 6.4 nondegeneracy completely for the classical Whitham symbol m(xi) = sqrt(tanh(xi)/xi); Conjecture 1 (convexity and cusp constant) was separately resolved in 2018-2026 literature."
+  }
+}
