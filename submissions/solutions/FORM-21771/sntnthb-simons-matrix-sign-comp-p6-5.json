@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21771",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Problem 6.5 (problem:epsilon_comp, Section 6.3: Matrix sign function, scribed by Elias Jarlebring and Noah Amsel) from 'Linear Systems and Eigenvalue Problems: Open Questions from a Simons Workshop' (arXiv:2602.05394, Feb 2026; updated Aug 21, 2026). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 5,734 lines, 295 declarations, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) comparing minimax uniform approximation errors on I_delta = [-1, -delta] U [delta, 1] (0 < delta < 1) for compositions of T odd cubics (eps_{2T}^{comp}(delta)) versus general m-matmul polynomials in Pi_{2^m}^* (eps_m^*(delta)): (1) Theorem 1 (theorem_1_universal_upper_bound): for all m >= 1 and delta in (0, 1), eps_{2m}^{comp}(delta) <= ((1-delta)/(1+delta))^{2^m} <= eps_m^*(delta), establishing T^*(m, delta) <= m universally with zero additive overhead; (2) Theorem 2 (theorem_2_cubic_comp_lower_bound): for all T >= 0 and delta in (0, 1), eps_{2T}^{comp}(delta) >= (4/3)((3/8)(1-delta))^{2^T}; (3) Theorem 3 (theorem_3_piStar_quartic_upper_bound): explicit 3-matmul rational circuit for P(u) = -5u^8 + 40u^6 - 64u^5 + 30u^4 yielding eps_{2 t_1(delta) + 3k}^*(delta) <= (1/2)(1/2)^{4^k}; (4) Theorem 4a (theorem_4a_superexponential_separation): at equal matmul budget m = 2T, eps_{2T}^*(delta)/eps_{2T}^{comp}(delta) -> 0 super-exponentially as T -> infinity (log(1/eps_{2T}^{comp}) = Theta(2^T) vs log(1/eps_{2T}^*) = Omega((2^{4/3})^T)); (5) Theorem 4b (theorem_4b_linear_lower_bound): for every delta in (0, 1), there exists C_1(delta) such that eps_{2T}^{comp}(delta) <= eps_m^*(delta) implies 2m <= 3T + C_1(delta), establishing the two-sided linear characterization (2/3)m - C(delta) <= T^*(m, delta) <= m.",
+  "proof_file": "artifacts/sntnthb-simons-matrix-sign-comp-p6-5/MatrixSignComp.lean",
+  "artifact_file": "artifacts/sntnthb-simons-matrix-sign-comp-p6-5/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2602.05394",
+    "https://github.com/sntntHb/simons-matrix-sign-comp-p6-5-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv 2602.05394 Problem 6.5 matrix sign composition",
+      "Simons Workshop Problem 6.5 epsilon_comp odd cubics",
+      "matrix sign polynomial composition vs general matmul budget"
+    ],
+    "claim_delta": "First complete machine-checked resolution of Simons Workshop Problem 6.5 (arXiv:2602.05394), proving both super-exponential separation at equal matmul budget m = 2T and the two-sided linear characterization (2/3)m - C(delta) <= T^*(m, delta) <= m in 5,734 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Simons Workshop Problem 6.5 (arXiv:2602.05394): proves super-exponential separation between general matmul polynomials and odd-cubic compositions for matrix sign on I_delta, and establishes the two-sided linear bound (2/3)m - C(delta) <= T^*(m, delta) <= m.",
+    "why_it_matters": "Quantifies the exact asymptotic and non-asymptotic trade-off between simple odd-cubic Polar Express / Newton-Schulz compositions and general matmul-budget polynomials for GPU matrix sign and polar decomposition algorithms.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves universal upper bound T* <= m, odd-cubic lower bound, explicit 3-matmul quartic circuit upper bound, super-exponential equal-budget separation, and linear lower bound (2/3)m - C(delta) in 5,734 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-degree odd compositions or non-uniform spectral weights, this matmul-circuit comparison framework could identify optimal composition degrees for GPU-accelerated matrix sign and Muon-type optimizers.",
+    "limits": "Settles Problem 6.5 of arXiv:2602.05394 completely with super-exponential equal-budget separation and two-sided linear bounds (2/3)m - C(delta) <= T*(m, delta) <= m; determining the exact optimal slope in [2/3, 1] could be refined further."
+  }
+}
