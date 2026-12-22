@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21135",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked disproof of the Conjecture in Problem 4.4 (Section 4, A. Kowalska, p. 164) from M. Baran, L. Bialas-Ciez, R. Eggink, A. Kowalska, B. Nagy, and R. Pierzchala (2017), 'Selected open problems in polynomial approximation and potential theory', Dolomites Research Notes on Approximation (DRNA) 10, pp. 161-168 (DOI: 10.14658/PUPJ-DRNA-2017-Special_Issue-15), strictly disjoint from PR #2358 (Problem 5.3) and Problems 5.1-5.2. The conjecture asserts that for a subset of a singular algebraic curve having a singular point of the curve as an endpoint, the best tangential Markov exponent is a multiple of the multiplicity. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 5,877 lines, 467 declarations, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Headline theorem Form21135Problem44.disproof_problem_4_4_conjecture constructs the irreducible singular plane curve F(x, y) = x^4 + 4 x^2 y - y^3 = 0 and compact smoothly embedded arc K = gamma([0, 1]) with gamma(t) = (t^3 - 4t, t^4 - 4t^2), proving: (1) (0, 0) = gamma(0) is an endpoint of K and a singular triple point of A = {F=0} with multiplicity mu = 3 (and three smooth real branches at t = 0, 2, -2); (2) F is irreducible in C[z, w] and divides every Q in C[z, w] vanishing on K (so A_C = {F=0} is the smallest complex algebraic curve containing K); (3) the exact best tangential Markov exponent on K is l* = 2 (upper bound ||D_T P||_K <= 64 (deg P)^2 ||P||_K proved from scratch via Chebyshev extrema, IVT, EVT, and Rolle's theorem; matching lower bound via P_n(x, y) = T_n(1 + (2/3)x) with |D_T P_n(0, 0)| = (2/3)n^2); (4) l* = 2 is not a multiple of mu = 3.",
+  "proof_file": "artifacts/sntnthb-kowalska-tangential-markov-p4-4-disproof/Form21135Problem44.lean",
+  "artifact_file": "artifacts/sntnthb-kowalska-tangential-markov-p4-4-disproof/verify_all.py",
+  "references": [
+    "https://doi.org/10.14658/PUPJ-DRNA-2017-Special_Issue-15",
+    "https://github.com/sntntHb/kowalska-tangential-markov-p4-4-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kowalska Problem 4.4 multiple of the multiplicity Markov",
+      "tangential Markov inequality singular curve multiplicity",
+      "Baran Bialas-Ciez DRNA 2017 Problem 4.4 counterexample"
+    ],
+    "claim_delta": "First complete machine-checked disproof of the Conjecture in Problem 4.4 of Baran et al. (2017, A. Kowalska), constructing the irreducible curve x^4 + 4x^2 y - y^3 = 0 with triple point (0,0) (multiplicity mu = 3) as an endpoint of a smooth compact arc K having exact best tangential Markov exponent l* = 2, in 5,877 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves the Conjecture in Problem 4.4 of Baran et al. (2017, DRNA 10, p. 164): constructs an irreducible singular plane curve x^4 + 4x^2 y - y^3 = 0 with triple point (0,0) (mu = 3) as an endpoint of a smooth arc K whose exact best tangential Markov exponent is l* = 2.",
+    "why_it_matters": "Refutes the conjectured divisibility of the optimal tangential Markov exponent by the curve multiplicity at a singular endpoint, showing that smooth branches passing through a high-multiplicity self-intersection still keep the optimal exponent equal to 2.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Cauchy reals/complex numbers, IVT/EVT/Rolle/Markov inequality from scratch, C[z,w] irreducibility and minimal-curve minimality, mu = 3, and exact l* = 2 in 5,877 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to classify optimal tangential Markov exponents in terms of branch Puiseux exponents rather than ambient curve multiplicity, this framework could yield exact sharp exponents for all real algebraic curve arcs.",
+    "limits": "Settles the Conjecture in Problem 4.4 of Baran et al. (2017) completely in the negative via a triple-point self-intersection (mu = 3, l* = 2); characterizing when l* is a multiple of mu across all singular branches remains an open classification."
+  }
+}
