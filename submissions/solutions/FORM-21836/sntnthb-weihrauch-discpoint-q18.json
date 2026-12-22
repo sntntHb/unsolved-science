@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21836",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Question 18 (10th question environment) from Arno Pauly, 'An update on Weihrauch complexity, and some open questions' (arXiv:2008.11168, lines 209-213), originally posed by Hugo Nobrega and Arno Pauly ('Game characterizations and lower cones in the Weihrauch degrees', LMCS 15(3):11, 2019, Section 4.1): 'What is the Weihrauch degree of obtaining a point of discontinuity of a function from a Player I winning strategy in the Wadge game for it? Is DiscPoint computable?' Formalized in standalone pure Lean 4 (v4.36.0, Init-only, 1,372 lines, 12 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports): we construct two explicit total Baire-class-1 (at most 1 mind change) functions f_1, f_2 : N^N -> N^N (f1_baire1, f2_baire1) and a SINGLE computable Player I strategy tau : List (Option N) -> N in the (id, id)-Wadge game such that (1) tau wins the Wadge game for f_1 (tau_wins_f1); (2) tau wins the Wadge game for f_2 (tau_wins_f2); and (3) their exact discontinuity sets Disc(f_1) = {0^n 1 0^inf | n >= 1} (f1_discontinuous_iff) and Disc(f_2) = {0^n 2 0^inf | n >= 1} (f2_discontinuous_iff) are completely disjoint (disc_f1_f2_disjoint). Consequently, NO function (computable, continuous, or arbitrary set-theoretic) can extract even a discontinuity point (no_point_realizer, no_point_realizer_baire1) or Nobrega-Pauly discontinuity witness (no_witness_realizer, no_witness_realizer_baire1) from a Player I winning strategy alone, proving DiscPoint equiv_W top (unrealizable, and in particular not computable) even restricted to Baire-class-1 functions. We also formalize the sharp non-uniform contrast exists_discontinuity_in_eventuallyPass.",
+  "proof_file": "artifacts/sntnthb-weihrauch-discpoint-q18/DiscPointUnrealizable.lean",
+  "artifact_file": "artifacts/sntnthb-weihrauch-discpoint-q18/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2008.11168",
+    "https://arxiv.org/abs/1511.03693",
+    "https://github.com/sntntHb/weihrauch-discpoint-unrealizable-q18-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "DiscPoint Wadge game Weihrauch degree Pauly Nobrega",
+      "arXiv 2008.11168 Open Question 18 DiscPoint",
+      "discontinuity point from Player I winning strategy Wadge"
+    ],
+    "claim_delta": "First complete resolution of Nobrega-Pauly (2019) / Pauly (arXiv:2008.11168) Open Question 18 on DiscPoint, proving DiscPoint is unrealizable (Weihrauch degree top, not computable) even for Baire-class-1 functions via two explicit Baire-1 functions with disjoint discontinuity sets sharing a single computable Player I winning strategy, in 1,372 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Pauly (arXiv:2008.11168) Open Question 18 / Nobrega-Pauly (2019) on DiscPoint: proves DiscPoint has Weihrauch degree top (unrealizable, not computable) even for Baire-class-1 functions via two explicit functions sharing a single computable Player I winning strategy.",
+    "why_it_matters": "Settles a 7-year-old open question in Weihrauch complexity and computable analysis, revealing a sharp separation between non-uniform existence of discontinuity points (formalized via exists_discontinuity_in_eventuallyPass) and uniform strategy-only extraction.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the (id,id)-Wadge game, two explicit Baire-class-1 functions with disjoint discontinuity sets, their shared computable Player I winning strategy, unrealizability of DiscPoint, and non-uniform contrast in 1,372 lines of Lean 4.",
+    "if_scaled": "If extended to higher Baire-class Wadge games (eraser, backtrack, and tree games) or parameterized multi-valued inputs (f, sigma), this shared-strategy ambiguity method could clarify which game-theoretic witnesses allow uniform Weihrauch extraction.",
+    "limits": "Settles Open Question 18 completely as formulated in Nobrega-Pauly (2019) and Pauly (arXiv:2008.11168), where the input is a Player I winning strategy sigma alone; the parameterized variant receiving an explicit oracle name for f alongside sigma is a distinct problem."
+  }
+}
