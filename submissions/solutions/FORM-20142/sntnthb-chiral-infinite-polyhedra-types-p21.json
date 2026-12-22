@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20142",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 21 (p. 346) from Daniel Pellicer (2012), 'Developments and open problems on chiral polytopes', Ars Mathematica Contemporanea 5(2), pp. 333-354 (DOI: 10.26493/1855-3974.183.8a2), strictly disjoint from PR #3428 (Problem 10) and Problems 9, 13, and 24. Verbatim question: 'Determine all pairs {p, q} with p, q in {3, 4, ...} U {infty} for which there exist infinite chiral maps (polyhedra) with Schlafli type {p, q}.' Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 9,756 lines, 550 declarations, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Headline theorem PellicerProblem21.pellicer_problem_21 proves for all p, q in {3, 4, ...} U {infty} that an infinite chiral polyhedron of Schlafli type {p, q} exists if and only if an infinite chiral map of type {p, q} exists if and only if {p, q} is hyperbolic (1/p + 1/q < 1/2, with 1/infty = 0), excluding precisely the 8 spherical and Euclidean types {3,3}, {3,4}, {4,3}, {3,5}, {5,3}, {4,4}, {3,6}, {6,3}. Necessity rules out all 8 non-hyperbolic types (spherical types have finite universal covers; Euclidean types have no infinite chiral quotients). Sufficiency constructs explicit infinite chiral polyhedra (hence also maps) for every hyperbolic pair {p, q} via kernel-verified permutation representations, infinite families covering all p >= 18 and all {p, infty}/{infty, q}/{infty, infty}, and explicit small-order witnesses for all remaining hyperbolic pairs.",
+  "proof_file": "artifacts/sntnthb-chiral-infinite-polyhedra-types-p21/ChiralPolyhedraTypes.lean",
+  "artifact_file": "artifacts/sntnthb-chiral-infinite-polyhedra-types-p21/verify_all.py",
+  "references": [
+    "https://doi.org/10.26493/1855-3974.183.8a2",
+    "https://github.com/sntntHb/chiral-infinite-polyhedra-types-p21-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pellicer 2012 Problem 21 infinite chiral maps polyhedra",
+      "infinite chiral polyhedra Schlafli type hyperbolic",
+      "Developments and open problems on chiral polytopes P21"
+    ],
+    "claim_delta": "First complete machine-checked resolution of Pellicer (2012) Open Problem 21, proving that infinite chiral polyhedra and infinite chiral maps of Schlafli type {p, q} exist if and only if {p, q} is hyperbolic (1/p + 1/q < 1/2) for all p, q in {3, 4, ...} U {infty}, in 9,756 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Pellicer (2012) Open Problem 21 (AMC 5(2), p. 346): proves for all p, q in {3, 4, ...} U {infty} that infinite chiral polyhedra (and infinite chiral maps) of Schlafli type {p, q} exist iff {p, q} is hyperbolic (1/p + 1/q < 1/2).",
+    "why_it_matters": "Completes the classification of all Schlafli types supporting infinite chiral rank-3 polytopes and maps, unifying finite-index hyperbolic coverings, infinite-face/vertex-figure constructions, and spherical/Euclidean obstructions.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves both necessity (ruling out all 8 spherical and Euclidean types) and sufficiency for every hyperbolic pair {p, q} including infinite entries in 9,756 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-rank Schlafli symbols {p_1, ..., p_{n-1}} (rank >= 4), this permutation-representation and hyperbolic-cover framework could classify all Schlafli types of infinite chiral abstract polytopes.",
+    "limits": "Settles Pellicer (2012) Open Problem 21 completely for all rank-3 Schlafli types {p, q} with p, q in {3, 4, ...} U {infty}; higher-rank infinite chiral polytope classifications remain separate open problems."
+  }
+}
