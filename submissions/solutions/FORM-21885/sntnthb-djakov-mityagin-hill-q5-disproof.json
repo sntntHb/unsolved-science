@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21885",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked negative resolution of Question 5 (Eq. (9.5), label q2) from Plamen Djakov and Boris Mityagin (2012), 'Combinatorial Identities Related to Eigen-Function Decompositions of Hill operators: Open Questions', arXiv:1210.0835 (Integral Equations and Operator Theory 75(1), 7-12, 2013), strictly disjoint from PR #3819 (Question 6). Question 5 asks whether sum_{x in X_n^+(F_m)} |h(x)| <= C(V) |sum_{x in X_n^+(F_m)} h(x)| holds for almost all z in C^m, and asks for the structure of the exceptional set W = {z : C(z) = infinity}. Answer: NO for every m >= 3 (inequality (9.5) fails for almost all z in C^m). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 12,130 lines, 470 declarations, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Defining U_m = {z in C^m : z_{m-1} != 0, z_{m-2} != 0, not exists r >= 0, z_{m-2}^m = r z_{m-1}^{m-1}}, proves across 9 headline theorems: (1) question5_disproof_all_m_ge_3 & question5_no_finite_C: for every m >= 3 and every z in U_m, the ratio blows up superpolynomially (>= c_0 n^{-D} (1 + (Delta/4) n^{-2/m})^{n/2}), proved via exact DP equivalence, Frobenius lower bound, and DFT diagonalization with exact Sylvester perturbation cancellation DA - AD + wB = Lambda; (2) Um_subset_W, Um_is_open, Um_is_dense: U_m is open and dense in C^m and contained in W; (3) complement_in_hypersurface & complement_measure_zero: C^m \\ W lies inside {Im(z_{m-2}^m conj(z_{m-1})^{m-1}) = 0} and has 2m-dimensional Jordan/Lebesgue outer measure zero (explicit finite box cover of volume < eps); (4) positive_phase_not_in_W & m1_always_holds: C^m \\ W is nonempty (contains positive-phase locus z_k = alpha^{k+1} r_k with C(z) = 1), and for m = 1, W = empty and C(z) = 1 everywhere.",
+  "proof_file": "artifacts/sntnthb-djakov-mityagin-hill-q5-disproof/DjakovMityaginQ5.lean",
+  "artifact_file": "artifacts/sntnthb-djakov-mityagin-hill-q5-disproof/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1210.0835",
+    "https://github.com/sntntHb/djakov-mityagin-hill-q5-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Djakov Mityagin 1210.0835 Question 5 exceptional set W",
+      "Combinatorial Identities Hill operators Eq 9.5 almost all",
+      "Djakov Mityagin X_n^+ h(x) superpolynomial blowup"
+    ],
+    "claim_delta": "First complete machine-checked disproof of Djakov-Mityagin (arXiv:1210.0835) Question 5 for all m >= 3, proving superpolynomial blow-up on an open dense set U_m subset W whose complement has 2m-dimensional measure zero (while containing the nonempty positive-phase locus), in 12,130 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Djakov-Mityagin (arXiv:1210.0835) Question 5 for all m >= 3: proves Eq. (9.5) fails superpolynomially on an open dense set U_m subset W whose complement C^m \\ W has 2m-dimensional measure zero, while C(z)=1 on the positive-phase locus and for m=1.",
+    "why_it_matters": "Resolves the almost-everywhere cancellation question for Hill-operator trigonometric polynomial potentials of degree m >= 3, showing generic potentials suffer superpolynomial walk-sum cancellation rather than bounded ratio C(V).",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Cauchy reals/complex numbers, exact walk-DP equivalence, DFT diagonalization with Sylvester cancellation, superpolynomial blow-up, and explicit measure-zero box covers across 9 theorems in 12,130 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to sharp asymptotics along the measure-zero real hypersurface Im(z_{m-2}^m conj(z_{m-1})^{m-1}) = 0, this DFT-Sylvester framework could classify the exact boundary of W inside the exceptional locus.",
+    "limits": "Settles Question 5 of arXiv:1210.0835 completely for all m >= 3 (disproof almost everywhere + open dense U_m subset W + measure-zero complement + nonempty positive-phase locus); the boundary behavior on lower-dimensional slices of the hypersurface remains a fine refinement."
+  }
+}
