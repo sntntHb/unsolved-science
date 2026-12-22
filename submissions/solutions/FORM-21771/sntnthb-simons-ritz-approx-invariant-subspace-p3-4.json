@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21771",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Problem 3.4 (prob:ritz1, Section 3.3: Ritz values and approximate invariant subspaces) from 'Linear Systems and Eigenvalue Problems: Open Questions from a Simons Workshop' (arXiv:2602.05394, Feb 2026; updated Aug 2026). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 5,771 lines, concrete Cauchy reals R + sqrt + C + linear algebra + Gaussian elimination + Sylvester separation + Banach fixed-point algebraic Riccati theorem, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) for any A in C^{n x n} with d-dimensional invariant subspace V = col(V), complementary Schur block A_{22} = V_perp^H A V_perp, approximate invariant subspace V_hat = col(Q_1) with ||Q_1 - V||_2 <= tau < 1, and arbitrary buffer subspace W (col([Q_1, Q_2]) = V_hat + W): (1) Theorem A (SimonsRitz.problem3_4_numRange_separation): under numerical-range strip separation dist(W(A_{11}), W(A_{22})) >= delta > 0, delta_tilde = delta - 4||A||_2 tau > 0, and 8 sqrt(d) ||A||_2^2 tau < delta_tilde^2, H = Q^H A Q is explicitly similar (via Banach fixed-point Riccati solution) to a block upper-triangular matrix whose leading d x d block A_tilde_{11} satisfies ||A_tilde_{11} - A_{11}||_2 <= 2||A||_2 tau + 4 sqrt(d) ||A||_2^2 tau / delta_tilde, with every eigenvalue lifting to an exact Ritz value of Q^H A Q irrespective of W; (2) Scalar Corollary (SimonsRitz.problem3_4_scalar_ritz, d=1): exact Ritz value mu with |mu - lambda_1| <= 2||A||_2 tau + 4||A||_2^2 tau / delta_tilde; (3) Theorem B (SimonsRitz.problem3_4_spectral_separation): for diagonalizable A_{11}, weakens separation to dist(Lambda(A_{11}), W(A_{22})) >= delta > 0 with Bauer-Fike O(tau) Ritz approximation; (4) Theorem C (SimonsRitz.problem3_4_sharpness_counterexample): explicit 3x3 diagonalizable counterexample A(alpha) proving separation from W(A_{22}) cannot be weakened to eigenvalue separation from Lambda(A_{22}) (Omega(sqrt(s)) error vs O(s)).",
+  "proof_file": "artifacts/sntnthb-simons-ritz-approx-invariant-subspace-p3-4/RitzApproxInvariantSubspace.lean",
+  "artifact_file": "artifacts/sntnthb-simons-ritz-approx-invariant-subspace-p3-4/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2602.05394",
+    "https://github.com/sntntHb/simons-ritz-approx-invariant-subspace-p3-4-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv 2602.05394 Problem 3.4 Ritz approximate invariant",
+      "Simons Workshop Problem 3.4 Ritz values buffer subspace",
+      "approximate invariant subspace Ritz values arbitrary buffer"
+    ],
+    "claim_delta": "First complete machine-checked resolution of Simons Workshop Problem 3.4 (arXiv:2602.05394), establishing buffer-independent O(tau) Ritz-value accuracy under numerical-range separation (Theorem A), spectral-to-numerical-range separation for diagonalizable A_{11} (Theorem B), and a sharp 3x3 counterexample ruling out eigenvalue-only separation (Theorem C) in 5,771 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Simons Workshop Problem 3.4 (arXiv:2602.05394): proves O(tau) buffer-independent Ritz-value approximation under numerical-range separation (general & diagonalizable A_{11}) via algebraic Riccati fixed points, and proves sharpness via a 3x3 Omega(sqrt(s)) counterexample.",
+    "why_it_matters": "Provides exact, buffer-independent local convergence conditions for restarted Rayleigh-Ritz and Krylov methods (such as implicitly restarted Arnoldi) on non-Hermitian matrices, showing precisely why separation from the complementary numerical range W(A_{22}) is both sufficient and sharp.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Cauchy reals, complex linear algebra, Gaussian elimination, Sylvester bounds, Banach Riccati fixed points, Theorems A, A-scalar, B, and sharp 3x3 counterexample C in 5,771 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to generalized eigenvalue problems A x = lambda B x or structured block-Krylov restarts, this Riccati-based block-triangularization framework could yield explicit buffer-independent convergence rates for non-Hermitian eigensolvers.",
+    "limits": "Settles Problem 3.4 of arXiv:2602.05394 completely with sufficient conditions (Theorems A and B) and a sharp necessity counterexample (Theorem C); optimal numerical constants in the Riccati threshold could potentially be sharpened further."
+  }
+}
