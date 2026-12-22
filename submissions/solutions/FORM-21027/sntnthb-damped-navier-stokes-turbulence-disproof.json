@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21027",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked disproof of the Appendix C open question (2 Gr <= Re) and complete structural resolution of the beta = F^{3/2} turbulence paradoxes in D. Chamorro and O. Jarrin (2025), 'A study on turbulence and open problems for a damped Navier-Stokes equation', J. Elliptic Parabol. Equ. (arXiv:2304.03134). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,544 lines, all 10 main theorems depending strictly on [propext, Classical.choice, Quot.sound], zero external imports, including an explicit non-vacuity inhabitant concreteDampedNS_Q over a self-contained rational field Q). From the paper's own energy inequality (eqs. (2.1), (6.2), (7.1)), Cauchy-Schwarz and Young's inequality yield the unconditional bound beta * U <= F (energy_implies_beta_U_le_F). Consequently: (1) under beta = nu / ell0^2 (Appendix C), Re <= Gr unconditionally, so for every nonzero force F > 0 we have Re < 2 Gr, refuting the Appendix C hypothesis 2 Gr <= Re (damping2_2Gr_le_Re_impossible); (2) under beta = F^{3/2} (eq. (3.5)), F * U^2 <= 1, so F >= 1 forces U <= 1, contradicting the standing hypothesis U > 1 (damping1_U_gt_one_impossible) and refuting Lemma 1 / Section 5 / Section 6 / Lemma 2 claims F <= U for F > 1 (damping1_lemma1_false); and (3) Plancherel bounds for stationary band-limited damped Stokes solutions refute uniform Kolmogorov K41 lower and upper bounds (stokes_lower_bound_fails_high_Re, stokes_damping1_lower_bound_fails, stokes_damping1_upper_bound_fails).",
+  "proof_file": "artifacts/sntnthb-damped-navier-stokes-turbulence-disproof/DampedNavierStokesDisproof.lean",
+  "artifact_file": "artifacts/sntnthb-damped-navier-stokes-turbulence-disproof/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2304.03134",
+    "https://github.com/sntntHb/damped-navier-stokes-turbulence-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Chamorro Jarrin damped Navier-Stokes 2304.03134",
+      "Chamorro Jarrin Grashof Reynolds Appendix C erratum",
+      "damped Navier-Stokes Kolmogorov dissipation beta F^3/2"
+    ],
+    "claim_delta": "First complete machine-checked disproof of the Appendix C open question (2 Gr <= Re) and resolution of the beta = F^{3/2} energy-inequality inconsistency in Chamorro-Jarrin (2025, arXiv:2304.03134) via the unconditional bound beta U <= F in 1,544 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves the Appendix C open question (2 Gr <= Re) and resolves the Stokes / small-Grashof K41 paradoxes in Chamorro-Jarrin (2025, arXiv:2304.03134) by proving beta U <= F unconditionally from the damped Navier-Stokes energy inequality.",
+    "why_it_matters": "Shows that Re <= Gr < 2 Gr for every nonzero force under beta = nu/ell0^2 and that U <= F^{-1/2} <= 1 contradicts U > 1 under beta = F^{3/2}, correcting the foundation of Kolmogorov dissipation bounds for damped Navier-Stokes equations.",
+    "honest_size": "brick",
+    "honest_size_reason": "Proves beta U <= F via limsup energy inequalities, Re < 2 Gr, U <= 1 < F under beta = F^{3/2}, stationary damped Stokes K41 refutations, and a concrete Q witness in 1,544 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to identify physically admissible damping scalings beta(nu, F, ell0) compatible with both Re >> 1 and non-vacuous energy balance, this framework could guide valid Kolmogorov dissipation estimates for damped fluids.",
+    "limits": "Settles the Appendix C open question and the beta = F^{3/2} Stokes/small-Gr paradoxes completely; deriving valid K41 lower bounds for physically consistent damping scalings (e.g. beta << F/U) remains open."
+  }
+}
