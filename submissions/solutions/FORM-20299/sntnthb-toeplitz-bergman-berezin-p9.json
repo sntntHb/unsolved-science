@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20299",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked affirmative resolution of Problem 9 (p. 162) from Antti Perala, Jari Taskinen, and Jani A. Virtanen (2011), 'New results and open problems on Toeplitz operators in Bergman spaces', New York J. Math. 17a, 147-164, strictly disjoint from Problem 8 (PR #3340). Problem 9 asks: if a in W_nu^{-m, infinity} is of the form (6.1) [a = sum_{|alpha| <= m} (-1)^{|alpha|} D^alpha b_alpha] with b_alpha nu^{-|alpha|} in C(cl(D)), does it follow that its Berezin transform a~ belongs to C(cl(D))? Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 10,443 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Headline theorem ToeplitzBergmanProblem9.problem9_resolution proves for every m in Nat and every family c_alpha := b_alpha nu^{-|alpha|} in C(cl(D)) (|alpha| <= m) that: (1) exact real iterated partial derivatives D_w^alpha(|k_z(w)|^2) expand via Wirtinger coefficients over elementary kernels K_{p,q}(z,w); (2) the Bergman moment J_{p,q}(z) = int_D nu(w)^{p+q} K_{p,q}(z,w) dA(w) satisfies |J_{p,q}(z) - (p+q)! zbar^p z^q| <= (p+q)! p q (1 - |z|^2) and J_{0,0}(z) = 1; (3) the Berezin transform a~ extends continuously to cl(D) with the explicit boundary limit formula lim_{D ni z -> z_0} a~(z) = sum_{|alpha| <= m} |alpha|! (2 Re z_0)^{alpha_1} (2 Im z_0)^{alpha_2} c_alpha(z_0) on T = dD.",
+  "proof_file": "artifacts/sntnthb-toeplitz-bergman-berezin-p9/ToeplitzBergmanProblem9.lean",
+  "artifact_file": "artifacts/sntnthb-toeplitz-bergman-berezin-p9/verify_all.py",
+  "references": [
+    "https://nyjm.albany.edu/j/2011/17a-10.html",
+    "https://github.com/sntntHb/toeplitz-bergman-berezin-p9-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Perala Taskinen Virtanen 2011 Problem 9 Berezin",
+      "Toeplitz operators Bergman spaces distributional Berezin",
+      "W_nu^{-m,infty} Berezin transform continuous closed disk"
+    ],
+    "claim_delta": "First complete machine-checked affirmative resolution of Perala-Taskinen-Virtanen (2011) Problem 9 for all distributional orders m in Nat, proving boundary continuity a~ in C(cl(D)) and the exact boundary limit formula on T in 10,443 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Perala-Taskinen-Virtanen (2011) Problem 9 affirmatively for all m in Nat: proves that distributional symbols a = sum (-1)^{|alpha|} D^alpha b_alpha with b_alpha nu^{-|alpha|} in C(cl(D)) have continuous Berezin transform a~ in C(cl(D)) with an explicit boundary formula.",
+    "why_it_matters": "Establishes the exact boundary behavior of the Berezin transform for distributional symbols in W_nu^{-m,infty}, supplying the continuity tool requested by Perala, Taskinen, and Virtanen for Fredholm theory of distributional Toeplitz operators on Bergman spaces.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Cauchy reals/complex numbers, iterated partial derivatives, exp/cos/sin/pi, 2D quadtree compactness, polar-grid disk integrals, exact Bergman moment bounds, and boundary continuity in 10,443 lines of Init-only Lean 4.",
+    "if_scaled": "If extended with compactness criteria in W_nu^{-m,infty}, the exact boundary limit formula could enable Fredholm index and essential spectrum characterizations for Toeplitz operators with distributional symbols.",
+    "limits": "Settles Problem 9 of Perala-Taskinen-Virtanen (2011) completely for the unweighted Bergman space A^2(D) on the unit disk; extensions to weighted Bergman spaces A_alpha^2(B_n) on higher-dimensional unit balls remain open."
+  }
+}
