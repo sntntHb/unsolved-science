@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20203",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked negative resolution of Problem 4.1(c) (and the Jacobian-minor membership questions in Problem 4.1(a)-(b)) in every dimension n >= 1 from A. Schikorra and P. Strzelecki (2017), 'Invitation to H-systems in higher dimensions: known results, new facts, and related open problems', EMS Surv. Math. Sci. 4(1), 21-42 (arXiv:1606.07891). Problem 4.1(c) asks whether du^1 wedge ... wedge du^n has an atomic decomposition into b-atoms (Hardy atoms satisfying int a_k = 0 and int b a_k = 0) for b = H(u) with bounded Lipschitz H and u in W^{1,n}(R^n, R^{n+1}). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,687 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Headline theorem HSystemProblem41c.problem_4_1_c_disproof constructs bounded 1-Lipschitz H(y) = min(max(y_{n+1}, 0), 1) and compactly supported C^1 map u in C_c^1(R^n, R^{n+1}) subset W^{1,n}(R^n, R^{n+1}) with u^i(x) = x_i prod phi(x_j) (1 <= i <= n) and u^{n+1}(x) = prod chi(x_j), where phi = 1 on [-1,1] and chi(t) = (1-t^2)^2 on [-1,1]. Pointwise b(x) det(Du^1,...,Du^n) = prod chi(x_j), whose exact Riemann integral is (16/15)^n > 0 (proved via Faulhaber's identity 30 sum k^2(N-k)^2 + N = N^5), contradicting int b g = 0 for any L^1-convergent b-atom decomposition.",
+  "proof_file": "artifacts/sntnthb-h-systems-b-atoms-p4-1c-disproof/HSystemProblem41cDisproof.lean",
+  "artifact_file": "artifacts/sntnthb-h-systems-b-atoms-p4-1c-disproof/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1606.07891",
+    "https://github.com/sntntHb/h-systems-b-atoms-p4-1c-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Schikorra Strzelecki Problem 4.1 b-atoms atomic",
+      "arXiv:1606.07891 Problem 4.1 commutator H-systems",
+      "b-atoms Jacobian du1 wedge dun Hardy space"
+    ],
+    "claim_delta": "First complete machine-checked disproof of Schikorra-Strzelecki (2017) Problem 4.1(c) in every dimension n >= 1 via an explicit C_c^1(R^n, R^{n+1}) counterexample with exact Riemann integral (16/15)^n > 0, formalized in 2,687 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Schikorra-Strzelecki (2017, arXiv:1606.07891) Problem 4.1(c) in every dimension n >= 1: constructs explicit bounded 1-Lipschitz H and u in C_c^1(R^n, R^{n+1}) with int H(u) det(Du^1,...,Du^n) = (16/15)^n > 0, ruling out any b-atom decomposition.",
+    "why_it_matters": "Shows that unconstrained W^{1,n} Jacobians do not belong to the b-atom Hardy space for b = H(u), clarifying that any commutator-based regularity mechanism for higher-dimensional H-systems must genuinely use the PDE structure (Problem 4.1(d)).",
+    "honest_size": "brick",
+    "honest_size_reason": "Constructs an explicit n-dimensional C_c^1 counterexample, exact Faulhaber-based Riemann integral (16/15)^n, concrete ArchimedeanOrderedField witness Q, and b-atom orthogonality obstruction in 2,687 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to global weak solutions of the H-system PDE where int H(u) Ju = 0 holds automatically, this obstruction analysis could help isolate the exact PDE-dependent Hardy/commutator spaces needed for Problem 4.1(d).",
+    "limits": "Settles Problem 4.1(c) and the Jacobian-minor membership questions in 4.1(a)-(b) completely in the negative for arbitrary u in W^{1,n}; whether the answer changes when u solves the H-system PDE (Problem 4.1(d)) remains open."
+  }
+}
