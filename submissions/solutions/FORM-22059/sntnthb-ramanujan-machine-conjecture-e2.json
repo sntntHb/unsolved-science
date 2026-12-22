@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22059",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked proof of Conjecture E2 (Table 3 row 10 of arXiv:1907.00205 / Supplementary Table 1 row 10 of Nature 590, 2021) from G. Raayoni et al., 'Generating conjectures on fundamental constants with the Ramanujan Machine', the sole remaining unproved conjecture among all 19 'new and unproven' conjectures in arXiv:1907.00205 (the other 18 were proved in 2021-2025 literature; Raz et al. 2025 arXiv:2502.17533 Table 2 row 5 copied a minus-sign typo b_n = -(n+3)n^2 from the Polynomials column and proved the different value 3e/(2(e-1)), leaving the actual Formula-column conjecture unproved). Conjecture E2 asserts that 3/(-10 + 4e) equals the generalized continued fraction a_0 + b_1/(a_1 + b_2/(a_2 + ...)) with a_n = (n+1)(n+3) (n >= 0) and b_n = +(n+3)n^2 (n >= 1). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,942 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Key theorems: RamanujanMachineE2.evalCF_eq_pq (literal nested finite continued fraction equals p_n/q_n), targetE2_mul_denom ((-10 + 4e) * targetE2 = 3 in Cauchy-constructed Real), ramanujan_machine_e2_effective_bound (explicit super-exponential bound |evalCF(n) - 3/(-10+4e)| <= 27 / ((n+1)^3 * n!) for all n >= 0), and ramanujan_machine_e2_limit (exact convergence lim_{n -> infinity} evalCF(n) = 3/(-10+4e)).",
+  "proof_file": "artifacts/sntnthb-ramanujan-machine-conjecture-e2/RamanujanMachineE2.lean",
+  "artifact_file": "artifacts/sntnthb-ramanujan-machine-conjecture-e2/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1907.00205",
+    "https://github.com/sntntHb/ramanujan-machine-conjecture-e2-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ramanujan Machine 3/(-10+4e) continued fraction proof",
+      "arXiv:2502.17533 n^2+4n+3 -n^3-3n^2 Table 2",
+      "arXiv:1907.00205 Table 3 row 10 continued fraction e"
+    ],
+    "claim_delta": "First complete machine-checked proof of Ramanujan Machine Conjecture E2 (3/(-10+4e) = PCF((n+1)(n+3), +(n+3)n^2)), resolving the last remaining unproved conjecture of the 19 'new and unproven' conjectures in arXiv:1907.00205 with an explicit super-exponential convergence bound in 1,942 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Proves Conjecture E2 of the Ramanujan Machine (arXiv:1907.00205 Table 3 row 10): 3/(-10+4e) = PCF((n+1)(n+3), +(n+3)n^2), with explicit super-exponential error bound <= 27/((n+1)^3 n!), closing the last unproved conjecture of the 19 'new and unproven' entries.",
+    "why_it_matters": "Completes the verification of all 19 'new and unproven' continued-fraction conjectures from the foundational Ramanujan Machine paper after prior work (arXiv:2502.17533) proved only the minus-sign typo variant.",
+    "honest_size": "brick",
+    "honest_size_reason": "Proves exact equivalence reduction, rational telescoping identities, Cauchy-real limit, and super-exponential convergence bound 27/((n+1)^3 n!) from first principles in 1,942 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-degree polynomial continued fractions with positive partial numerators, this equivalence-reduction and rational-telescoping framework could yield certified effective convergence bounds for broader families of Ramanujan Machine conjectures.",
+    "limits": "Resolves Conjecture E2 of arXiv:1907.00205 completely; the other 18 'new and unproven' conjectures in that paper were already proved in 2021-2025 literature, and newer conjectures generated in subsequent Ramanujan Machine releases are outside this scope."
+  }
+}
