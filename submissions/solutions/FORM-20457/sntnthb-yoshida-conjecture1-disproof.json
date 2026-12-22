@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20457",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked disproof of Conjecture 1 (Section 4, p. 19) from Ruriko Yoshida (2010), 'Open Problems on Connectivity of Fibers with Positive Margins in Multi-dimensional Contingency Tables', Journal of Algebraic Statistics 1(1), pp. 13-26 (DOI: 10.18409/jas.v1i1.5). Conjecture 1 asks whether the radicality hypothesis on the lattice-basis ideal I_M in Theorem 2 (Chen-Dinwoodie-Yoshida Theorem 0.4.1) can be dropped: i.e., whether for any lattice basis M, I_L = (I_M : prod_{l in L} I_l), and equation (6) (I_L : (I_L : p)) = <1> imply that M connects every fiber F_T(n_obs) with positive margins t_l > 0. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,516 lines, 152 declarations, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) over ANY integral domain R (YoshidaConj1.conjecture1_disproved) and concretely instantiated for Int (YoshidaConj1.conjecture1_disproved_Int). Explicit counterexample: 1x4 0-1 design matrix A_T = (1, 1, 1, 1), observed table n_obs = (1, 0, 0, 0), positive margin t_1 = 1, L = {1}, I_1 = <x_1, x_2, x_3, x_4>, p = x_1 x_2 x_3 x_4, and move set M = {(1,-1,0,0), (0,0,1,-1), (2,-1,-1,0), (1,0,-2,1)} subset ker(A_T) cap Z^4. We prove: (1) M is a lattice basis of ker(A_T) cap Z^4 under Yoshida's verbatim definition (p. 17); (2) I_M = <x_1 - x_2, x_3 - x_4, x_1^2 - x_2 x_3, x_1 x_4 - x_3^2> is not radical since (x_1 - x_3)^2 in I_M while x_1 - x_3 not in I_M (via dual-number homomorphism x_1, x_2 |-> eps, x_3, x_4 |-> 0); (3) I_L = (I_M : I_1) = I_{A_T} and (I_L : p) = I_L so equation (6) (I_L : (I_L : p)) = <1> holds; yet (4) F_T(n_obs) = {e_1, e_2, e_3, e_4} is disconnected under M because {e_1, e_2} is closed under all valid +/- M steps.",
+  "proof_file": "artifacts/sntnthb-yoshida-conjecture1-disproof/YoshidaConjecture1.lean",
+  "artifact_file": "artifacts/sntnthb-yoshida-conjecture1-disproof/verify_all.py",
+  "references": [
+    "https://doi.org/10.18409/jas.v1i1.5",
+    "https://github.com/sntntHb/yoshida-conjecture1-contingency-fibers-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Yoshida 2010 Conjecture 1 connectivity fibers radical",
+      "Open Problems Connectivity Fibers Positive Margins JAS",
+      "Chen Dinwoodie Yoshida Theorem 0.4.1 non-radical lattice"
+    ],
+    "claim_delta": "First complete machine-checked disproof of Yoshida (2010) Conjecture 1 (FORM-20457), showing via a minimal 1x4 0-1 design matrix and 4-move lattice basis that dropping radicality of I_M breaks fiber connectivity even when equation (6) holds, proved over any integral domain R in 1,516 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Conjecture 1 of Yoshida (2010, JAS 1(1), p. 19): proves via an explicit 1x4 0-1 design matrix and 4-move lattice basis over any integral domain R that radicality of I_M cannot be dropped from Chen-Dinwoodie-Yoshida Theorem 0.4.1.",
+    "why_it_matters": "Establishes that the radicality hypothesis in algebraic-statistics fiber connectivity tests (Chen-Dinwoodie-Yoshida) is strictly necessary and cannot be bypassed merely by checking the colon-ideal saturation identity (I_L : (I_L : p)) = <1>.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes multivariable polynomials over any integral domain R, ideal membership, colon ideals, dual-number non-radicality obstruction, lattice-basis spanning, and fiber reachability in 1,516 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-way hierarchical models or primary decomposition criteria, this constructive Lean 4 polynomial-ideal framework could sharply separate sufficient algebraic conditions for Markov subbase connectivity.",
+    "limits": "Settles Conjecture 1 of Yoshida (2010) completely in the negative for all integral domains R; determining weaker algebraic conditions than full radicality that still guarantee connectivity remains an open direction."
+  }
+}
