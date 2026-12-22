@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21543",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked proof of Conjecture 2.12 from G. Abe (1994), 'Unsolved problems on magic squares', Discrete Mathematics 127(1-3), pp. 3-13 (DOI: 10.1016/0012-365x(92)00462-z): for every odd integer n >= 5, there exists a normal magic square of order n over {1, 2, ..., n^2} containing a contiguous general magic subsquare GMS(k) for every integer k with 3 <= k <= n - 2 (an ASMS(n)). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 9 modules, 6,849 lines, 337 declarations, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Headline theorem AbeASMS.abe_conjecture_2_12 : forall n : Nat, 5 <= n -> n % 2 = 1 -> exists M : Fin n -> Fin n -> Int, IsNormalASMS n M resolves all 9 odd residue classes modulo 18 (extending Li-Zhong-Zhang 2019, arXiv:1712.05560, which covered only 2 of 9 odd classes n == +-3 mod 18) plus all 8 small odd orders n in {5, 7, 9, 11, 13, 15, 17, 19} (including the previously open orders n = 11 and n = 19) via a unified affine-core + extended Langford sequence + QMR*(3,3,3) bordered construction and explicit kernel-verified small witnesses.",
+  "proof_file": "artifacts/sntnthb-abe-asms-conjecture-2-12/AbeConjecture212.lean",
+  "artifact_file": "artifacts/sntnthb-abe-asms-conjecture-2-12/verify_all.py",
+  "references": [
+    "https://doi.org/10.1016/0012-365x(92)00462-z",
+    "https://arxiv.org/abs/1712.05560",
+    "https://github.com/sntntHb/abe-asms-conjecture-2-12-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Abe 1994 Conjecture 2.12 magic square ASMS all subsquares",
+      "Li Zhong Zhang 1712.05560 ASMS extended Langford",
+      "normal magic square all subsquares odd order n = 11 19"
+    ],
+    "claim_delta": "First complete machine-checked proof of G. Abe (1994) Conjecture 2.12 for all odd n >= 5, extending Li-Zhong-Zhang (2019) from 2 of 9 odd residue classes mod 18 to all 9 classes (all odd n >= 21) and closing all 8 small odd orders including n = 11 and n = 19 in 6,849 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Proves G. Abe (1994) Conjecture 2.12 (Discrete Math. 127, pp. 3-13): for every odd integer n >= 5, constructs a normal magic square of order n containing a contiguous general magic subsquare GMS(k) for every 3 <= k <= n - 2.",
+    "why_it_matters": "Settles a 32-year-old combinatorial design conjecture completely across all odd orders, closing the 7 remaining residue classes mod 18 and the previously open small orders n = 11 and n = 19.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes ASMS definitions, all 8 small odd witnesses (5..19), extended Langford sequences, QMR*(3,3,3) blocks, unified affine cores for all 9 odd classes mod 18, and GMS(k) subsquare proofs in 6,849 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to even orders n >= 6 using modified even-order Langford frames, this affine-core and QMR* bordered construction framework could settle the companion even-order all-subsquare magic square problem.",
+    "limits": "Settles G. Abe (1994) Conjecture 2.12 completely for every odd integer n >= 5; even-order ASMS(n) constructions and non-contiguous subsquare variants remain separate problems."
+  }
+}
