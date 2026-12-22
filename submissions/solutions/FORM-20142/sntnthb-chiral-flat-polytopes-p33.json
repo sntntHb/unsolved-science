@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20142",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked affirmative resolution of Open Problem 33 (Section 7, p. 349) from Daniel Pellicer (2012), 'Developments and open problems on chiral polytopes', Ars Mathematica Contemporanea 5(2), 333-354 (DOI: 10.26493/1855-3974.183.8a2), strictly disjoint from PR #3428 (Problem 10) and all other solved/PR'd Pellicer problems. Open Problem 33 asks: 'Does there exist a [chiral] flat d-polytope for every d >= 3?' Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 5,536 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Headline theorem PellicerProblem33.pellicer_problem_33 constructs a finite chiral flat abstract d-polytope for every d >= 3: (1) for d = 3, the explicit order-54 group G3 = (Z_9 rtimes Z_3) rtimes Z_2 of Schlafli type {6, 9}; (2) for every d >= 4, the recursive wreath-product tower P_d = W^{d-3}(P_3) inside iterated wreath products with S_3 starting from P_3 = {3, 6}_{(2,1)} (order 42), yielding finite chiral (0, 2)-flat d-polytopes of Schlafli type {3, 6, ..., 6} with index [Gamma : G_0] = 3, regular facet tower F_d = A_d rtimes H_d (A_d = C_3^{d-2} abelian normal), full intersection condition (2.5) via a scratch formalization of Schulte-Weiss [57, Prop. 7], and an inductive chirality witness w_{d+1} = [[y_1^3, w_d], y_1^2] refuting any automorphism satisfying (2.6).",
+  "proof_file": "artifacts/sntnthb-chiral-flat-polytopes-p33/PellicerProblem33.lean",
+  "artifact_file": "artifacts/sntnthb-chiral-flat-polytopes-p33/verify_all.py",
+  "references": [
+    "https://doi.org/10.26493/1855-3974.183.8a2",
+    "https://github.com/sntntHb/chiral-flat-polytopes-p33-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pellicer 2012 Problem 33 chiral flat d-polytope",
+      "chiral flat polytope every rank arbitrary rank",
+      "Cunningham Pellicer flat chiral polytopes"
+    ],
+    "claim_delta": "First complete machine-checked construction of finite chiral flat abstract d-polytopes for every rank d >= 3, resolving Pellicer (2012) Open Problem 33 affirmatively via an explicit order-54 rank-3 construction and an infinite recursive S_3-wreath-product tower P_d of (0,2)-flat chiral d-polytopes for all d >= 4."
+  },
+  "impact": {
+    "what": "Resolves Pellicer (2012) Open Problem 33 affirmatively for every rank d >= 3: constructs explicit finite chiral flat d-polytopes (order 54 for d = 3, and a recursive S_3-wreath-product tower of (0,2)-flat chiral d-polytopes for all d >= 4) in 5,536 lines of Init-only Lean 4.",
+    "why_it_matters": "Proves that combinatorial flatness is compatible with chirality in every rank d >= 3 despite Cunningham's obstructions on flat chiral facets, establishing a general recursive wreath-product framework for high-rank chiral polytopes.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes chiral polytopes, Schulte-Weiss Prop. 7, rank-3 G3, regular facet tower F_d = A_d rtimes H_d, intersection (2.5), flatness, and inductive chirality for all d >= 4 in 5,536 lines of Init-only Lean 4.",
+    "if_scaled": "The recursive wreath-product lift and coordinate-product invariant for regular facets could be adapted to construct chiral polytopes with prescribed low-rank flatness or minimal vertex counts across broader Schlafli types.",
+    "limits": "Settles Pellicer (2012) Open Problem 33 completely for all d >= 3 via finite (0, 2)-flat constructions; determining minimum possible flag counts or tight chiral flat d-polytopes for general d remains open."
+  }
+}
