@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 24 from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, 'On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory' (JNFS 3(2), 2022, pp. 37-42, DOI 10.54216/jnfs.030204): 'Describe the equations of famous geometrical shapes such as circle, sphere, line, ... in the system of n-cyclic refined neutrosophic real numbers.' Formalized in standalone pure Lean 4 (v4.36.0, Init-only, 3,485 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) for all n >= 1: (1) Universal Split-Cyclic Isomorphism (RN.toSplitCyclic_mul): F_n(I) ~ F x F[C_n]; (2) Complete Real Spectral DFT Isomorphism (ofRealSpectrum_toRealSpectrum, toRealSpectrum_mul): R_n(I) ~ R^{r(n)} x C^{c(n)} where r(n) in {2, 3}, c(n) = floor((n-1)/2), r(n) + 2c(n) = n+1, with concrete rational instances data1, data2, data4; (3) Lines, Planes & Cramer's Rule (onLine_iff_spectral, onPlane_iff_spectral, two_lines_unique_intersection): exact spectral decomposition and unique intersection whenever det is a unit; (4) Circles, Spheres, Conics & Complex Circle-Hyperbola Collapse (onCircle_iff_spectral, onSphere_iff_spectral, onParabola_unique_Y, onEllipse_iff_unitCircle, axiom-free complex_circle_eq_hyperbola): on complex spectral factors, z^2 + w^2 = delta collapses to uv = delta; (5) Exact Existence Criterion (circle_nonempty_iff, sphere_nonempty_iff): nonempty iff all r(n) real spectral components of D are non-negative; (6) Sharp Boundedness Dichotomy (unitCircle_bounded_dichotomy, unitSphere_bounded_dichotomy): the unit circle and unit sphere in R_n(I) are bounded iff n <= 2, with explicit unbounded witness (t + t^{-1} - 2)/n > M for every n >= 3 and every M.",
+  "proof_file": "artifacts/sntnthb-neutrosophic-shapes-op24/CyclicNeutrosophicGeometry.lean",
+  "artifact_file": "artifacts/sntnthb-neutrosophic-shapes-op24/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-shapes-op24-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "n-cyclic refined neutrosophic circle sphere line",
+      "Basheer Ahmad Ali Open Problem 24 geometric shapes",
+      "equations of circles spheres lines in R_n(I)"
+    ],
+    "claim_delta": "First complete resolution of Open Problem 24 of Basheer-Ahmad-Ali (2022) for all n >= 1 via the real spectral isomorphism R_n(I) ~ R^{r(n)} x C^{c(n)}, classifying lines, planes, circles, spheres, parabolas, ellipses, and hyperbolas, proving the exact non-emptiness criterion, and proving the sharp n <= 2 vs n >= 3 boundedness dichotomy in 3,485 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Classifies lines, planes, circles, spheres, parabolas, ellipses, and hyperbolas in R_n(I) for all n >= 1 via R_n(I) ~ R^{r(n)} x C^{c(n)}, proves exact non-emptiness criteria, and proves the unit circle and unit sphere are bounded iff n <= 2.",
+    "why_it_matters": "Resolves Open Problem 24 of Basheer-Ahmad-Ali (2022) in full generality, revealing why complex spectral factors turn circles into unbounded hyperbolas for every n >= 3 and impose zero sign obstruction on radii.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes R_n(I) ~ R^{r(n)} x C^{c(n)}, Cramer's rule, lines/planes/circles/spheres/conics, circle-hyperbola collapse, non-emptiness criteria, and the n <= 2 boundedness dichotomy in 3,485 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-degree algebraic hypersurfaces and quadrics over R_n(I), this real-complex spectral decomposition could classify topological invariants and compactness of algebraic varieties over finite-group ring extensions.",
+    "limits": "Settles Open Problem 24 completely for lines, planes, circles, spheres, and standard conics over R_n(I) for every n >= 1; higher-degree transcendental curves and differential geometry on R_n(I) are separate topics."
+  }
+}
