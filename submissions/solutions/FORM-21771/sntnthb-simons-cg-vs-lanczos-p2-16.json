@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21771",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked negative resolution of Problem 2.16 (Section 2.6: CG vs Lanczos in finite precision arithmetic, scribed by Tyler Chen and Anne Greenbaum) from 'Linear Systems and Eigenvalue Problems: Open Questions from a Simons Workshop' (arXiv:2602.05394, Feb 2026; updated Aug 21, 2026). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 6,276 lines, 233 declarations, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) on the 4x4 diagonal SPD family A = diag(1, eps, 1, eps), b = (1, 1, 1, 1)^T comparing standard Hestenes-Stiefel CG (hsCG) against all three standard Lanczos linear-system implementations (lanczosStd2, lanczosPaige2, and full MGS reorthogonalization lanczosReorth2) under exact IEEE-754 round-to-nearest-even arithmetic with significand precision p (u = 2^{-p}): (1) Theorem 1 (theorem_breakdown_all_precisions, all p >= 2): for eps = 2^{-(p+2)}, all three Lanczos variants terminate at step 2 with beta_2 = 0 and singular T_2 = [[1/2, 1/2], [1/2, 1/2]] (det = 0, relative residual 1/sqrt(2) even with Moore-Penrose fallback), whereas hsCG reaches exact x* at step 3 (zero residual and forward error); (2) Theorem 2 (theorem_well_conditioned_lanczos_all_precisions, p >= 8, p+2 <= 2s, s <= p-3): for well-conditioned eps = 2^{-s} + 2^{-(p+2)} (kappa(A) < 2^s <= u^{-1}/8), all three Lanczos variants stop at step 2 with squared relative residual 2^{-5}(2^s u)^2 (1/2048 at s = p-3) even with an exact tridiagonal solve; (3) Theorem 3 (theorem_well_conditioned_cg_separation, p >= 10, p+4 <= 2s, s <= p-3): on the same system, hsCG achieves relResSq4 <= (512 u)^2 in k <= 3 steps (Omega(kappa(A)) up to Omega(u^{-1}) separation); (4) Theorem 4 (theorem_binary64_specializations): IEEE-754 binary64 (p = 53) bounds (0 vs 1/sqrt(2), and > 2^{77} squared residual separation).",
+  "proof_file": "artifacts/sntnthb-simons-cg-vs-lanczos-p2-16/CGvsLanczos.lean",
+  "artifact_file": "artifacts/sntnthb-simons-cg-vs-lanczos-p2-16/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2602.05394",
+    "https://github.com/sntntHb/simons-cg-vs-lanczos-p2-16-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "arXiv 2602.05394 Problem 2.16 CG Lanczos finite precision",
+      "Simons Workshop Problem 2.16 Chen Greenbaum CG Lanczos",
+      "CG vs Lanczos finite precision SPD separation IEEE 754"
+    ],
+    "claim_delta": "First complete machine-checked negative resolution of Simons Workshop Problem 2.16 (arXiv:2602.05394), proving all-precision IEEE-754 separation between Hestenes-Stiefel CG and all three standard Lanczos implementations (including full MGS reorthogonalization) on a 4x4 diagonal SPD family in 6,276 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Negatively resolves Simons Workshop Problem 2.16 (arXiv:2602.05394): proves across all IEEE-754 precisions that Hestenes-Stiefel CG and all three standard Lanczos solvers (including full MGS) diverge by Omega(kappa(A)) to Omega(u^{-1}) on 4x4 SPD systems.",
+    "why_it_matters": "Demonstrates rigorously that exact-arithmetic equivalence between CG and Lanczos breaks down even on tiny, well-conditioned diagonal SPD matrices with exact dyadic entries and full reorthogonalization, clarifying finite-precision Krylov solver reliability.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes exact IEEE-754 rounding, Hestenes-Stiefel CG, three standard Lanczos variants (with full MGS), all-precision breakdown and Omega(kappa(A)) separation, and binary64 bounds in 6,276 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-dimensional clustered spectra or preconditioned Krylov methods, this exact-rounding Lean 4 framework could identify sharp stability thresholds separating short-recurrence solvers from Lanczos-based linear solvers.",
+    "limits": "Settles Problem 2.16 of arXiv:2602.05394 negatively across all IEEE-754 precisions for standard HS-CG and three standard Lanczos implementations; alternative shift-invariant or residual-restarted Lanczos variants could exhibit different behavior."
+  }
+}
