@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21755",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked affirmative resolution of BOTH parts of Remark 1.3 from Simone Dovetta, Enrico Serra, and Paolo Tilli (2020), 'NLS ground states on metric trees: existence results and open questions', J. Lond. Math. Soc. 102(3), 1223-1240 (arXiv:1905.00655), strictly disjoint from PR #3483 (Remark 1.4 and large-mass non-radiality). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 9,530 lines, all 14 main theorems depending strictly on [propext, Classical.choice, Quot.sound], zero external imports). We establish a new Poincare-Sobolev inequality with L^q remainder ||u||_{L^q(G)}^2 <= K_q(G) (||u'||_2^2 - lambda1 ||u||_2^2) on both the unrooted binary metric tree T and rooted tree T_o (for all real q > 2 and all compactly supported C^1 functions without requiring u(o) = 0), with sharp lambda1 = (arcsin(1/3))^2, K_q(T) = 2 / (1 - 2^{-(1/2 - 1/q)})^2, and K_q(T_o) = 3^{1 - 2/q} K_q(T) (poincare_sobolev_T, poincare_sobolev_To). This resolves: (1) Remark 1.3 Part 1 (p in (2, 4)): mu*_G > 0 on both T and T_o with explicit threshold mu0(p, G) = (p / (2 K_q(G)))^{2/(p-2)} > 0 (remark1_3_part1_T, remark1_3_part1_To); and (2) Remark 1.3 Part 2 (p = 4 and all p in (2, 6)): ground states exist at the critical mass mu = mu*_G via the uniform non-vanishing bound ||u||_inf^{p-2} mu >= (p / (2 K_p(G)))^{p/(p-2)} > 0 supplying Proposition 3.2 (remark1_3_part2_T, remark1_3_part2_To, remark1_3_part2_p4_T, remark1_3_part2_p4_To).",
+  "proof_file": "artifacts/sntnthb-nls-metric-trees-remark1-3/MetricTreeRemark13.lean",
+  "artifact_file": "artifacts/sntnthb-nls-metric-trees-remark1-3/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1905.00655",
+    "https://github.com/sntntHb/nls-metric-trees-remark1-3-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Dovetta Serra Tilli Remark 1.3 metric trees critical mass",
+      "NLS ground states metric trees Poincare Sobolev remainder",
+      "arXiv:1905.00655 critical mass mu* p=4 ground state"
+    ],
+    "claim_delta": "First complete machine-checked resolution of both parts of Remark 1.3 in Dovetta-Serra-Tilli (JLMS 2020, arXiv:1905.00655), establishing a new Poincare-Sobolev inequality with L^q remainder on T and T_o to prove mu*_G > 0 for p in (2,4) and existence of critical-mass ground states for p in (2,6) in 9,530 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves both parts of Remark 1.3 in Dovetta-Serra-Tilli (2020, arXiv:1905.00655) via a new Poincare-Sobolev inequality with L^q remainder on metric trees T and T_o, proving mu*_G > 0 for p in (2, 4) and critical-mass ground state existence for p in (2, 6).",
+    "why_it_matters": "Completes the mass-threshold existence diagram for focusing NLS ground states on rooted and unrooted binary metric trees across the entire L^2-subcritical range p in (2, 6) without imposing Dirichlet vanishing at the root.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs real analysis, trig/arcsin, tree calculus, sharp lambda1 = (arcsin(1/3))^2, the new Poincare-Sobolev L^q remainder inequality, and both parts of Remark 1.3 on T and T_o in 9,530 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to general k-ary homogeneous or periodic metric trees, this Poincare-Sobolev remainder framework could yield explicit positive mass thresholds and critical-mass compactness criteria across broader non-compact metric graphs.",
+    "limits": "Settles both open questions in Remark 1.3 of Dovetta-Serra-Tilli (2020) for binary metric trees T and T_o; Remark 1.4 (large-mass non-radiality) is separately addressed in PR #3483 and exact optimal values of mu*_G remain open."
+  }
+}
