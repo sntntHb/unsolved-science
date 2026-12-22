@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20709",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked disproof (Answer: False) of Dmitrii Karp's Conjecture 2 from L. Kryvonos (ed.), 'Open problems on polynomials, their zero distribution and related questions: 2023' (arXiv:2312.07754, Section Dmitrii Karp, §1 Toeplitz determinants of Pochhammers; originally Conjecture 5 of D. B. Karp, arXiv:1203.1482 / J. Math. Sci. 193 (2013), 106-114): 'Suppose sum_{k=0}^n f_k z^k has only real negative zeros. Then the same holds for P_n^r(z) for each r >= 2.' While the r = 2 case (Conjecture 1) was proved in Oct 2026 by H. Zweiman (arXiv:2610.18895, explicitly leaving r >= 3 open), we disprove Conjecture 2 at r = 3, n = 11 in standalone pure Lean 4 (v4.36.0, Init-only, 1,804 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports): taking f_k = C(11, k) (0 <= k <= 11), the generating polynomial is (z+1)^{11} (genPoly_f11_eq, axiom-free) with unique zero z = -1 < 0, yet P_{11}^3(z) factors exactly over Z as 15697281600 * (z+2)(z+3)(883 z^3 + 5349 z^2 + 9926 z + 5880) (karpP3_f11_factor), whose cubic factor q(z) has strictly negative discriminant Delta(q) = -623476452956 < 0 (cubicQ_disc_eq, axiom-free), contradicting non-negativity of the cubic discriminant over any linearly ordered integral domain K (karp_conjecture_2_disproved) and ruling out all-real factorization over Complex K (karp_conjecture_2_disproved_complex). Numerically q(z) has non-real roots -1.4367483854 +- 0.1643588836 i, and the failure is generic (also holding for distinct-root prod_{j=1}^{11}(z+j)).",
+  "proof_file": "artifacts/sntnthb-karp-conjecture2-disproof/KarpConjecture2Disproof.lean",
+  "artifact_file": "artifacts/sntnthb-karp-conjecture2-disproof/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2312.07754",
+    "https://arxiv.org/abs/1203.1482",
+    "https://github.com/sntntHb/karp-conjecture2-pochhammer-toeplitz-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Karp Conjecture 2 Toeplitz determinants Pochhammers",
+      "arXiv 2312.07754 Karp Conjecture 2 real negative zeros",
+      "arXiv 1203.1482 Conjecture 5 P_n^r counterexample"
+    ],
+    "claim_delta": "First disproof of 14-year-old Dmitrii Karp Conjecture 2 (r >= 3) from arXiv:2312.07754 / arXiv:1203.1482 (explicitly left open by Zweiman's Oct 2026 r = 2 proof arXiv:2610.18895), via the exact binomial counterexample f_k = C(11, k) at r = 3, n = 11 with cubic discriminant -623476452956 < 0, formally verified in 1,804 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Dmitrii Karp's Conjecture 2 (arXiv:2312.07754 / arXiv:1203.1482) for r = 3, n = 11 using f_k = C(11, k), proving P_{11}^3(z) has a cubic factor of discriminant -623476452956 < 0 and hence non-real complex conjugate zeros.",
+    "why_it_matters": "Settles a 14-year-old conjecture on total positivity and Pochhammer Toeplitz polynomials, establishing a sharp boundary between r = 2 (proved real-rooted by Zweiman 2026) and r >= 3 (fails generically even for (z+1)^{11} and prod_{j=1}^{11}(z+j)).",
+    "honest_size": "wall",
+    "honest_size_reason": "Defines P_n^3(z) from rising factorials and 3x3 Toeplitz determinants, verifies exact integer factorization of P_{11}^3(z), proves Delta(q) = -623476452956 < 0, and disproves real-rootedness over K and Complex K in 1,804 lines of Lean 4.",
+    "if_scaled": "If extended to systematic searches over higher r >= 4 or refined positivity classes, these exact polynomial-determinant and discriminant certificates could help characterize the maximal subclass of Polya frequency sequences preserving real-rootedness.",
+    "limits": "Completely disproves Karp's Conjecture 2 as stated (for all r >= 2) via the explicit counterexample r = 3, n = 11; determining whether any weaker root-location property (such as Hurwitz stability for all n at r = 3) holds for binomial sequences is a separate question."
+  }
+}
