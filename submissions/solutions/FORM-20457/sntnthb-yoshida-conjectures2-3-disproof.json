@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20457",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked disproof of Conjecture 2 and Conjecture 3 (Section 5, p. 22) from Ruriko Yoshida (2010), 'Open Problems on Connectivity of Fibers with Positive Margins in Multi-dimensional Contingency Tables', Journal of Algebraic Statistics 1(1), pp. 13-26 (DOI: 10.18409/jas.v1i1.5; equivalently Conjectures 1 and 2 of Hara, Takemura, and Yoshida 2010, JMVA 101(4):909-925, arXiv:0810.1793), strictly disjoint from Conjecture 1. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 730 lines, 85 declarations, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). On the 3x3x3 covariate grid ({1,2,3}^3, m = 3 covariates) with strictly positive response marginals n_j = 1 > 0 at every one of the 27 cells, we construct two binary tables tableS (support {(0,0,0),(0,0,1),(0,0,2),(0,1,0),(0,2,0),(1,0,0),(2,0,0)}) and tableT (support {(0,0,0),(0,0,1),(0,1,0),(1,0,0),(0,1,1),(1,0,1),(1,1,0)}), both with 7 successes and 1-based moments (10,10,10). We prove: (1) fiber_exact: the exact fiber consists of precisely the two tables {tableS, tableT}; (2) conjecture2_disproved & conjecture3_disproved: ||tableT - tableS||_1 = 6 while every Lawrence-lifted degree-2 move in B_{Lambda(A_1 x A_2 x A_3)} has L^1-norm <= 4, so both tables are isolated under B_{Lambda(A_1 x A_2 x A_3)} (disproving Conjecture 2) and under its unit-difference subset (disproving Conjecture 3); (3) poisson_connected_in_two_steps: without the upper bounds n_j = 1 (Poisson regression), tableS reaches tableT in 2 valid degree-2 moves via poissonMid (count 2 at (1,1,0)).",
+  "proof_file": "artifacts/sntnthb-yoshida-conjectures2-3-disproof/YoshidaConjectures2And3.lean",
+  "artifact_file": "artifacts/sntnthb-yoshida-conjectures2-3-disproof/verify_all.py",
+  "references": [
+    "https://doi.org/10.18409/jas.v1i1.5",
+    "https://arxiv.org/abs/0810.1793",
+    "https://github.com/sntntHb/yoshida-conjectures2-3-logistic-fibers-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Yoshida 2010 Conjecture 2 Conjecture 3 logistic fibers",
+      "Hara Takemura Yoshida 0810.1793 Conjecture 1 counterexample",
+      "multiple logistic regression positive marginals degree 2"
+    ],
+    "claim_delta": "First complete machine-checked disproof of Yoshida (2010) Conjectures 2 & 3 (Hara-Takemura-Yoshida 2010 Conjectures 1 & 2) via a minimal 3x3x3 strictly positive-marginal (n_j = 1) binary fiber of exact size 2 with L^1 distance 6, proved in 730 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Conjectures 2 and 3 of Yoshida (2010, JAS 1(1), p. 22; Hara-Takemura-Yoshida 2010 Conjectures 1 & 2): constructs a 3x3x3 strictly positive-marginal logistic fiber of exact size 2 with L^1 distance 6, disconnected under all Lawrence-lifted degree-2 moves.",
+    "why_it_matters": "Proves that Hara-Takemura-Yoshida's m = 2 bivariate positive-marginal connectivity theorem does not extend to m >= 3 covariates, showing degree >= 3 moves are strictly required for exact MCMC tests in multiple logistic regression.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the 3x3x3 Lawrence-lifted logistic fiber, exact 2-element fiber classification, L^1 distance 6 isolation under B_Lambda and its unit-difference subset, and 2-step Poisson connectivity in 730 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to determine the minimum move degree needed for m >= 3 positive-marginal logistic fibers or larger lower bounds n_j >= c, this Lean 4 framework could classify exact Markov subbases for multiple logistic regression.",
+    "limits": "Settles Conjectures 2 and 3 of Yoshida (2010) completely in the negative starting at m = 3 on a 3x3x3 grid; whether larger uniform lower bounds n_j >= 2 restore degree-2 connectivity for m >= 3 remains an open question."
+  }
+}
