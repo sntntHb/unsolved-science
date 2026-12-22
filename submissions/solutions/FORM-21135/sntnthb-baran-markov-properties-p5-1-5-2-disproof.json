@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21135",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked negative resolution of Problem 5.1 and Problem 5.2 (p. 165) from M. Baran, L. Bialas-Ciez, R. Eggink, A. Kowalska, B. Nagy, and R. Pierzchala (2017), 'Selected open problems in polynomial approximation and potential theory', Dolomites Research Notes on Approximation (DRNA) 10, pp. 161-168 (DOI: 10.14658/PUPJ-DRNA-2017-Special_Issue-15), strictly disjoint from PR #2358 (Problem 5.3). Problem 5.1 asks whether A.Markov's property together with t(q) > 0 implies V.Markov's property for any polynomial norm q, and Problem 5.2 asks whether A.Markov's property with m(q) = 1 or m*(q) = 1 implies V.Markov's property. Both answers are NO (in sharp contrast to uniform norms on compact sets, settled affirmatively in arXiv:2611.33131). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,237 lines, 168 declarations, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) over any Archimedean ordered field R and normed field (K, |.|) (MarkovCounterexample.problem_5_1_and_5_2_counterexample, instantiated concretely for Q in problem_5_1_and_5_2_counterexample_RatQ). Explicit counterexample: sawtooth weight sequence w_j = r^{2*4^r - j} for 4^r <= j <= 2*4^r (r >= 1) and w_j = 1 otherwise, with weighted l1 norm q(sum a_j x^j) = sum w_j |a_j|. Proves: (1) q is a polynomial norm; (2) t_n(q) = w_n >= 1 and t_{2*4^r}(q) = 1 so Chebyshev constant t(q) = 1 > 0; (3) for every j >= 1 and integer s >= 1, w_{j-1}^s <= s^s j w_j^s, giving ||P'||^s <= s^s n^{s+1} ||P||^s (A.Markov property) and m_k(q) = k for all k >= 1, hence m(q) = m*(q) = 1; (4) V.Markov's property fails on P(x) = x^{2*4^r} with k = 4^r and r > M1 * 6^d.",
+  "proof_file": "artifacts/sntnthb-baran-markov-properties-p5-1-5-2-disproof/MarkovCounterexample.lean",
+  "artifact_file": "artifacts/sntnthb-baran-markov-properties-p5-1-5-2-disproof/verify_all.py",
+  "references": [
+    "https://doi.org/10.14658/PUPJ-DRNA-2017-Special_Issue-15",
+    "https://github.com/sntntHb/baran-markov-properties-p5-1-5-2-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Baran Bialas-Ciez DRNA 2017 Problem 5.1 Problem 5.2",
+      "A.Markov property V.Markov property polynomial norm t(q)",
+      "m(q) = 1 m*(q) = 1 V.Markov counterexample"
+    ],
+    "claim_delta": "First complete machine-checked disproof of Baran et al. (2017) Problems 5.1 & 5.2, constructing an explicit sawtooth-weighted l1 polynomial norm with t(q) = 1 > 0 and A.Markov exponents m(q) = m*(q) = 1 that fails V.Markov's property, in 2,237 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Baran et al. (2017, DRNA 10, p. 165) Problems 5.1 and 5.2: constructs a sawtooth-weighted l1 polynomial norm q with Chebyshev constant t(q) = 1 > 0 and A.Markov exponents m(q) = m*(q) = 1 that violates V.Markov's property.",
+    "why_it_matters": "Establishes a sharp separation between uniform norms on compact sets (where A.Markov implies V.Markov, arXiv:2611.33131) and general polynomial norms q, showing neither t(q) > 0 nor m(q) = m*(q) = 1 suffices for V.Markov's property.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the sawtooth-weighted l1 polynomial norm over any Archimedean ordered field, t(q) = 1, A.Markov bounds for all exponents 1 + 1/s, exact m(q) = m*(q) = 1, and V.Markov failure in 2,237 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to submultiplicative or Banach-algebra polynomial norms, this sawtooth-weight obstruction framework could identify the minimal structural axiom beyond norm axioms needed for A.Markov to imply V.Markov.",
+    "limits": "Settles Problems 5.1 and 5.2 of Baran et al. (2017) completely in the negative for general polynomial norms; characterizing the largest subclass of non-uniform norms where A.Markov implies V.Markov remains open."
+  }
+}
