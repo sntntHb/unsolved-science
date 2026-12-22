@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21844",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Complete machine-checked resolution of Open Question 6 (Section 4, p. 9) from Daniel Gerth and Bernd Hofmann (2022), 'A Note on Open Questions Asked to Analysis and Numerics Concerning the Hausdorff Moment Problem', Eurasian J. Math. Comput. Appl. 10(1):40-50 (arXiv:2206.04127, DOI 10.32523/2306-6172-2022-10-1-40-50). Open Question 6 asks how the operator norm ||H - H_n||_{L(l^2, l^2)} of the infinite Hilbert matrix remainder behaves as a function of the truncation size n. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 5,483 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Headline theorems HilbertRemainder.open_question_6_exact_opNorm and HilbertRemainder.open_question_6_constant_in_n prove that ||H - H_n||_{L(l^2, l^2)} = pi = ||H||_{L(l^2, l^2)} identically for every n in N, establishing the upper bound via Schur's test, midpoint convexity, and Darboux-sum arctangent telescoping, and the sharp lower bound via explicit finitely supported test vectors x^{(n,N)}_i = (i+1)^{-1/2} on n <= i < N giving the quantitative Rayleigh bound pi - 12 / sum_{i=n+1}^N (1/i). Companion theorem HilbertRemainder.open_question_6_finite_truncation_limit proves lim_{N -> infty} ||H_N - H_n|| = pi for every fixed n, explaining the slow logarithmic growth in Figure 4 of Gerth and Hofmann (2022).",
+  "proof_file": "artifacts/sntnthb-hausdorff-moment-oq6/HilbertRemainderOQ6.lean",
+  "artifact_file": "artifacts/sntnthb-hausdorff-moment-oq6/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2206.04127",
+    "https://doi.org/10.32523/2306-6172-2022-10-1-40-50",
+    "https://github.com/sntntHb/hausdorff-moment-hilbert-remainder-oq6-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Gerth Hofmann 2206.04127 Open Question 6 H - H_n",
+      "Hilbert matrix truncation operator norm H - H_n pi",
+      "arXiv:2206.04127 Hausdorff moment problem remainder"
+    ],
+    "claim_delta": "First complete analytic and machine-checked proof of Open Question 6 in Gerth & Hofmann (2022, arXiv:2206.04127), showing ||H - H_n||_{L(l^2, l^2)} = pi identically for all n in N and lim_{N -> infty} ||H_N - H_n|| = pi with explicit O(1/log(N/n)) Rayleigh rate, in 5,483 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Question 6 of Gerth & Hofmann (2022, arXiv:2206.04127): proves ||H - H_n||_{L(l^2, l^2)} = pi = ||H||_{L(l^2, l^2)} for every n >= 0 and lim_{N -> infty} ||H_N - H_n|| = pi.",
+    "why_it_matters": "Settles the exact operator-norm behavior of the Hilbert matrix truncation remainder left open in Gerth & Hofmann (2022) and quantitatively explains the slow logarithmic convergence observed numerically in their Figure 4.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Q, Dedekind-complete R, sqrt, arctan, pi, l^2(N), Schur's test, Hilbert's inequality, and quantitative Rayleigh lower bounds from Init alone in 5,483 lines of Lean 4.",
+    "if_scaled": "If extended to general non-compact Hankel and Toeplitz operators arising in ill-posed moment problems, this constructive spectral-tail framework could yield certified lower bounds on finite-section discretization errors.",
+    "limits": "Settles Open Question 6 completely; Open Question 2 is addressed separately (PR #3305), Open Question 5 was classically settled by Widom (1966), and Open Questions 1, 3, and 4 remain open."
+  }
+}
