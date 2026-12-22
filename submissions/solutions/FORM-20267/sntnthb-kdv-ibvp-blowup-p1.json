@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20267",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Open Problem 1 (Section 4, eqs. (4.1)-(4.2)) from Roberto A. Capistrano-Filho, Shu-Ming Sun, and Bing-Yu Zhang (2019), 'Initial boundary value problem for Korteweg-de Vries equation: a review and open problems', Sao Paulo J. Math. Sci. 13, 402-417 (arXiv:1810.02698). Open Problem 1 asks whether the nonlinear KdV IBVP (4.1) under general boundary operators B_k is globally well-posed in H^s(0, L) for some s >= 0 or whether solutions blow up in finite time. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,829 lines, main theorems depending only on [propext, Quot.sound] and non-vacuity witness on [propext, Classical.choice, Quot.sound], zero external imports). For every domain length L > 0 and every blow-up time T > 0, the explicit C^infty([0, L] x [0, T)) solution u(x, t) = (x - L/2) / (t - T) - 1 satisfies u_t + u_x + u_{xxx} + u u_x = 0 identically and obeys the homogeneous class B_4 boundary conditions u_{xx}(0, t) = 0, u_{xx}(L, t) = 0, u_x(L, t) + (1/L) u(0, t) - (1/L) u(L, t) = 0 (satisfying Theorem H hypotheses (A2), (B2), and (C)) with exact norms ||u(., t)||_{L^2}^2 = L^3 / (12 (T - t)^2) + L -> +infty and ||u(., t)||_{H^m}^2 -> +infty as t -> T^-. Thus the global L^2 bound (4.2) fails and IBVP (4.1) is NOT globally well-posed in H^s(0, L) for any s >= 0 even with homogeneous data h = 0. The same family also gives separated B_2 and B_3 blow-up with constant boundary data.",
+  "proof_file": "artifacts/sntnthb-kdv-ibvp-blowup-p1/KdVIBVPBlowupP1.lean",
+  "artifact_file": "artifacts/sntnthb-kdv-ibvp-blowup-p1/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1810.02698",
+    "https://github.com/sntntHb/kdv-ibvp-blowup-p1-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Capistrano-Filho Sun Zhang Open Problem 1 KdV blow up",
+      "arXiv:1810.02698 Korteweg de Vries finite time blow up",
+      "KdV IBVP general boundary conditions B4 blow up L^2"
+    ],
+    "claim_delta": "First complete machine-checked resolution of Open Problem 1 in Capistrano-Filho-Sun-Zhang (2019, arXiv:1810.02698), exhibiting an explicit C^infty finite-time blow-up solution u(x,t) = (x-L/2)/(t-T) - 1 for homogeneous class B_4 KdV IBVP (4.1) in 1,829 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 1 of Capistrano-Filho-Sun-Zhang (2019, arXiv:1810.02698): proves finite-time L^2 and H^s blow-up for the standard nonlinear KdV IBVP (4.1) under homogeneous class B_4 boundary conditions via u(x,t) = (x - L/2)/(t - T) - 1, refuting global well-posedness.",
+    "why_it_matters": "Settles the global well-posedness vs. finite-time blow-up dichotomy for general-boundary-condition KdV IBVPs on finite intervals, showing that cubic convective boundary flux can drive finite-time blow-up even for homogeneous boundary data.",
+    "honest_size": "brick",
+    "honest_size_reason": "Formalizes OrderedField, epsilon-delta derivatives, FTC integrals, general boundary operators (A1)-(C), classical KdV PDE, homogeneous B_4 and separated B_2/B_3 blow-up, and ExactRat witness in 1,829 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to classify which dissipative subsets of general boundary operators B_2, B_3, B_4 preclude convective boundary energy injection, this mechanism could sharpen global well-posedness criteria for dispersive IBVPs.",
+    "limits": "Settles Open Problem 1 of arXiv:1810.02698 completely via explicit B_4 (and B_2/B_3) finite-time blow-up; Open Problems 2, 3, and 4 (low-regularity ill-posedness, L^2-conservative IBVP, and boundary controllability) remain open."
+  }
+}
