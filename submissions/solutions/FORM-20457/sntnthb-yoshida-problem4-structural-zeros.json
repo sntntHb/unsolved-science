@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20457",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked resolution of Problem 4 from Ruriko Yoshida (2010), 'Open Problems on Connectivity of Fibers with Positive Margins in Multi-dimensional Contingency Tables', Journal of Algebraic Statistics 1(1), pp. 13-26 (DOI: 10.18409/jas.v1i1.5), and the equivalent concluding Open Problem of Fabio Rapallo and Ruriko Yoshida (2010), 'Markov bases and subbases for bounded contingency tables', AISM 62(4), pp. 785-805 (arXiv:0905.4841), strictly disjoint from Conjectures 1, 2, and 3. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,681 lines, 103 declarations, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For an arbitrary I x J structural-zero pattern S and allowed-cell bipartite graph G = (I U J, E) with E = (I x J) \\ S, establishes: (1) problem4_iff_induced_cycle_edge_cover: every positive-margin fiber (r_i > 0, c_j > 0) is connected by degree-2 basic moves (2 x 2 minors in E) if and only if for every induced even cycle C of length 2k >= 6 in E and every inclusion-minimal 0-1 edge cover W of V(G) \\ V(C), the two 0-1 tables cyclePos(C) + W and cycleNeg(C) + W are connected by degree-2 basic moves in E; (2) problem4_iff_bounded_total: equivalently, PosMarginConnected(E) holds iff every positive-margin fiber of total count N <= I + J - 3 is connected by degree-2 basic moves; (3) bound_sharp: for all I >= 3, J >= 3, the finite threshold I + J - 3 is exact (explicit family sharpE(I, J) is connected up to N <= I + J - 4 and disconnected at N = I + J - 3); (4) chordal_bipartite_all_fibers_connected: recovers Ohsugi-Hibi sufficiency for all fibers; (5) non_chordal_pos_connected_4x3: strict separation via the minimal 4 x 3 pattern E43 (C_6 + universal row).",
+  "proof_file": "artifacts/sntnthb-yoshida-problem4-structural-zeros/YoshidaProblem4.lean",
+  "artifact_file": "artifacts/sntnthb-yoshida-problem4-structural-zeros/verify_all.py",
+  "references": [
+    "https://doi.org/10.18409/jas.v1i1.5",
+    "https://arxiv.org/abs/0905.4841",
+    "https://github.com/sntntHb/yoshida-problem4-structural-zeros-pos-margins-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Yoshida 2010 Problem 4 structural zeros positive margins",
+      "Rapallo Yoshida 0905.4841 structural zeros basic moves",
+      "incomplete two-way tables positive margins degree 2"
+    ],
+    "claim_delta": "First complete machine-checked necessary and sufficient characterization of structural-zero patterns S subset I x J whose positive-margin fibers are degree-2 connected (Yoshida 2010 Problem 4 / Rapallo-Yoshida 2010), with sharp finite threshold N <= I + J - 3 and strict separation from chordal bipartite graphs in 2,681 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Yoshida (2010) Problem 4 and Rapallo-Yoshida (2010, arXiv:0905.4841): proves necessary and sufficient conditions for positive-margin degree-2 connectivity of incomplete I x J tables via induced even cycles + minimal edge covers and the sharp finite bound N <= I + J - 3.",
+    "why_it_matters": "Completes the positive-margin counterpart to Ohsugi-Hibi's chordal-bipartite theorem, reducing infinite positive-margin fiber connectivity for any structural-zero pattern to a sharp finite threshold N <= I + J - 3 and proving strict separation via a 4 x 3 pattern.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves induced-cycle/edge-cover iff characterization, finite threshold N <= I + J - 3, sharpness for all I, J >= 3, Ohsugi-Hibi recovery, and minimal 4 x 3 non-chordal separation in 2,681 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to three-way incomplete tables or bounded-cell models with structural zeros, this induced-cycle edge-cover reduction could yield finite decidable connectivity criteria for broader hierarchical contingency-table models.",
+    "limits": "Settles Problem 4 of Yoshida (2010) and the concluding open problem of Rapallo-Yoshida (2010) completely for all finite I x J structural-zero patterns; characterizing polynomial-time graph recognition of PosMarginConnected(E) remains a separate algorithmic question."
+  }
+}
