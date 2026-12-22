@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22074",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked negative resolution of the explicit open question in Remark 8.6 (rmk:if_reflections_functorial) of Manoj Gopalkrishnan, Ezra Miller, and Anne Shiu (2014), 'A geometric approach to the Global Attractor Conjecture', SIAM J. Appl. Dyn. Syst. 13(2), 758-797 (arXiv:1305.5303). Remark 8.6 states: 'However, it is not known whether non-origin vertices of [0, infty]^S are repelling for strongly endotactic networks.' Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,727 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Headline theorem GMSCounterexample.remark_8_6_counterexample constructs exact rationals Q, Cauchy reals R, power-series R.exp, HasDerivAt, and verbatim CRNT definitions from arXiv:1305.5303, proving that even for the 2-species reversible, single-linkage-class, deficiency-zero, detailed-balanced, strongly endotactic linear network 0 <-> A <-> B <-> 0 with unit rate constants k_r = 1 (ODE dx_A/dt = 1 - 2x_A + x_B, dx_B/dt = 1 + x_A - 2x_B), the non-origin vertex (infty, infty) in [0, infty]^2 is NOT repelling (Definition 4.1): for O_1 = (2, infty]^2 and any open O_2 containing (B_0, infty] x (B_1, infty] (B = B_0 + B_1 > 0), the exact positive trajectory x_A(t) = 1 + 4B e^{-t} + 4B e^{-3t}, x_B(t) = 1 + 4B e^{-t} - 4B e^{-3t} starts at (8B + 1, 1) outside O_1 and enters O_2 at t = 1.",
+  "proof_file": "artifacts/sntnthb-gms-remark-8-6-non-repelling/GMSRemark86Disproof.lean",
+  "artifact_file": "artifacts/sntnthb-gms-remark-8-6-non-repelling/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1305.5303",
+    "https://github.com/sntntHb/gms-remark-8-6-non-repelling-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Gopalkrishnan Miller Shiu Remark 8.6 non-origin vertices",
+      "strongly endotactic repelling non-origin vertex 1305.5303",
+      "Global Attractor Conjecture Corollary 6.3 repelling"
+    ],
+    "claim_delta": "First complete machine-checked disproof of the open question in Remark 8.6 of Gopalkrishnan-Miller-Shiu (SIADS 2014, arXiv:1305.5303), proving that even the 2-species reversible deficiency-zero strongly endotactic network 0 <-> A <-> B <-> 0 fails non-origin vertex repulsion at (infty, infty), in 3,727 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves the open question in Remark 8.6 of Gopalkrishnan-Miller-Shiu (2014, arXiv:1305.5303): proves that the non-origin vertex (infty, infty) of [0, infty]^2 is not repelling even for the 2-species reversible strongly endotactic network 0 <-> A <-> B <-> 0.",
+    "why_it_matters": "Rules out replacing Lemma 8.3's projection argument with Corollary 6.3 of Gopalkrishnan-Miller-Shiu (SIGMA 2013) for strongly endotactic networks, showing that uniform vertex repulsion fails at infinity even for linear detailed-balanced networks.",
+    "honest_size": "brick",
+    "honest_size_reason": "Constructs exact rationals Q, Cauchy reals R, power-series R.exp, ODE derivatives, verbatim CRNT strong endotacticity and Definition 4.1 repulsion, and the explicit counterexample in 3,727 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to classify which compactified boundary strata of [0, infty]^S are genuinely repelling under strongly endotactic dynamics, this analysis could sharpen geometric permanence proofs in chemical reaction network theory.",
+    "limits": "Settles Remark 8.6 completely in the negative; the full Global Attractor Conjecture (Conjecture 4.3), Persistence/Permanence (Conjectures 4.4-4.7), and Example 9.5 remain open."
+  }
+}
