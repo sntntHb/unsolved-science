@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20142",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-22",
+  "summary": "Complete machine-checked negative resolution (Answer: No) of Open Problem 24 from Daniel Pellicer, 'Developments and open problems on chiral polytopes' (Ars Mathematica Contemporanea 5(2), 2012, pp. 333-354, DOI 10.26493/1855-3974.183.8a2, p. 347): 'Determine whether for every (any) regular polytope K there exists a chiral extension which covers every extension of K' (and the stronger chiral-only form: whether a chiral extension covers all other chiral extensions of K). Formalized in standalone pure Lean 4 (v4.36.0, Init-only, 5,156 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) for EVERY regular d-polytope K (d >= 2, finite or infinite, orientably or non-orientably regular): (1) Amalgamated Free Product Universal Extension U(K) = Gamma(K) *_{Gamma(F)} (Gamma(F) x <rho_d>) with index-2 rotation subgroup U^+(K); (2) Bass-Serre Free Action: any chiral extension P = U^+(K)/M has kernel M acting freely on the Bass-Serre tree T of U(K); (3) Power-Strictness via Tree-Action Surjection onto Z (amalg_free_subgroup_pow_strict): minimizing translation length d_T(v_0, h_0 v_0) >= 2 produces a signed edge-orbit crossing homomorphism phi: M -> Z with phi(h_0) = +-1, hence h_0 not in M^n for every n >= 2; (4) M^2 vs M^3 Chirality Dichotomy: for at least one n in {2, 3}, the characteristic subgroup N = M^n satisfies N < M and N != N^{rho_0}; (5) Full Quotient Criterion for String C^+-Groups (quotient_criterion_stringCPlus): Q = U^+(K)/N satisfies the full intersection condition in all ranks d+1 >= 3, is chiral, and properly covers P while P covers Q in neither enantiomorphic orientation (no_universal_chiral_extension_of_orientably_regular, pellicer_2012_problem_24_resolved).",
+  "proof_file": "artifacts/sntnthb-chiral-universal-extension-p24/ChiralUniversalExtension.lean",
+  "artifact_file": "artifacts/sntnthb-chiral-universal-extension-p24/verify_all.py",
+  "references": [
+    "https://doi.org/10.26493/1855-3974.183.8a2",
+    "https://github.com/sntntHb/chiral-universal-extension-p24-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pellicer Problem 24 universal chiral extension",
+      "chiral extension covers every chiral extension",
+      "universal chiral extension regular polytope Pellicer"
+    ],
+    "claim_delta": "First complete machine-checked negative resolution of Pellicer (2012) Open Problem 24 for EVERY regular d-polytope K (d >= 2, finite or infinite), proving via Bass-Serre free tree actions, signed edge-orbit surjections onto Z, the M^2 vs M^3 chirality dichotomy, and the string C^+-group quotient criterion that every chiral extension P is properly covered by another chiral extension Q not covered by P in either orientation, in 5,156 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Pellicer (2012) Open Problem 24 in the negative for every regular d-polytope K (d >= 2, finite or infinite): no chiral extension of K covers all chiral extensions of K (and hence none covers all extensions of K).",
+    "why_it_matters": "Settles a 14-year-old foundational problem in abstract polytope theory, contrasting sharply with Schulte's universal regular extension theorem and proving via Bass-Serre theory that chiral extensions form a strictly unbounded upward-directed hierarchy.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes amalgamated free products, Bass-Serre tree action, power-strictness M^n < M, the M^2 vs M^3 chirality dichotomy, and the full rank-(d+1) string C^+-group quotient criterion in 5,156 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to chiral extensions of chiral polytopes or finite-index chiral cover hierarchies, this Bass-Serre power-subgroup technique could help classify infinite towers of chiral polytopes with prescribed facets.",
+    "limits": "Settles Pellicer (2012) Open Problem 24 completely for all regular d-polytopes K (d >= 2, finite or infinite, orientably or non-orientably regular); universal chiral extensions of chiral (non-regular) base polytopes are a separate question."
+  }
+}
