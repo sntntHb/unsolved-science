@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20725",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked affirmative resolution of Problem 2 from Ju Myung Kim and Bentuo Zheng, 'History, Developments and Open Problems on Approximation Properties' (Mathematics 8(7), 1117, 2020, DOI: 10.3390/math8071117), completing all five open problems (Problems 1-5) of the survey and strictly disjoint from our Problem 1, Problem 3, Problem 4, and Problem 5 submissions. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 8,845 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For every real 1 < q < infinity and every Banach space X, we prove that if X* has the (sum l_q)_1-approximation property, then X has the q-approximation property (KimZhengProblem2.kim_zheng_2020_problem2). First, via the Cantor-pairing embedding n -> cantorPair(0, n) of l_q as the m = 0 summand inside (sum l_q)_1, every q-compact set in any Banach space Y is (sum l_q)_1-compact, yielding (sum l_q)_1-AP -> q-AP (hasSumEllQ1AP_implies_hasQAP) and bypassing shrinking-basis restrictions. Second, we prove dual q-AP inheritance (X* has q-AP implies X has q-AP; hasQAP_dual_implies_hasQAP) via an elementary, measure-free proof of the Choi-Kim Representation Theorem (choi_kim_rep) using Hahn-Banach separation, disjoint-block norm decay, a rounding-toward-zero 1/2-net on B_{l_{q^*}^d}, and Fubini's theorem for absolutely summable double series.",
+  "proof_file": "artifacts/sntnthb-kim-zheng-problem-2-ap/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-kim-zheng-problem-2-ap/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/math8071117",
+    "https://github.com/sntntHb/kim-zheng-sum-lq-l1-ap-problem2-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kim Zheng 2020 Problem 2 sum l_q 1-AP",
+      "10.3390/math8071117 Problem 2 approximation property",
+      "dual (sum ell_q)_1-AP implies q-AP Banach space"
+    ],
+    "claim_delta": "First complete Lean 4 proof and affirmative resolution of Problem 2 of Kim and Zheng (Mathematics 2020), showing that X* having the (sum l_q)_1-AP implies X has the q-AP for all 1 < q < infinity in 8,845 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 2 of Kim and Zheng (Mathematics 2020, 10.3390/math8071117) affirmatively: for every 1 < q < infinity and Banach space X, if X* has the (sum l_q)_1-AP then X has the q-AP.",
+    "why_it_matters": "Completes the resolution of all five numbered open problems in Kim and Zheng (2020) via a self-contained, measure-free Lean 4 formalization of subbasis transfer and dual q-AP inheritance.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs reals, rpow, Holder/Minkowski inequalities, Zorn/Hahn-Banach, Banach/dual/operator spaces, (sum l_q)_1-AP -> q-AP, and an elementary measure-free Choi-Kim representation theorem in 8,845 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to mixed Orlicz and Lorentz direct sums E, this Cantor-summand subbasis transfer and finite-block 1/2-net dualization method could settle further E-approximation property inheritance problems.",
+    "limits": "Resolves Problem 2 of Kim and Zheng (2020) for all 1 < q < infinity; Problems 1, 3, 4, and 5 of the survey are addressed in separate submissions."
+  }
+}
