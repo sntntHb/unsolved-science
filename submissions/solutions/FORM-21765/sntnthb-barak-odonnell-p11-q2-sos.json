@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21765",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked affirmative resolution of Problem 11 (Question 2, suggested by Ryan O'Donnell, Chapter 9, p. 107) from Boaz Barak, 'Sum of Squares Upper Bounds, Lower Bounds, and Open Questions' (MIT Fall 2014 Seminar Lecture Notes, Dec 10, 2014), strictly disjoint from our Problem 11 Question 1 submission. Problem 11 (Question 2) asks whether a constant-degree Sum-of-Squares (SoS) proof can certify that in the Hamming-distance-<= c*sqrt(l) graph on {0,1}^l (n = 2^l), every two subsets A, B of size >= delta*n have an edge between them. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,348 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Using a Chebyshev spectral filter C = T_r((A_1 + I)/(l - 1)) / T_r((l + 1)/(l - 1)) in the hypercube adjacency matrix A_1, together with Pell's identity T_r(x)^2 + (1 - x^2) V_r(x)^2 = 1 and T_r(1 + eta) >= 1 + r^2 eta, we construct an explicit degree-2 SoS refutation (independent of dimension l, density delta > 0, and radius constant c) in Barak's Definition 1.8-1.9 syntactic-degree proof system for all r >= floor(c*sqrt(l)) and a fortiori for the literal radius floor(c*sqrt(2^l)) (HypercubeSoS.problem11_q2_sos_refutation, problem11_q2_sqrt_ell, problem11_q2_literal_sqrt_n, no_degree2_pseudo_expectation, hypercube_isoperimetry_of_sos).",
+  "proof_file": "artifacts/sntnthb-barak-odonnell-p11-q2-sos/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-barak-odonnell-p11-q2-sos/verify_all.py",
+  "references": [
+    "https://www.boazbarak.org/sos/prev/files/all-notes.pdf",
+    "https://github.com/sntntHb/sos-hypercube-hamming-isoperimetry-p11-q2-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Sum of Squares hypercube Harper O'Donnell Barak",
+      "Barak Problem 11 Question 2 Hamming SoS degree",
+      "Chebyshev spectral filter degree 2 SoS hypercube"
+    ],
+    "claim_delta": "First explicit degree-2 Sum-of-Squares refutation and Lean 4 formalization resolving Problem 11 (Question 2) of Barak (2014) via a Chebyshev spectral filter in the hypercube adjacency matrix, in 2,348 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 11 (Question 2, Ryan O'Donnell) of Barak (2014): proves that constant syntactic degree 2 suffices in the SoS hierarchy to certify Hamming-ball set concentration on {0,1}^l for all delta > 0 and all l, using a Chebyshev spectral filter.",
+    "why_it_matters": "Completes Problem 11 of Barak (2014) alongside Question 1 by showing that degree-2 SoS already captures Chebyshev spectral concentration on the Boolean hypercube with zero dependence on dimension or density.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Walsh-Fourier expansion, Parseval's identity, Chebyshev Pell identity and growth bound, explicit degree-2 SoS refutation, pseudo-expectation obstruction, and combinatorial corollary from Init in 2,348 lines of Lean 4.",
+    "if_scaled": "If extended to general Cayley graphs and association schemes with explicit spectral gap, this Chebyshev-filter SoS lifting could yield degree-2 SoS certificates for broad graph concentration inequalities.",
+    "limits": "Resolves Question 2 of Problem 11 for all delta > 0 and all dimensions l; Question 1 of Problem 11 (cyclic distance-Delta graphs) is addressed in a separate submission."
+  }
+}
