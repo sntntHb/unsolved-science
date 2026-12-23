@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Problem 27 from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, 'On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory' (Journal of Neutrosophic and Fuzzy Systems, Vol. 3, No. 2, pp. 37-42, 2022, DOI: 10.54216/jnfs.030204), strictly disjoint from all other FORM-20223 submissions (including PRs #3749, #5014-#5047). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,561 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Over K_n(I) for all n >= 1 (where K = F(i) contains a unit-modulus primitive n-th root of unity), we construct the canonical *-algebra and DFT spectral calculus (CyclicRing), prove sharp n >= 3 obstructions forcing the canonical group-ring *-involution (naive_conj_obstruction, real_sq_obstruction), define CyclicNorm, CyclicBanach, CyclicInnerProduct, and CyclicHilbert spaces, prove exact Peirce-decomposition classification bijections for norms, inner products, convergence, Cauchyness, Banach completeness (cyclicBanach_iff_peirce_banach), and Hilbert completeness (cyclicHilbert_iff_peirce_hilbert), and establish spectral Cauchy-Schwarz, Parallelogram Law, Pythagoras, orthogonal projection best approximation (ortho_proj_iff_best_approx), finite-dimensional Riesz representation (riesz_repr_fin), concrete l^2 Hilbert and l^1 Banach models (l2_is_cyclicHilbert, l1_is_cyclicBan), and strict separation (l1_not_hilbert).",
+  "proof_file": "artifacts/sntnthb-open-problem-27-banach-hilbert/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-open-problem-27-banach-hilbert/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-banach-hilbert-op27-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "n-cyclic refined neutrosophic Banach Hilbert vector space",
+      "10.54216/jnfs.030204 Open Problem 27 Banach Hilbert",
+      "Alrida Basheer Ahmad Ali Open Problem 27"
+    ],
+    "claim_delta": "First canonical definition, Peirce-decomposition classification, Riesz/projection/separation theory, and standalone Lean 4 formalization of Banach and Hilbert n-cyclic refined neutrosophic vector spaces for all n >= 1 (Open Problem 27 of JNFS 2022) in 4,561 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 27 of Alrida Basheer, Ahmad, and Ali (JNFS 2022): defines canonical Banach and Hilbert n-cyclic refined neutrosophic vector spaces for all n >= 1 and proves Peirce-decomposition classification, Riesz representation, and l^1/l^2 separation.",
+    "why_it_matters": "Establishes the forced *-involution and spectral order-unit foundation for functional analysis over n-cyclic refined neutrosophic rings across all cyclic orders n >= 1.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes DFT spectral calculus, n >= 3 *-involution obstructions, CyclicBanach/CyclicHilbert spaces, Peirce completeness, Cauchy-Schwarz, orthogonal projection, Riesz representation, and l^1 separation in 4,561 lines of Lean 4.",
+    "if_scaled": "If extended to infinite-dimensional bounded linear operators and C*-module spectral theory over K_n(I), this Peirce-decomposition framework could lift classical Banach and Hilbert space theorems systematically to n-cyclic refined neutrosophic spaces.",
+    "limits": "Resolves Open Problem 27 of JNFS 2022 over K_n(I) for all n >= 1; other open problems in the paper (such as OP14, OP25, OP28-31) are addressed separately."
+  }
+}
