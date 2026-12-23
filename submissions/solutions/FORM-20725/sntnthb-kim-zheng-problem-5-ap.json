@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20725",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked affirmative resolution of Problem 5 (Section 3, p. 13) from J. M. Kim and B. Zheng (2020), 'History, Developments and Open Problems on Approximation Properties', Mathematics 8(7), 1117 (DOI 10.3390/math8071117), strictly disjoint from Problem 3. Problem 5 asks: for 1 < p < infty and a Banach space X, if X* has the (sum c_0)_p-AP, does X have the p-AP? Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 6,910 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Master theorem KimZhengProblem5.problem5_kim_zheng_2020 proves HasSumC0P_AP (DualBanach X) p hp -> HasP_AP X p hp for every real Banach space X and every 1 < p < infty, via: (1) first-block isometric embedding c_0 -> (sum c_0)_p showing (sum c_0)_p-AP implies uniform finite-rank approximation on every norm-null sequence (sumC0P_AP_approx_null_seq); (2) real Hahn-Banach separation proved from scratch via Bourbaki-Witt (hahn_banach_sep); and (3) dual representation of (l_p(X))* into l_q(X*) (lp_dual_rep) with telescoping rescaling.",
+  "proof_file": "artifacts/sntnthb-kim-zheng-problem-5-ap/KimZhengProblem5AP.lean",
+  "artifact_file": "artifacts/sntnthb-kim-zheng-problem-5-ap/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/math8071117",
+    "https://github.com/sntntHb/kim-zheng-sum-c0-p-ap-problem5-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kim Zheng Problem 5 c_0 p-AP 10.3390/math8071117",
+      "sum c_0 p-AP dual Banach space p-AP",
+      "Kim Zheng 2020 Approximation Properties Problem 5"
+    ],
+    "claim_delta": "First proof and Lean 4 formalization of Problem 5 of Kim & Zheng (2020, Mathematics 8(7):1117), proving (sum c_0)_p-AP on X* implies p-AP on X for every real Banach space X and every 1 < p < infty, in 6,910 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 5 of Kim & Zheng (2020, DOI 10.3390/math8071117) affirmatively: proves for every real Banach space X and 1 < p < infty that if X* has the (sum c_0)_p-AP, then X has the p-AP.",
+    "why_it_matters": "Settles the dual-to-predual E-AP transfer question for l_p-direct sums of c_0 via Bourbaki-Witt Hahn-Banach separation and l_p(X)* duality.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs R, Young/Holder/Minkowski, Bourbaki-Witt Hahn-Banach separation, (l_p(X))* dual representation, and (sum c_0)_p-AP to p-AP duality from Init alone in 6,910 lines of Lean 4.",
+    "if_scaled": "If applied to general l_p-sums of Banach spaces with unconditional bases, this constructive Bourbaki-Witt separation and sequence-space duality framework could settle further E-AP duality problems.",
+    "limits": "Settles Problem 5 for every real Banach space X and every 1 < p < infty; Problem 3 and other open problems in Kim & Zheng (2020) are addressed separately."
+  }
+}
