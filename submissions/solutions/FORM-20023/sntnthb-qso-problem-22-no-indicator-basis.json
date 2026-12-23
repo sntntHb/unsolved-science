@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20023",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked negative resolution of Open Problem 22 (Section 17, Topological conjugacy) from R. N. Ganikhodzhaev and U. A. Rozikov (arXiv:0902.4207; also Problem 2.47 in Ganikhodzhaev-Mukhamedov-Rozikov, IDA-QP 14(2):279-335, 2011), strictly disjoint from Problem 10 and Problem 12 (PR #3649). Problem 22 asks whether there exists a finite complete system of polynomial indicators for topological conjugacy of quadratic stochastic operators (QSOs) and to find its basis. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,624 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For every dimension m >= 2 and every Archimedean ordered field R (with concrete QField non-vacuity witness), using the 1-parameter radial contraction QSO family W_s(x) = (1-s)x + s*e_0 on S^{m-1} (all W_s for s in (0,1) topologically conjugate to W_{1/2} via explicit piecewise-linear radial homeomorphisms, while W_s -> W_0 = id which has distinct fixed points e_0 != e_1), we prove no finite or infinite complete system of closed-interval continuous or polynomial indicators (nor any basis) exists (QSOProblem22.no_complete_continuous_closed_interval_system, problem22_no_finite_complete_poly_system, problem22_no_basis).",
+  "proof_file": "artifacts/sntnthb-qso-problem-22-no-indicator-basis/QSOProblem22.lean",
+  "artifact_file": "artifacts/sntnthb-qso-problem-22-no-indicator-basis/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/0902.4207",
+    "https://github.com/sntntHb/qso-topological-conjugacy-p22-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ganikhodzhaev Rozikov Problem 22 topological conjugacy",
+      "Problem 2.47 QSO complete system of indicators",
+      "arXiv:0902.4207 topological conjugacy indicators basis"
+    ],
+    "claim_delta": "First proof and Lean 4 formalization resolving Open Problem 22 / Problem 2.47 of Ganikhodzhaev-Mukhamedov-Rozikov (arXiv:0902.4207) negatively for all m >= 2, proving no finite or infinite complete continuous/polynomial closed-interval indicator system or basis exists, in 2,624 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 22 / Problem 2.47 of Ganikhodzhaev-Mukhamedov-Rozikov (arXiv:0902.4207) negatively for all m >= 2: proves no complete finite or infinite continuous/polynomial closed-interval indicator system or basis exists for QSO topological conjugacy.",
+    "why_it_matters": "Rules out closed-interval polynomial or continuous invariants on heredity coefficients as a complete classifier for QSO topological conjugacy in every dimension m >= 2.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs radial contraction QSOs, explicit piecewise-linear radial homeomorphisms, coefficient-limit closure, and fixed-point obstruction over any Archimedean ordered field in 2,624 lines of Init-only Lean 4.",
+    "if_scaled": "If applied to semialgebraic or non-closed invariant hierarchies in polynomial dynamics on simplices, this radial-degeneration obstruction framework could delineate minimal topological complexity needed to classify conjugacy classes.",
+    "limits": "Settles Problem 22 / Problem 2.47 completely for all m >= 2; Problem 10 and Problem 12 (PR #3649) are addressed separately."
+  }
+}
