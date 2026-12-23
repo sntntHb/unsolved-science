@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21879",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Problem 4 (Section 2, p. 6) from Francesco G. Russo (2019), 'A Short Survey and Open Questions on Compact Q-Groups', Axioms 8(4), 128 (DOI 10.3390/axioms8040128). Problem 4 asks whether a compact p-group G of finite exponent exp(G) = p^e that is a Q-group has G/F(G) cyclic/procyclic and whether any such group can be nonsolvable. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,901 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Evaluating Definition 3 at m = e = log_p(exp(G)) shows |G| = |G : cl(Omega_e(G))| = b_{p^e}(G) * p^e <= p^{2e} < infty, collapsing G to a finite p-group of order p^k (k <= 2e) (Form21879.compact_qgroup_is_finite). Via Lagrange's theorem, orbit-stabilizer, class equation, and strong induction on k, we prove G is nilpotent (compact_qgroup_is_nilpotent), solvable (compact_qgroup_is_solvable, no_nonsolvable_compact_qgroup), and satisfies F(G) = G so G/F(G) is trivial and cyclic/procyclic (compact_qgroup_fitting_eq_top, compact_qgroup_quotient_fitting_cyclic), with Q_8 explicitly formalized as a nonabelian witness (exists_nonabelian_compact_qgroup).",
+  "proof_file": "artifacts/sntnthb-compact-qgroups-problem4/CompactQGroupsProblem4.lean",
+  "artifact_file": "artifacts/sntnthb-compact-qgroups-problem4/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/axioms8040128",
+    "https://github.com/sntntHb/compact-qgroups-problem4-russo-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Francesco Russo Compact Q-Groups Problem 4",
+      "10.3390/axioms8040128 Q-groups Fitting subgroup",
+      "compact p-group finite exponent Q-group solvable"
+    ],
+    "claim_delta": "First complete proof and Lean 4 formalization of Problem 4 of Russo (2019, Axioms 8(4):128), proving every compact p-group of finite exponent that is a Q-group is finite of order <= p^{2e}, nilpotent, solvable, and satisfies F(G) = G with G/F(G) trivial/cyclic, in 1,901 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves both parts of Problem 4 of Russo (2019, DOI 10.3390/axioms8040128): every compact p-group of finite exponent that is a Q-group is finite, nilpotent, solvable, and satisfies F(G) = G (so G/F(G) is trivial and cyclic/procyclic).",
+    "why_it_matters": "Settles the structural and solvability question for compact p-groups of finite exponent in the Q-group hierarchy and rules out nonsolvable compact finite-exponent Q-groups.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves finiteness collapse |G| <= p^{2e}, Lagrange's theorem, class equation, nilpotency, solvability, F(G) = G, and the nonabelian Q_8 witness from Init alone in 1,901 lines of Lean 4.",
+    "if_scaled": "If extended to compact Q-groups of infinite exponent or profinite Q-groups across multiple primes, this constructive finite-quotient framework could help classify profinite groups defined by breadth-index bounds.",
+    "limits": "Settles Problem 4 for compact p-groups of finite exponent; infinite-exponent compact Q-groups and other open problems in Russo (2019) are outside scope."
+  }
+}
