@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21809",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked negative resolution of the explicit open question in the Remark following Theorem 7 of M. Guo, X. Li, and Y. Su, 'On an open question of V. Colao and G. Marino presented in the paper Krasnoselskii-Mann method for non-self mappings' (SpringerPlus 5:1328, 2016, DOI: 10.1186/s40064-016-2977-8, PMC4980868), which asks whether the convergence thesis of Theorem 7 holds without a priori restrictions on the adaptive step sizes alpha_n. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,546 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Over any Archimedean ordered field R (and concretely witnessed on RatF) in 2D Euclidean space H = R^2 on the strictly convex ellipse C = {(u,v) : u^2 + 4v^2 <= 1} from x_0 = (21/29, 10/29), we construct two purely algebraic counterexamples: (1) Regime B (GuoLiSuCounterexample.guo_li_su_remark_counterexample_regime_B), a countable family of strictly non-self isometric inward planar rotations with unique common fixed point (0,0) and uniform displacement lower bound ||T_n x - x||^2 >= (36/25)||x||^2 where Algorithm (4) yields alpha_n -> 1 with sum(1 - alpha_n) <= 4/3 < infinity yet ||x_n||^2 > 5/8 for all n (disproving Theorem 7(1) without a priori bounds and proving the S-condition in Theorem 7(2) is strictly necessary); and (2) Regime C (guo_li_su_remark_counterexample_regime_C), a stuttered uniformly weakly closed family where alpha'_n -> 1 AND sum(1 - alpha'_n) = +infinity yet ||x'_n||^2 > 5/8 for all n.",
+  "proof_file": "artifacts/sntnthb-guo-li-su-remark-disproof/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-guo-li-su-remark-disproof/verify_all.py",
+  "references": [
+    "https://doi.org/10.1186/s40064-016-2977-8",
+    "https://github.com/sntntHb/guo-li-su-remark-counterexample-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Guo Li Su 2016 Remark open question alpha_n",
+      "Colao Marino Krasnoselskii-Mann non-self open question",
+      "10.1186/s40064-016-2977-8 without assumptions a priori"
+    ],
+    "claim_delta": "First disproof and standalone Lean 4 formalization resolving the Remark open question of Guo, Li, and Su (SpringerPlus 2016) in both summable (Regime B) and divergent (Regime C) step-size regimes in 3,546 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves the Remark open question of Guo, Li, and Su (SpringerPlus 2016): constructs explicit 2D planar-rotation counterexamples on an ellipse showing Algorithm (4) can fail to converge weakly or strongly without a priori bounds on alpha_n.",
+    "why_it_matters": "Proves that the a priori restriction on alpha_n in Theorem 7(1) and the S-condition in Theorem 7(2) of Guo-Li-Su (2016) cannot be dropped even for isometric non-self mappings on a strictly convex 2D ellipse.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs algebraic planar-rotation families on a strictly convex 2D ellipse in both summable and divergent regimes, proving all Theorem 7 hypotheses and uniform non-convergence ||x_n||^2 > 5/8 in 3,546 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to Halpern or viscosity non-self schemes in general Hilbert spaces, this boundary-tangency ellipse rotation construction could test the sharpness of adaptive step-size assumptions across non-self fixed-point algorithms.",
+    "limits": "Disproves the Remark open question of Guo-Li-Su (2016) completely for Algorithm (4) in both summable and non-summable 1 - alpha_n regimes."
+  }
+}
