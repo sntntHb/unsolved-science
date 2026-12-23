@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20162",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked Lean 4 (v4.36.0, Init-only, 853 lines, 8 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only) resolution of the Section 5 (p. 10) three-permutation compression function indifferentiability open problem from Andreeva, Mennink, and Preneel (2015), 'Open Problems in Hash Function Security' (DCC 77(2-3), pp. 611-631, DOI 10.1007/s10623-015-0096-0; strictly disjoint from Section 3 BCM indifferentiability and from PR #2319 on Section 5 sum-capture). We establish the complete indifferentiability dichotomy across all four collision-secure classes {F1, F2, F3, F4} of Mennink and Preneel (CRYPTO 2012, [89]): (1) Universal 6-query differentiability of F1 and F2 (F1_four_point_xor, F2_four_point_xor, indiff_advantage_lower_bound), remarkably including F2, the unique class of 48 schemes achieving optimal 2^(n/2) collision resistance and optimal 2^(2n/3) preimage resistance: an explicit distinguisher making 2 queries to pi1, 4 distinct queries to F, and 0 queries to pi2, pi3 accepts with probability 1 in the real world for all n >= 1 and all permutations (pi1, pi2, pi3), and with probability at most (floor(qS/2)*(2^n - 1) + 2^n)/2^(2n) <= (qS + 2)/2^(n+1) against every adaptive qS-query simulator SimTree n qS, giving advantage >= 1 - (qS + 2)/2^(n+1); (2) Exact zero-loss bi-directional indifferentiability equivalence between F4 and F3 (Shrimpton-Stam, proven indifferentiable by Czajkowski 2021) via F4(x1,x2) = F3(x1,x2) XOR x2 and the measure-preserving involution shiftOracle (F4_F3_exact_indiff_equivalence, mennink_preneel_indifferentiability_dichotomy). Verified by verify_all.py across real-world and exhaustive/adversarial ideal-world checks.",
+  "proof_file": "artifacts/sntnthb-mennink-preneel-three-perm-indiff/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-mennink-preneel-three-perm-indiff/verify_all.py",
+  "references": [
+    "https://doi.org/10.1007/s10623-015-0096-0",
+    "https://github.com/sntntHb/mennink-preneel-three-perm-indiff-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Mennink Preneel three permutations indifferentiability",
+      "CRYPTO 2012 F1 F2 F3 F4 indifferentiability compression",
+      "Andreeva Mennink Preneel 2015 Section 5 indifferentiability"
+    ],
+    "claim_delta": "First complete indifferentiability dichotomy for all four collision-secure classes {F1, F2, F3, F4} of Mennink-Preneel (CRYPTO 2012, [89]), proving 6-query differentiability of F1 and F2 (including the unique 2^(2n/3)-preimage class F2) and exact equivalence of F4 to F3 in 853 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Proves F1 and F2 of Mennink-Preneel (CRYPTO 2012) are differentiable from a random oracle in 6 queries with advantage >= 1 - (qS + 2)/2^(n+1), and proves exact zero-loss indifferentiability equivalence between F4 and F3 (Shrimpton-Stam).",
+    "why_it_matters": "Resolves the Section 5 (p. 10) open problem of Andreeva-Mennink-Preneel (2015) for [89], revealing that the unique optimal preimage-resistant class F2 has zero indifferentiability security while F4 inherits F3's indifferentiability.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes all 4 Mennink-Preneel classes, the 4-point XOR distinguisher, adaptive SimTree decision-tree ideal-world bounds, and the shiftOracle equivalence F4 <-> F3 in 853 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to the two-permutation compression functions of [113] (Rogaway-Steinberger) and multi-permutation sponge modes, this decision-tree and four-point stencil framework could classify indifferentiability across permutation-based designs.",
+    "limits": "Settles all four collision-secure classes {F1, F2, F3, F4} of Mennink-Preneel [89]; the positive indifferentiability bound for F3 (Shrimpton-Stam [117]) is cited from Czajkowski (2021) and transferred losslessly to F4 via F4_F3_exact_indiff_equivalence."
+  }
+}
