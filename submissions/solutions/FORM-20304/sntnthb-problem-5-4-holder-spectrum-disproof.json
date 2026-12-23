@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20304",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked disproof of Problem 5.4 (G. Lancien and B. Randrianantoanina, p. 56: 'Does there always exist C > 0 so that B(X, Y) = B_C(X, Y)?') in the metric-space setting, from V. K. Maslyuchenko and A. M. Plichko (eds.), 'Some Open Problems on Functional Analysis and Function Theory' (Extracta Mathematicae 20(1), 2005, pp. 51-70; handle 10662/16999), strictly disjoint from PR #2370 (which addresses Problem 5.5). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,781 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Constructing Dedekind reals, suprema/infima, real powers, McShane's extension theorem, and metric spaces, we define the snowflake target space Y = (R, sqrt|u - v|) and the disjoint-union metric space X = DisjointUnion_{n >= 0} ({0, ..., m_n}, |i - j|^{gamma_n}) with m_n = 2^{4(n+2)(n+1)} and gamma_n = (n+3)/(2(n+2)), and prove that B(X, Y) = (0, 1) exactly (B_union_eq_open_unit_interval) whereas for every C > 0, B(X, Y) != B_C(X, Y) (Problem5_4.problem_5_4_disproved), witnessed by alpha_n = (2n+5)/(2(n+3)) in (0, 1) with C < n < 2^{n+1}.",
+  "proof_file": "artifacts/sntnthb-problem-5-4-holder-spectrum-disproof/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-problem-5-4-holder-spectrum-disproof/verify_all.py",
+  "references": [
+    "http://hdl.handle.net/10662/16999",
+    "https://github.com/sntntHb/holder-extension-spectrum-p5-4-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Lancien Randrianantoanina Problem 5.4 B_C(X,Y)",
+      "Extracta Mathematicae 20 2005 Problem 5.4 Holder",
+      "B(X,Y) = B_C(X,Y) metric space counterexample"
+    ],
+    "claim_delta": "First disproof of Lancien-Randrianantoanina Problem 5.4 in the metric-space setting via an explicit snowflake target Y = (R, sqrt|u-v|) and multiscale disjoint-union metric space X with B(X,Y) = (0,1) != B_C(X,Y) for all C > 0 in 3,781 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Problem 5.4 of Lancien and Randrianantoanina (Extracta Math. 2005) in the metric-space setting by constructing explicit metric spaces (X, Y) with B(X, Y) = (0, 1) yet B_C(X, Y) != B(X, Y) for every C > 0.",
+    "why_it_matters": "Shows that the union B(X, Y) = Union_{C > 0} B_C(X, Y) of Holder extension exponents need not stabilize at any single finite extension constant C for general metric spaces.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Dedekind reals, real powers, McShane's extension theorem, the multiscale metric space X and snowflake space Y, B(X,Y)=(0,1), and the disproof for all C > 0 in 3,781 lines of Init-only Lean 4.",
+    "if_scaled": "If adapted via nonlinear isometric embeddings into Banach spaces, similar multiscale snowflake-exponent constructions could test whether B(X, Y) = B_C(X, Y) can also fail in the Banach-space setting of Problem 5.4.",
+    "limits": "Disproves Problem 5.4 in the metric-space setting (one of the two settings posed on p. 56); the Banach-space setting of Problem 5.4 remains open, and Problem 5.5 is addressed separately in PR #2370."
+  }
+}
