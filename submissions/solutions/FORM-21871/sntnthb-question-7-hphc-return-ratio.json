@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21871",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Question 7 from E. Csaki and A. Foldes (2024), 'Some Open Questions About the Anisotropic Random Walks' (Entropy 26(12), 1082, DOI 10.3390/e26121082), strictly disjoint from PR #3349 (Question 1), our Questions 4 & 6 submission, and our Question 5 submission. Open Question 7 asks why the asymptotic 2N-step return probability of the Half-Plane Half-Comb (HPHC) walk is exactly twice that of the planar Simple Symmetric Random Walk (SSRW). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,957 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). We prove the exact SSRW return formula P^SSRW(S_{2N}=(0,0)) = u_N^2 (HPHCQuestion7.ssrwReturn_eq), the exact vertical-bridge-skeleton decomposition P^HPHC(S_{2N}=(0,0)) = sum_{m=0}^N W(m, N-m) u_m u_{N-m} (hphcReturn_decomp), the exact closed-form Catalan convolution formula N(m, 2j-1) = N(m, 2j) = sum_{r=0}^{j-1} C_r C_{m-1-r} giving sharp Chung-Feller uniformity bounds (bridgeCount_eq_closed), and the full epsilon-N_0 asymptotic limit lim_{N->infty} P^HPHC_{2N} / P^SSRW_{2N} = int_0^1 du / sqrt(u) = 2 (hphc_return_ratio_tendsto_two), together with the dual Fourier two-half-plane explanation where setting p_- = 1/2 eliminates the lower-half-plane horizontal diffusion term sqrt(gamma_- - 1).",
+  "proof_file": "artifacts/sntnthb-question-7-hphc-return-ratio/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-question-7-hphc-return-ratio/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/e26121082",
+    "https://github.com/sntntHb/anisotropic-walks-hphc-return-ratio-q7-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "half-plane half-comb Question 7 Csaki Foldes",
+      "HPHC return probability twice SSRW Chung-Feller",
+      "Entropy 26 1082 Question 7 anisotropic random walk"
+    ],
+    "claim_delta": "First rigorous path-space Chung-Feller and Catalan-convolution proof and Lean 4 formalization resolving Open Question 7 of Csaki & Foldes (2024), establishing P^HPHC_{2N} / P^SSRW_{2N} -> int_0^1 du/sqrt(u) = 2 in 4,957 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Question 7 of Csaki & Foldes (2024, Entropy 26:1082): proves via exact bridge decomposition, Catalan convolution, and Chung-Feller uniformity that the HPHC-to-SSRW return probability ratio converges to E[1/sqrt(U)] = int_0^1 u^{-1/2} du = 2.",
+    "why_it_matters": "Gives both a transparent probabilistic mechanism (Chung-Feller averaging of the 1/sqrt(U) horizontal boost) and a dual Fourier explanation for the exact factor-of-2 return enhancement of the HPHC walk.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves the exact 2N-step bridge-skeleton decomposition, Catalan convolution formula, non-asymptotic Chung-Feller bounds, Chebyshev concentration, and full epsilon-N_0 limit ratio = 2 from Init in 4,957 lines of Lean 4.",
+    "if_scaled": "If extended to general piecewise-constant multi-strip or two-half-plane anisotropic lattices, this bridge-occupancy averaging method could explain exact asymptotic return constants across broader inhomogeneous walks.",
+    "limits": "Resolves Open Question 7 of Csaki & Foldes (2024) for the HPHC walk; other questions in the survey (Questions 1, 4, 5, 6, 11-12) are addressed separately."
+  }
+}
