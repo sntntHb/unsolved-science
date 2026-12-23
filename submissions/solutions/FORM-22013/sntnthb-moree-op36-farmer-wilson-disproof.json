@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22013",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked complete disproof of Open Problem 36 ('Farmer-Wilson variant of the Artin conjecture') from Pieter Moree, 'Artin's Primitive Root Conjecture - A Survey' (Integers 12A (2012), #A13; arXiv:math/0412262, Section 10), originally formulated in D. W. Farmer and K. Wilson (Ramanujan J. 15 (2008), 205-218; arXiv:math/0408221, Section 4), strictly disjoint from PR #1867 (which addresses Moree's Conjecture 3 on near-primitive roots). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,053 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). We refute the conjecture 'if gcd(d, bM) = 1 then there exist integers k, n such that b = 2^n (mod d + kM)' via the explicit counterexample b = 3, d = 7, M = 24 (gcd(7, 72) = 1), the infinite counterexample family 24 | M and d = 7 or 17 (mod 24) (FarmerWilsonDisproof.infinite_counterexample_family), and the exact Farmer-Wilson Proposition 4.3 matrix-generation form 2^n b + alpha*(d + bNk) = 1 with witness N = 8, b = 3, d = 7 (disproof_farmer_wilson_int, disproof_farmer_wilson_pos, disproof_farmer_wilson_matrix_form). Proving Gauss's Lemma from first principles (gauss_lemma) and evaluating at a = 2 and a = 3 (gauss_two, gauss_three), we lift the quadratic character obstruction to all odd u coprime to 3: every modulus m = d + kM = 7 or 17 (mod 24) has even Jacobi characters chi_2(|m|) = +1 and chi_3(|m|) = -1, contradicting both m | (2^n - 3) for all n >= 0 and m | (3 * 2^r - 1) for all r >= 0 (negative exponents).",
+  "proof_file": "artifacts/sntnthb-moree-op36-farmer-wilson-disproof/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-moree-op36-farmer-wilson-disproof/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/math/0412262",
+    "https://arxiv.org/abs/math/0408221",
+    "https://github.com/sntntHb/moree-open-problem-36-farmer-wilson-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Farmer Wilson Artin 2^n d + kM counterexample",
+      "Moree Open Problem 36 Farmer-Wilson disproof",
+      "arXiv:math/0408221 weak Artin conjecture false"
+    ],
+    "claim_delta": "First complete disproof and infinite counterexample family (b=3, d=7, M=24; 24|M, d=7,17 mod 24) refuting Open Problem 36 (Farmer-Wilson variant of Artin's conjecture) in Moree (2012), proved via Gauss's Lemma and quadratic characters in 1,053 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Open Problem 36 of Moree (2012) / Farmer-Wilson (2008): proves that for b = 3, d = 7, M = 24 (and an infinite family), no integers k, n satisfy 3 = 2^n (mod d + kM), and refutes the Proposition 4.3 matrix-generation equation.",
+    "why_it_matters": "Exposes a global quadratic reciprocity obstruction that blocks every modulus d + kM (prime or composite, positive or negative) and every integer exponent n in the Farmer-Wilson relaxation of Artin's primitive root conjecture.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves Gauss's Lemma, quadratic character evaluations for 2 and 3, strong-induction lifting to all odd moduli coprime to 3, and refutes the integer, positive-exponent, and matrix forms in 1,053 lines of Init-only Lean 4.",
+    "if_scaled": "Classifying all quadratic and higher power-residue obstructions to b = a^n (mod d + kM) could identify the exact local-to-global compatibility conditions required for corrected Farmer-Wilson converse-theorem hypotheses.",
+    "limits": "Disproves Open Problem 36 (Farmer-Wilson variant) of Moree (2012) completely; other conjectures in Moree's survey (such as Artin's conjecture itself or Conjecture 3 in PR #1867) remain separate."
+  }
+}
