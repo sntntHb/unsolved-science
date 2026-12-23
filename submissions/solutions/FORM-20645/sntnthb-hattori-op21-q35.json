@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20645",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked negative resolution of Open Problem 2.1 and Question (35) (pp. 13-14, Eqs. (28)-(33), (35)) from Tetsuya Hattori, 'Open problems to an infinite system of quasi-linear partial differential equations with non-local terms' (RIMS Kokyuroku Vol. 1952, 2015, pp. 9-16; OpenAlex W1227083420). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,183 lines, 4 main theorems strictly on [propext, Classical.choice, Quot.sound], zero external imports). Substituting Hattori's candidate initial data (28)-(31) into the integral operator G(theta) and applying Tonelli's theorem with 1 - exp(-x) <= x yields an A_a-independent contraction bound: with time step Delta_t = delta / (2(M_W + 1)) (contraction factor <= 1/2), every bounded fixed point of G on [0, 1] x [0, T] must equal the trivial constant flow theta(y0, t) = y0 (hattori_constant_flow_is_fixed_point, hattori_open_problem_2_1_unique_constant_flow), proving that no non-constant bounded fixed-point flow exists even for unbounded L^1 intensities w_a^* and vanishing scales A_a (hattori_open_problem_2_1_no_nonconstant_flow). For Question (35), for every eps > 0 and every flow uniformly continuous at t = 0 with theta(z, 0) = z, there exists t0 in (0, min(T, eps)] with G(theta)(0, t0) < eps * t0, proving that the Schauder candidate set tilde_Theta_T is strictly disjoint from its image: G(tilde_Theta_T) cap tilde_Theta_T = empty (hattori_question_35_disjoint).",
+  "proof_file": "artifacts/sntnthb-hattori-op21-q35/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-hattori-op21-q35/verify_all.py",
+  "references": [
+    "https://openalex.org/W1227083420",
+    "https://github.com/sntntHb/hattori-nonlocal-quasilinear-op21-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Hattori 2015 RIMS 1952 Open Problem 2.1 non-local",
+      "Hattori evaporation fluid fixed point Question 35",
+      "Funkcialaj Ekvacioj 60 171 Hattori Open Problem 2.1"
+    ],
+    "claim_delta": "First negative resolution of Hattori (2015) Open Problem 2.1 and Question (35): proves via an A_a-independent step-contraction bound that theta(y0, t) = y0 is the unique bounded fixed point and G(tilde_Theta_T) cap tilde_Theta_T = empty in 1,183 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 2.1 and Question (35) of Hattori (RIMS Kokyuroku 1952, 2015) negatively: proves no non-constant bounded fixed-point flow exists for candidate data (28)-(31) and G(tilde_Theta_T) is disjoint from tilde_Theta_T.",
+    "why_it_matters": "Shows that Hattori's Schauder fixed-point ansatz on tilde_Theta_T cannot yield non-constant non-uniqueness examples for the nonlocal quasilinear evaporation system, even with vanishing A_a and L^1 intensities.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the Tonelli step-contraction uniqueness argument, non-existence of non-constant bounded fixed points, and disjointness of G(tilde_Theta_T) from tilde_Theta_T in 1,183 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to non-Lipschitz evaporation intensities violating the L^1 Tonelli bound, this step-contraction threshold could isolate the exact regularity needed for non-uniqueness in nonlocal quasilinear flows.",
+    "limits": "Resolves Open Problem 2.1 and Question (35) of Hattori (2015); Conjecture 2.1 (general uniqueness without Lipschitz condition) and Open Problem 2.2 (stationary solutions) remain open."
+  }
+}
