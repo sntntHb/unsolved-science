@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21871",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Question 3 (Section 4, Local Time, immediately after Theorem 14 and eq. (23)) of E. Csaki and A. Foldes, 'Some Open Questions About the Anisotropic Random Walks' (Entropy 26(12), 1082, 2024, DOI: 10.3390/e26121082), strictly disjoint from PR #3349 (symmetric layered walks) and our Open Questions 4, 5, 6, and 7 submissions. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 12,742 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Using a purely probabilistic pathwise vertical-time decomposition (KCombReturnProb.master_prob_decomp), coupled horizontal-length freezing (freeze_r_bound_rel), and local-time homogenization with Chebyshev concentration (frozen_sum_asymptotic), we prove uniformly for every K-comb (both 0 in B and 0 not in B) with backbone weight A_K = sum_{j in B} (1/(2 p_j) - 1) > 0 that lim_{N -> inf} (P_comb(K.p, 2N, 0, 0) / b_N)^2 = 1 / (8 (K.p 0)^2 A_K), i.e., P(C(2N) = (0,0)) ~ 1 / (2 sqrt(2) p_0 sqrt(A_K) Gamma(1/4) N^{3/4}) (kcomb_return_prob_asymptotic). Specializing to the standard 2D comb (B = {0}, p_0 = 1/4, A_1 = 1) yields squared limit 2, i.e. sqrt(2) / (Gamma(1/4) N^{3/4}) (standard_2d_comb_return_prob_asymptotic), formally proving a factor-of-2 amplitude correction to eq. (23) of Csaki and Foldes (2024) (standard_2d_comb_disproves_eq23_constant).",
+  "proof_file": "artifacts/sntnthb-question-3-kcomb-return-prob/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-question-3-kcomb-return-prob/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/e26121082",
+    "https://github.com/sntntHb/anisotropic-walks-kcomb-return-prob-q3-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Csaki Foldes 2024 K-comb Open Question 3 return",
+      "anisotropic random walk K-comb probabilistic proof eq 23",
+      "10.3390/e26121082 Open Question 3 Gamma(1/4)"
+    ],
+    "claim_delta": "First purely probabilistic proof, general K-comb generalization, exact factor-of-2 correction to eq. (23), and standalone Lean 4 formalization resolving Open Question 3 of Csaki and Foldes (Entropy 2024) in 12,742 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Question 3 of Csaki and Foldes (Entropy 2024): gives a probabilistic proof of the 2D comb return probability asymptotic, generalizes it to every K-comb, and corrects a factor-of-2 constant in eq. (23).",
+    "why_it_matters": "Replaces analytic generating-function calculations with a direct probabilistic local-time homogenization proof valid for all K-combs and fixes the printed constant in eq. (23) of Csaki and Foldes (2024).",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes exact pathwise vertical-time decomposition, horizontal-length freezing, local-time homogenization, general K-comb return asymptotics, and the eq. (23) constant correction in 12,742 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-dimensional comb lattices and periodically weighted anisotropic grids, this pathwise decomposition and local-time homogenization technique could yield probabilistic return-probability asymptotics across inhomogeneous lattices.",
+    "limits": "Resolves Open Question 3 of Csaki and Foldes (2024) completely for all finite non-empty K-combs; other open questions in the paper (such as Questions 4, 5, 6, and 7) are addressed separately."
+  }
+}
