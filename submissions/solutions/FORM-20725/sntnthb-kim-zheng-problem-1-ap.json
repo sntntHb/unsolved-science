@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20725",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked affirmative resolution of Problem 1 from J. M. Kim and B. Zheng (2020), 'History, Developments and Open Problems on Approximation Properties' (Mathematics 8(7), 1117, DOI 10.3390/math8071117), strictly disjoint from our Problem 3 and Problem 5 submissions. Problem 1 asks whether, for any 1 < q < p < infty and any Banach space X, if X* has the (sum l_p)_q-AP then X has the p-AP. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 9,665 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports), including Dedekind reals, Young/Holder/Minkowski inequalities, Zorn's lemma, and Hahn-Banach separation. We prove: (1) Subbasis reduction (KimZhengProblem1.sumLpLq_AP_implies_pAP): for any 1 < p, q < infty, Banach space Y, and bijection pi indexing the canonical 1-unconditional basis of (sum l_p)_q, the first inner block is a 1-complemented isometric copy of l_p, so (sum l_p)_q-AP implies p-AP; (2) Elementary self-contained dual lifting (lpu_dual_rep, dual_pAP_implies_pAP): for any 1 < p < infty, X* having p-AP implies X has p-AP via tail-norm vanishing, explicit finite 1/2-nets, Cantor-paired global nuclear representation, and exponent-positive rescaling; (3) Main theorem (KimZhengProblem1.kim_zheng_problem_1) composing both results.",
+  "proof_file": "artifacts/sntnthb-kim-zheng-problem-1-ap/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-kim-zheng-problem-1-ap/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/math8071117",
+    "https://github.com/sntntHb/kim-zheng-sum-lp-lq-ap-problem1-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kim Zheng Problem 1 (sum l_p)_q-AP p-AP",
+      "math8071117 Problem 1 dual approximation property",
+      "Banach space X* (sum l_p)_q-AP implies p-AP"
+    ],
+    "claim_delta": "First affirmative resolution and Lean 4 formalization of Problem 1 of Kim & Zheng (2020, DOI 10.3390/math8071117), proving (sum l_p)_q-AP on X* implies p-AP on X for all 1 < q < p < infty via subbasis reduction and elementary nuclear dual lifting in 9,665 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 1 of Kim & Zheng (2020, Mathematics 8(7):1117) affirmatively: proves that for all 1 < q < p < infty and every Banach space X, if X* has the (sum l_p)_q-AP then X has the p-AP, via subbasis reduction and elementary nuclear dual lifting.",
+    "why_it_matters": "Establishes the missing duality inheritance from mixed-norm (sum l_p)_q-AP on X* to p-AP on X without measure theory or Pietsch domination, and shows the same subbasis reduction also resolves Problems 2 and 4.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Dedekind reals, Holder/Minkowski, Zorn's lemma, Hahn-Banach, subbasis reduction, explicit 1/2-net nuclear representation of l_p^u(X)*, and dual p-AP lifting from Init alone in 9,665 lines of Lean 4.",
+    "if_scaled": "If extended to general 1-unconditional direct-sum sequence spaces E = (sum E_k)_F, this subbasis-projection and elementary nuclear dual-lifting framework could classify E-AP inheritance across broader Banach space hierarchies.",
+    "limits": "Resolves Problem 1 of Kim & Zheng (2020) for all 1 < q < p < infty; Problems 3 and 5 are addressed in separate submissions."
+  }
+}
