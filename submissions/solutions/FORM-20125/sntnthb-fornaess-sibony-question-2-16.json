@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20125",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of all four parts of Question 2.16 (p. 533) from J. E. Fornaess and N. Sibony (2001), 'Some open problems in higher dimensional complex analysis and complex dynamics', Publicacions Matematiques 45(2):529-547 (DOI 10.5565/PUBLMAT_45201_11). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 7,185 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Master theorem FornaessSibonyQ216.fornaess_sibony_2001_question_2_16 resolves all 4 parts: (1) NO, the closure of repelling periodic orbits need not be open in Omega(f); (2) YES, counterexamples exist for entire maps in C^n for every n >= 2 via f_{1,n}(z, w_1, ..., w_{n-1}) = (z^2, (3/4)(z+1)w_1, ..., (3/4)(z+1)w_{n-1}), whose unique repelling periodic point is p_1 = (1, 0, ..., 0) while the saddle sequence p_k = (exp(2*pi*i/(2^{k+2}-1)), 0, ..., 0) converges to p_1 (question_2_16_parts_1_2_4); (3) YES, oscillating orbits can converge to a repelling fixed point via f_2(z, w) = (z^2, (4/9)(z+2)w) on C^2 with explicit sequence q_m = (exp(2*pi*i*theta_m), 2^{-m}) -> (1, 0) (question_2_16_part_3); and (4) YES, a sequence of saddles converges to a repelling point for a holomorphic self-map on C^2 (and every C^n, n >= 2).",
+  "proof_file": "artifacts/sntnthb-fornaess-sibony-question-2-16/FornaessSibonyQ216.lean",
+  "artifact_file": "artifacts/sntnthb-fornaess-sibony-question-2-16/verify_all.py",
+  "references": [
+    "https://doi.org/10.5565/PUBLMAT_45201_11",
+    "https://github.com/sntntHb/fornaess-sibony-question-2-16-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Fornaess Sibony Question 2.16 repelling periodic orbits",
+      "oscillating orbits converging to repelling point C^2",
+      "sequence of saddles converge to repelling point C^2"
+    ],
+    "claim_delta": "First proof and Lean 4 formalization resolving all four parts of Question 2.16 of Fornaess & Sibony (2001, Publ. Mat. 45(2):529-547) via explicit quadratic entire maps f_{1,n} on C^n (n >= 2) and f_2 on C^2, in 7,185 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves all 4 parts of Question 2.16 of Fornaess & Sibony (2001): constructs explicit quadratic entire maps on C^n (n >= 2) where saddles converge to a unique repelling fixed point (Parts 1, 2, 4) and oscillating orbits converge to a repelling fixed point (Part 3).",
+    "why_it_matters": "Settles a 25-year-old higher-dimensional complex dynamics question showing that repelling periodic points need not be isolated in the non-wandering set from saddles or oscillating orbits even for quadratic polynomial skew-products.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs R, C, sin/cos/pi, telescoping products, saddle/repelling Jacobian classification, and explicit oscillating orbit schedules from Init alone in 7,185 lines of Lean 4.",
+    "if_scaled": "If applied to polynomial skew-products and transcendental entire maps on C^n, this constructive multiplier-telescoping framework could exhibit further non-isolated non-wandering phenomena.",
+    "limits": "Settles Question 2.16 for entire holomorphic self-maps on C^n (n >= 2); projective endomorphisms of P^k and other open problems in Fornaess & Sibony (2001) are outside scope."
+  }
+}
