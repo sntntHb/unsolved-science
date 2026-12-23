@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "LIFE-20014",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked Lean 4 (v4.36.0, Init-only, 2,250 lines, 5 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only) resolution of Problem 1 from A. Gavryushkin, C. Whidden, and F. A. Matsen IV (2018), 'The combinatorics of discrete time-trees: theory and open problems' (J. Math. Biol. 76:1101-1121, DOI 10.1007/s00285-017-1167-9): 'What is the complexity of computing the distance between two discrete time-trees?' While Collienne and Gavryushkin (2021) resolved ultrametric RNNIu_n in Theta(n^2) time and Collienne et al. (2021) resolved the distinct ultrametric coalescent model DCT_m in O(mn) time, Problem 1 remained open for non-ultrametric RNNI_n (serially sampled ranked trees), DtTu_m (ultrametric event-interval length moves), and DtT_m (non-ultrametric event-interval length moves). We prove exact strongly polynomial O(n^2 + n log m) distance formulas for all four graphs (disjoint from PR #2084 on the cluster property): (1) Unified upper semimodular lattice theorem (DiscreteTimeTrees.semimodular_findpath_exact) showing recursive lattice findPathLen equals exact shortest-path distance on maximal chains inside any join-closed sublattice Inv without modifying fixed indices; (2) Partition lattice Pi_n semimodularity (DiscreteTimeTrees.rnniu_exact_distance); (3) Exact isometric embedding Phi : RNNI_n -> RNNIu_{2n} via the join-closed cherry-pair invariant CherryInv n on Pi_{2n} (DiscreteTimeTrees.rnni_nonultrametric_exact_distance); (4) Exact closed-form decomposition d_{DtT_m}((T,l),(R,l')) = d_{RNNI_n}(T,R) + sum_{k=1}^{2n-2} L_k where L_k = |l_k - l'_k| if Phi(T)_k = Phi(R)_k else (l_k - 1) + (l'_k - 1), and + |l_0 - l'_0| for DtTu_m (DiscreteTimeTrees.dttu_exact_distance_thm, DiscreteTimeTrees.dtt_exact_distance_thm). Independently verified against exact BFS on RNNIu_{3,4}, RNNI_{3,4}, DtTu_{2,3}, and DtT_{2,3} with 0 mismatches.",
+  "proof_file": "artifacts/sntnthb-discrete-time-trees-distance-p1/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-discrete-time-trees-distance-p1/verify_all.py",
+  "references": [
+    "https://doi.org/10.1007/s00285-017-1167-9",
+    "https://github.com/sntntHb/discrete-time-trees-distance-p1-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Gavryushkin discrete time-trees Problem 1 DtT",
+      "Collienne RNNI non-ultrametric distance complexity",
+      "DtTu DtT discrete time-trees shortest path"
+    ],
+    "claim_delta": "First polynomial-time O(n^2 + n log m) exact distance theorems for non-ultrametric RNNI_n, DtTu_m, and DtT_m (and unified Init-only Lean 4 formalization covering all four graphs of Gavryushkin-Whidden-Matsen 2018, disjoint from PR #2084)."
+  },
+  "impact": {
+    "what": "Establishes exact strongly polynomial O(n^2 + n log m) distance formulas for all four discrete time-tree graphs RNNIu_n, non-ultrametric RNNI_n, DtTu_m, and DtT_m in 2,250 lines of Init-only Lean 4.",
+    "why_it_matters": "Resolves Problem 1 of Gavryushkin, Whidden, and Matsen (2018) across the remaining open non-ultrametric and event-interval length models, showing that interval-length moves decouple cleanly from ranked-tree moves.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves upper semimodular lattice FindPath optimality, Pi_n semimodularity, isometric cherry-pair embedding of non-ultrametric RNNI_n, and exact DtTu_m/DtT_m decompositions in 2,250 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to weighted rank-vs-NNI cost ratios or sampled-ancestor time-trees, this join-closed sublattice and interval-decoupling framework could yield exact distance algorithms for broader phylogenetic tree spaces.",
+    "limits": "Addresses Problem 1 (exact unweighted shortest-path distance complexity) for all four discrete time-tree graphs; Conjecture 9 (cluster property for non-ultrametric DtT_m) and weighted move variants are not addressed here."
+  }
+}
