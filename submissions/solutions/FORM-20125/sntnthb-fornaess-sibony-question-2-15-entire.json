@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20125",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked affirmative resolution of the entire-map counterexample sub-question of Question 2.15 (pp. 532-533) from J. E. Fornaess and N. Sibony (2001), 'Some open problems in higher dimensional complex analysis and complex dynamics' (Publ. Mat. 45(2):529-547, DOI 10.5565/PUBLMAT_45201_11), strictly disjoint from our Question 2.16 submission. Question 2.15 asks whether there can be a counterexample for entire maps on C^2 where the nonwandering set Omega(F) strictly exceeds the closure of periodic points together with Siegel analytic sets. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,968 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports), including self-contained Cauchy reals, IVT, and complex exponential power series. Using F(z, w) = (z / 2, w + 1 - z * exp(w^2)) on C^2, we prove complex Frechet differentiability everywhere (FornaessSibonyQ215.F_entire), a uniform positive orbit-separation lower bound at every point giving zero recurrent points, zero periodic points, and zero nonempty Siegel sets (F_no_recurrent, F_no_periodic, F_no_siegel, F_closure_periodic_siegel_empty), and (0, 0) in Omega(F) via IVT on w_n(z) over [0, z_n] (F_origin_nonwandering, fornaess_sibony_q215_counterexample). The companion question for holomorphic endomorphisms of compact P^k remains open.",
+  "proof_file": "artifacts/sntnthb-fornaess-sibony-question-2-15-entire/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-fornaess-sibony-question-2-15-entire/verify_all.py",
+  "references": [
+    "https://doi.org/10.5565/PUBLMAT_45201_11",
+    "https://github.com/sntntHb/fornaess-sibony-question-2-15-entire-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Fornaess Sibony Question 2.15 entire maps C^2",
+      "nonwandering set Siegel sets entire map C^2",
+      "PUBLMAT_45201_11 Question 2.15 counterexample"
+    ],
+    "claim_delta": "First explicit counterexample and Lean 4 formalization answering Fornaess-Sibony (2001) Question 2.15 for entire maps on C^2 via F(z,w)=(z/2, w+1-z*exp(w^2)), proving empty periodic/Siegel closure with (0,0) in Omega(F) in 4,968 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Answers the entire-map counterexample sub-question of Fornaess-Sibony (2001) Question 2.15: exhibits the entire map F(z,w)=(z/2, w+1-z*exp(w^2)) on C^2 with zero recurrent, periodic, or Siegel points yet (0,0) in the nonwandering set Omega(F).",
+    "why_it_matters": "Confirms Fornaess and Sibony's expectation ('Probably yes') that nonwandering points of entire maps on C^2 need not lie in the closure of periodic points and Siegel analytic sets.",
+    "honest_size": "wall",
+    "honest_size_reason": "Builds Cauchy reals, IVT, complex exponential power series, complex Frechet differentiability, uniform orbit separation, and IVT return-orbit existence from Init alone in 4,968 lines of Lean 4.",
+    "if_scaled": "If extended to higher-dimensional transcendental skew products on C^k, this exponential kick-back construction could produce further examples separating nonwandering sets from recurrent dynamics.",
+    "limits": "Resolves the entire-map counterexample sub-question of Question 2.15 on C^2; the companion question for holomorphic endomorphisms of compact P^k and other questions in the 54-problem survey remain open or separate."
+  }
+}
