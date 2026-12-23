@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21793",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Question (8) (Section 5, p. 474) from P. Debnath (2025), 'On some open questions about multivalued enriched interpolative Kannan and Ciric-Reich-Rus type contractions in a Banach space', Fixed Point Theory 26(2):465-476 (DOI 10.24193/fpt-ro.2025.2.08), strictly excluding Open Question (9) (compactness, PR #2340). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 5,795 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Establishes the full Rhoades [41] implication and independence classification across all 8 contraction classes (BC, EMC, KC, CRR, MEIKC, MEICRR, (sigma,A,B)-MEIKC, IterEC) on (R, |.|) via explicit compact-valued counterexamples E1-E7; disproves four published claims in Debnath (2025) — Section 5(1) (disproof_debnath_sec5_1), Section 5(2) (disproof_debnath_sec5_2), Theorem 2.7 (disproof_debnath_theorem_2_7, explicit compact-valued (sigma,A,B)-MEIKC map with empty fixed-point set), and Corollary 3.2 (disproof_debnath_corollary_3_2); and proves Bailey [4] fixed-point uniqueness and existence extensions (bailey_enriched_uniqueness, bailey_enriched_fixed_point_compact, bailey_enriched_fixed_point_interval via Dedekind-bisection Extreme Value Theorem evt_min_interval) with Example E8 proving necessity of compactness.",
+  "proof_file": "artifacts/sntnthb-debnath-2025-oq8/DebnathOQ8.lean",
+  "artifact_file": "artifacts/sntnthb-debnath-2025-oq8/verify_all.py",
+  "references": [
+    "https://doi.org/10.24193/fpt-ro.2025.2.08",
+    "https://github.com/sntntHb/debnath-multivalued-enriched-interpolative-oq8-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Debnath multivalued enriched interpolative 2025",
+      "10.24193/fpt-ro.2025.2.08 Rhoades Bailey",
+      "Debnath Theorem 2.7 counterexample MEIKC"
+    ],
+    "claim_delta": "First machine-checked Rhoades comparison across all 8 contraction classes of Debnath (2025), four explicit counterexamples disproving Section 5(1), Section 5(2), Theorem 2.7, and Corollary 3.2, and Bailey fixed-point extensions in 5,795 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Question (8) of Debnath (2025, DOI 10.24193/fpt-ro.2025.2.08) via a full Rhoades comparison across all 8 contraction classes, four counterexamples refuting Section 5(1)-(2), Theorem 2.7, and Corollary 3.2, and Bailey fixed-point extensions.",
+    "why_it_matters": "Corrects four false inclusion and fixed-point existence claims in Debnath (2025) and establishes exact logical separation and Bailey-type fixed-point criteria for multivalued enriched interpolative contractions.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs R, Pompeiu-Hausdorff metric, sequential compactness, rpow, EVT, all 8 contraction classes, 8 counterexamples, and 31 axiom-checked theorems from Init alone in 5,795 lines of Lean 4.",
+    "if_scaled": "If applied to other interpolative and enriched multivalued contraction hierarchies in metric fixed-point theory, this constructive Lean 4 framework could systematically audit inclusion claims and boundary-case counterexamples.",
+    "limits": "Settles Open Question (8) and disproves Section 5(1)-(2), Theorem 2.7, and Corollary 3.2; Open Question (9) (dropping compactness) is addressed separately in PR #2340."
+  }
+}
