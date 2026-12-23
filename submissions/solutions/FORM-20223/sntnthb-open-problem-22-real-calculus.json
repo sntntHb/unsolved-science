@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Problem 22 from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, 'On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory' (Journal of Neutrosophic and Fuzzy Systems, Vol. 3, No. 2, pp. 37-42, 2022, DOI: 10.54216/jnfs.030204), strictly disjoint from all other FORM-20223 submissions (including PRs #3749, #5014-#5047, and our Open Problem 27 submission). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,833 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For every n >= 1 over the n-cyclic refined neutrosophic real field F_n(I), we construct the explicit Real Wedderburn-Fourier isomorphism F_n(I) = F^{r(n)} x (F[i])^{floor((n-1)/2)} (CyclicNeutrosophicCalculus.invWedderburn_wedderburn, wedderburn_invWedderburn), prove the sharp n >= 3 Real AH-isometry obstruction (no_real_ah_isometry_ge3), and establish complete theories of continuity (continuousAt_iff_wedderburn), intrinsic A-differentiability with Cauchy-Riemann rigidity and the sharp n <= 2 vs n >= 3 separation for x -> x* (hasADerivAt_iff_wedderburn, hasADerivAt_cauchy_riemann, star_hasADerivAt_le2, star_not_hasADerivAt_ge3), and Riemann/path integrability with the Fundamental Theorem of Calculus and the sharp n >= 3 contour non-exactness obstruction around the unit square (hasRiemannIntegral_iff_wedderburn, ftc_path_integral, ftc_closed_loop_zero, star_square_integral_ne_zero, star_no_antideriv_ge3).",
+  "proof_file": "artifacts/sntnthb-open-problem-22-real-calculus/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-open-problem-22-real-calculus/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-real-calculus-op22-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "n-cyclic refined neutrosophic differentiable integrable",
+      "10.54216/jnfs.030204 Open Problem 22 calculus",
+      "Alrida Basheer Ahmad Ali Open Problem 22"
+    ],
+    "claim_delta": "First canonical Real Wedderburn-Fourier calculus (continuity, A-differentiability with Cauchy-Riemann rigidity, Riemann/path integration, FTC, and n >= 3 obstructions) for F_n(I) for all n >= 1 (Open Problem 22 of JNFS 2022) in 4,833 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 22 of Alrida Basheer, Ahmad, and Ali (JNFS 2022): defines continuity, intrinsic A-differentiability, and Riemann/path integrability on F_n(I) for all n >= 1 via the Real Wedderburn-Fourier isomorphism and proves sharp n >= 3 obstructions.",
+    "why_it_matters": "Proves that naive real AH-isometry fails for all n >= 3 and establishes the exact Cauchy-Riemann and contour-integral rigidity governing calculus on n-cyclic refined neutrosophic real algebras.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the Real Wedderburn-Fourier isomorphism, n >= 3 AH-isometry obstruction, metric continuity, A-differentiability, Cauchy-Riemann rigidity, Riemann/path integrability, FTC, and contour non-exactness in 4,833 lines of Lean 4.",
+    "if_scaled": "If extended to differential equations and complex power series over F_n(I), this Wedderburn-Fourier calculus could systematically transfer classical real and complex analysis to n-cyclic refined neutrosophic algebras.",
+    "limits": "Resolves Open Problem 22 of JNFS 2022 for all n >= 1 over ordered fields with square roots; other open problems in the paper (such as OP14, OP27, OP30, OP31) are addressed separately."
+  }
+}
