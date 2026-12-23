@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21765",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked affirmative resolution of Problem 11 (Question 1, suggested by Ryan O'Donnell, Chapter 9, p. 107) from Boaz Barak, 'Sum of Squares Upper Bounds, Lower Bounds, and Open Questions' (MIT Fall 2014 Seminar Lecture Notes, Dec 10, 2014). Problem 11 (Question 1) asks whether a Sum-of-Squares (SoS) proof of constant degree (independent of Delta) can certify that on the n-vertex cyclic distance-Delta graph, an arc minimizes the edge expansion of balanced subsets of size n/2. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,839 lines, constructive axioms [propext, Quot.sound] for both SoS certificate theorems, zero external imports). We prove that degree 4 suffices for every even n = 2m and every 1 <= Delta < m (completely independent of both Delta and n): using exact degree-4 SoS subadditivity of the shift cut polynomials c_r(x) modulo {x_i^2 - 1 = 0}, strong induction proves a degree-4 SoS certificate of (2r / (Delta(Delta+1))) sum_{d=1}^Delta c_d(x) - c_r(x) >= 0 for all r >= Delta, and combining with the degree-2 balanced normalization identity yields an explicit exact degree-4 SoS proof of cut_{m,Delta}(x) - Delta(Delta+1) >= 0 and expansion Phi_{m,Delta}(x) - (Delta+1)/(2m) >= 0 in Q[x_0,...,x_{2m-1}] (SoSCycleIsoperimetry.problem11_part1_degree4_sos, problem11_part1_expansion_degree4_sos, balanced_cut_ge_arc, arc_achieves_lower_bound).",
+  "proof_file": "artifacts/sntnthb-barak-odonnell-p11-q1-sos/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-barak-odonnell-p11-q1-sos/verify_all.py",
+  "references": [
+    "https://www.boazbarak.org/sos/prev/files/all-notes.pdf",
+    "https://github.com/sntntHb/sos-cycle-arc-isoperimetry-p11-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Sum of Squares arc expansion distance O'Donnell Barak",
+      "Barak Problem 11 cyclic distance Delta SoS degree",
+      "FORM-21765 Sum of Squares cycle isoperimetry"
+    ],
+    "claim_delta": "First constant-degree (degree-4) Sum-of-Squares proof and Lean 4 formalization resolving Problem 11 (Question 1) of Barak (2014), certifying arc isoperimetry on cyclic distance-Delta graphs C_{2m}^Delta for all 1 <= Delta < m in 2,839 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 11 (Question 1, Ryan O'Donnell) of Barak (2014): proves that degree-4 Sum-of-Squares certifies exact arc isoperimetry cut_{m,Delta}(x) >= Delta(Delta+1) on cyclic distance-Delta graphs for every even n = 2m and every 1 <= Delta < m.",
+    "why_it_matters": "Shows that constant degree 4 (independent of both Delta and n) suffices in the SoS hierarchy to certify discrete geometric arc isoperimetry on circulant power-of-cycle graphs.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs formal multivariate Q[x_0,...,x_{2m-1}], degree-4 SoS triangle subadditivity, 3-regime strong induction universal bound, balanced normalization, and soundness/tightness constructively from Init in 2,839 lines of Lean 4.",
+    "if_scaled": "If extended to higher-dimensional toroidal grids or Cayley distance graphs, this degree-4 shift-subadditivity induction could yield constant-degree SoS certificates for broader discrete isoperimetric inequalities.",
+    "limits": "Resolves Question 1 of Problem 11 for all even n = 2m and 1 <= Delta < m; Question 2 of Problem 11 (Harper-type concentration on the Boolean hypercube) remains open."
+  }
+}
