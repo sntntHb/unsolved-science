@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20125",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked disproof of Question 2.17 (Part 1, p. 533) from J. E. Fornaess and N. Sibony (2001), 'Some open problems in higher dimensional complex analysis and complex dynamics' (Publ. Mat. 45(2):529-547, DOI 10.5565/PUBLMAT_45201_11), strictly disjoint from our Question 2.15 and Question 2.16 submissions. Question 2.17 (Part 1) asks whether the support S_mu of the equilibrium measure mu of a polynomial map on C^k extending holomorphically to P^k is open in the nonwandering set Omega(f). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,784 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports), including Cauchy reals, sqrt, IVT, and complex numbers. Using the explicit real-coefficient quadratic skew product f(z, w) = (z^2 - 2, w^2 + z/16 + 1/8) extending holomorphically to P^2 and P^k for all k >= 2 (FS2017.projective_well_defined, projective_well_defined_k), we prove that V = C x {|w| < 1/2} contains zero repelling periodic points and is disjoint from both closure(RepPer(f)) and J_2 (base_periodic_in_interval, no_repelling_in_V, V_disjoint_closure_repelling, V_disjoint_J2), that (2, 1/2) lies in J_2 = S_mu (limit_point_in_J2), and that for every k >= 4 an explicit saddle periodic orbit of period 2k + 3 in V cap Per(f) subset Omega(f) \\ S_mu converges to (2, 1/2) (saddle_periodic_orbit_exists, J2_not_open_in_nonwandering, support_not_open_in_nonwandering).",
+  "proof_file": "artifacts/sntnthb-fornaess-sibony-question-2-17-disproof/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-fornaess-sibony-question-2-17-disproof/verify_all.py",
+  "references": [
+    "https://doi.org/10.5565/PUBLMAT_45201_11",
+    "https://github.com/sntntHb/fornaess-sibony-question-2-17-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Fornaess Sibony Question 2.17 support open Omega",
+      "equilibrium measure support open nonwandering P^k",
+      "PUBLMAT_45201_11 Question 2.17 skew product"
+    ],
+    "claim_delta": "First explicit counterexample and Lean 4 formalization disproving Question 2.17 (Part 1) of Fornaess & Sibony (2001) in every dimension k >= 2 via f(z,w)=(z^2-2, w^2+z/16+1/8), proving saddle periodic orbits in Omega(f) \\ S_mu accumulate on (2, 1/2) in S_mu, in 4,784 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Question 2.17 (Part 1) of Fornaess & Sibony (2001) in every dimension k >= 2: proves the support S_mu of the equilibrium measure of f(z,w)=(z^2-2, w^2+z/16+1/8) is not open in Omega(f), via saddle periodic orbits converging to (2, 1/2).",
+    "why_it_matters": "Shows that hyperbolicity of S_mu is genuinely needed for openness of S_mu in Omega(f) for holomorphic endomorphisms of P^k, even for elementary degree-2 real polynomial skew products without Siegel disks.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Cauchy reals, sqrt, IVT, complex numbers, Joukowsky base-periodicity, fiber-multiplier exclusion, parabolic recurrence estimates, and converging saddle periodic orbits from Init in 4,784 lines of Lean 4.",
+    "if_scaled": "If extended to higher-degree parabolic-fiber skew products on P^k, this constructive saddle-accumulation mechanism could probe the boundary between J_k and Omega(f) across broader non-hyperbolic endomorphisms.",
+    "limits": "Disproves sub-question (i) of Question 2.17 in every dimension k >= 2; the remaining Hausdorff-dimension sub-questions of Question 2.17 and other survey questions (such as 2.15 and 2.16) are separate."
+  }
+}
