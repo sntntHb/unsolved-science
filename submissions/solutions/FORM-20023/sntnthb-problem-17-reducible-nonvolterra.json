@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20023",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Problem 17 (Section 13, Theorem 11) of R. N. Ganikhodzhaev, F. M. Mukhamedov, and U. A. Rozikov, 'Quadratic Stochastic Operators and Processes: Results and Open Problems' (arXiv:0902.4207, IDA-QP 2011), strictly disjoint from PR #3649 (Problem 12) and our Problem 10, Problem 15, and Problem 22 submissions. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,977 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Over an arbitrary linearly ordered field K, we prove the exact iff characterization of QSOs reducible to q Volterra QSOs via componentwise Volterra hypercube support and skew-symmetric marginal lumpability (Form20023Part4.theorem_A_reducible_iff), with uniqueness of each reduced Volterra marginal along surjections (theorem_A_reduced_volterra_unique). On any product space with at least two nontrivial factors, the unique reducible Volterra QSO is the identity (theorem_B_volterra_rigidity), so the reducible non-Volterra class is exactly the Theorem A convex polytope minus the identity (theorem_B_nonVolterra_reducible_iff, theorem_C_reducible_convex). We further prove exact Frechet-Hoeffding fiber parameterization and nonemptiness via independent couplings (theorem_C_frechet_hoeffding_iff, theorem_C_independent_coupling_reducible), two explicit witnesses proving strict containment beyond Rozikov-Shamsiddinov product Gibbs measures (theorem_D_anti_comonotonic_non_gibbs, theorem_D_cyclic_zakharevich_non_product_measure), and n-step dynamical reduction plus product-manifold invariance (theorem_E_iter_semiconjugacy, theorem_E_product_manifold_invariant).",
+  "proof_file": "artifacts/sntnthb-problem-17-reducible-nonvolterra/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-problem-17-reducible-nonvolterra/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/0902.4207",
+    "https://github.com/sntntHb/qso-reducible-nonvolterra-p17-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Problem 17 non-Volterra QSOs reducible to Volterra",
+      "arXiv:0902.4207 Problem 17 Rozikov Shamsiddinov",
+      "reducible non-Volterra quadratic stochastic operators"
+    ],
+    "claim_delta": "First necessary-and-sufficient characterization and Lean 4 formalization of Problem 17 of arXiv:0902.4207 (non-Volterra QSOs reducible to several Volterra QSOs), including Volterra rigidity, Frechet-Hoeffding coupling fibers, and strict separation from product Gibbs QSOs in 1,977 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 17 of Ganikhodzhaev-Mukhamedov-Rozikov (arXiv:0902.4207): characterizes all non-Volterra QSOs reducible to several Volterra QSOs as the hypercube-supported skew-lumpable polytope minus the identity.",
+    "why_it_matters": "Completes Section 13 of arXiv:0902.4207 by identifying the exact convex polytope of reducible non-Volterra QSOs and proving it strictly extends Rozikov-Shamsiddinov product Gibbs constructions.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves the full iff characterization, Volterra identity rigidity, Frechet-Hoeffding fiber parameterization, two non-Gibbs/non-product witnesses, and n-step semiconjugacy over any ordered field in 1,977 lines of Lean 4.",
+    "if_scaled": "If extended to higher-degree polynomial stochastic operators and multi-locus population genetics models, this marginal-lumpability and coupling-polytope framework could characterize reducible dynamics across multi-trait systems.",
+    "limits": "Resolves Problem 17 of arXiv:0902.4207 for all finite product projections; other open problems in the survey (such as Problems 10, 12, 15, and 22) are addressed separately."
+  }
+}
