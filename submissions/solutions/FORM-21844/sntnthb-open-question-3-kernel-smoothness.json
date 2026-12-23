@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21844",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Question 3 from D. Gerth and B. Hofmann (2022), 'A note on open questions asked to analysis and numerics concerning the Hausdorff moment problem' (arXiv:2206.04127, Eurasian J. Math. Comput. Appl. 10(1):40-50), strictly disjoint from PR #3305 (Open Question 2) and our Open Question 6 submission. Open Question 3 asks under which conditions a Hilbert-Schmidt operator equation A x = y (A : L^2(0,1) -> Y, non-closed range) can be severely (exponentially) ill-posed when the kernel k in L^2([0,1]^2) of A* A has limited smoothness (k not in C^infty([0,1]^2)). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,845 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) over an arbitrary Archimedean ordered field AOF R (instantiated with Rat). We prove: (1) Smoothness is never necessary (OQ3Resolution.oq3_smoothness_not_necessary): an explicit disjoint-tent orthonormal system on [4^{-(n+1)}, 4^{-n}] with singular values sigma_n = 4^{-(n+1)} yields an exponentially and severely ill-posed Hilbert-Schmidt operator with non-closed range whose symmetric non-negative kernel lies in C([0,1]^2) \\ C^1([0,1]^2); (2) Universal unitary sign-flip obstruction (oq3_unitary_sign_flip_obstruction): conjugating by M_eps preserves all singular values identically while destroying kernel continuity; (3) Exact iff characterizations (oq3_iff_severe_ill_posed, oq3_iff_exponential_ill_posed): severe/exponential ill-posedness holds iff the squared best separable-rank-(n+1) L^2-approximation error e_n(k)^2 = sum_{i>n} sigma_i^4 decays super-polynomially / exponentially.",
+  "proof_file": "artifacts/sntnthb-open-question-3-kernel-smoothness/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-open-question-3-kernel-smoothness/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2206.04127",
+    "https://github.com/sntntHb/hausdorff-moment-kernel-smoothness-oq3-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Gerth Hofmann Open Question 3 limited smoothness",
+      "arXiv:2206.04127 Question 3 severely ill-posed",
+      "Hilbert-Schmidt severely ill-posed non-smooth kernel"
+    ],
+    "claim_delta": "First complete resolution and Lean 4 formalization of Open Question 3 of Gerth & Hofmann (2022, arXiv:2206.04127), disproving C^1/C^infty smoothness necessity via disjoint tents, proving unitary sign-flip discontinuity, and characterizing severe/exponential ill-posedness via separable-rank L^2 approximation in 2,845 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Question 3 of Gerth & Hofmann (arXiv:2206.04127): proves C^1/C^infty kernel smoothness is unnecessary for exponential ill-posedness, gives a unitary sign-flip obstruction, and characterizes severe/exponential ill-posedness via e_n(k)^2.",
+    "why_it_matters": "Resolves the apparent paradox between limited kernel smoothness and exponential singular-value decay by showing ill-posedness is governed by unitarily invariant separable-rank L^2 approximability rather than pointwise smoothness.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves the disjoint-tent C \\ C^1 counterexample, unitary sign-flip obstruction, unconditional two-sided sandwich sigma_{n+1}^4 <= e_n(k)^2 <= ||A||_HS^2 sigma_n^2, and both iff characterizations from Init in 2,845 lines of Lean 4.",
+    "if_scaled": "If extended to higher-dimensional integral operators on L^2(Omega), this separable-rank L^2 approximation framework could clarify ill-posedness rates for composite and non-smooth inverse problems.",
+    "limits": "Resolves Open Question 3 of arXiv:2206.04127 completely; Open Question 2 (#3305), Open Question 6, and the remaining questions of Gerth & Hofmann (2022) are addressed separately."
+  }
+}
