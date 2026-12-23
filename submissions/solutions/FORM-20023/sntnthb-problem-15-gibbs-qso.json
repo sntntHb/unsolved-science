@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20023",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Problem 15 (Section 12, eq. (17)-(18)) of R. N. Ganikhodzhaev, F. M. Mukhamedov, and U. A. Rozikov, 'Quadratic Stochastic Operators and Processes: Results and Open Problems' (arXiv:0902.4207, IDA-QP 2011), strictly disjoint from PR #3649 (Problem 12) and our Problem 10 and Problem 22 submissions. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,151 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Over an arbitrary linearly ordered field F, we prove that a finite-state QSO V on S^{m-1} (m >= 1) is obtainable by the Gibbs-graph construction (17)-(18) if and only if it satisfies Hamming-power product support (HasHammingPowerSupport), pairwise ratio-independence (HasRatioIndependence), and 3-cycle consistency (HasCycleConsistency) (GibbsQSO.problem15_characterization). We further prove uniqueness and closed-form reconstruction of the strictly positive Gibbs measure mu (gibbs_measure_formula, gibbs_measure_unique), the exact Volterra specialization |a_{ij}| < 1 and a_{ij}+a_{jk}+a_{ki}+a_{ij}a_{jk}a_{ki}=0 (volterra_gibbs_characterization), the cardinality obstruction m = s^N (s,N >= 2) for non-Volterra Gibbs-graph QSOs (nonvolterra_cardinality_obstruction, no_nonvolterra_gibbs_m6), intrinsic recovery of connected components via maximal cliques of the 1-step graph (one_step_adj_iff_hamming1, one_step_graph_cliques), and non-realizability of the Theorem 3 non-ergodic family for m = 3 (zakharevich_non_realizable).",
+  "proof_file": "artifacts/sntnthb-problem-15-gibbs-qso/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-problem-15-gibbs-qso/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/0902.4207",
+    "https://github.com/sntntHb/qso-gibbs-graph-characterization-p15-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Problem 15 Quadratic Stochastic Operators Gibbs",
+      "arXiv:0902.4207 Problem 15 class of QSOs",
+      "Ganikhodzhaev Rozikov Gibbs QSO characterization"
+    ],
+    "claim_delta": "First necessary-and-sufficient characterization and Lean 4 formalization of Problem 15 of arXiv:0902.4207 (Gibbs-graph QSOs), including unique measure reconstruction, Volterra hypersurface, non-Volterra cardinality obstruction, and 1-step clique recovery in 2,151 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 15 of Ganikhodzhaev-Mukhamedov-Rozikov (arXiv:0902.4207): proves an exact iff characterization of Gibbs-graph QSOs via Hamming-power support, ratio-independence, and 3-cycle consistency, plus Volterra and non-Volterra obstructions.",
+    "why_it_matters": "Provides the exact algebraic-combinatorial boundary of the Gibbs-graph QSO construction, sharply refining Theorem 10 and ruling out non-Volterra realizations at non-power dimensions such as m = 6.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the full iff characterization, unique measure recovery, Volterra hypersurface, non-Volterra cardinality obstruction, 1-step graph clique recovery, and m=3 non-ergodic obstruction over any ordered field in 2,151 lines of Lean 4.",
+    "if_scaled": "If extended to higher-degree polynomial stochastic operators and hypergraph-based Gibbs heredity models, this support-graph and ratio-consistency framework could classify their exact algebraic images.",
+    "limits": "Resolves Problem 15 of arXiv:0902.4207 for all finite dimensions m >= 1; other open problems in the survey (such as Problems 10, 12, and 22) are addressed separately."
+  }
+}
