@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30006",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked disproof of Problem 10 (Section 5.1) from K. Drakakis (2011), 'Open problems in Costas arrays' (arXiv:1102.5727), strictly disjoint from PRs #2115, #2495, #3155, and our Problem 15 submission. Problem 10 asks whether the algebraic construction methods of Section 3.2 are pairwise disjoint for orders n > 5. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 548 lines, standard axioms [propext, Quot.sound] only, zero external imports). At order n = 7 > 5, the symmetric Costas permutation f = (2, 1, 6, 4, 7, 3, 5) belongs simultaneously to the Golomb G_2(3, 2, alpha, alpha) family over F_9 = F_3[x]/(x^2 + 1) (with primitive root alpha = 1 + 2x) and to the Rickard-Golomb RG_1(2, 3, alpha', alpha', 4, 4) family over F_8 = F_2[x]/(x^3 + x + 1) (with primitive root alpha' = x, base G_2(8) permutation g = (3, 6, 1, 5, 4, 2), and interior shifts t_1 = t_2 = 4 in {2, 3, 4, 5, 6}). All four permutations in the symmetric dihedral equivalence class of f lie in G_2(9) cap RG_1(8) (CostasProblem10.drakakis_problem_10_disproved, not_disjoint_G2_RG1_gt_5, four_distinct_overlaps_order_7).",
+  "proof_file": "artifacts/sntnthb-costas-problem-10-disproof/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-costas-problem-10-disproof/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1102.5727",
+    "https://github.com/sntntHb/costas-section3-2-disjointness-p10-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Drakakis Problem 10 disjoint Costas constructions",
+      "arXiv:1102.5727 Problem 10 G_2 RG_1 overlap",
+      "Costas array G_2(9) RG_1(8) order 7"
+    ],
+    "claim_delta": "First disproof and Lean 4 formalization of Problem 10 of Drakakis (2011, arXiv:1102.5727), exhibiting four explicit order-7 Costas arrays in G_2(9) cap RG_1(8) with full field, primitive-root, and Heuristic 5 verification in 548 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Problem 10 of Drakakis (2011, arXiv:1102.5727): proves Section 3.2 algebraic Costas constructions are not pairwise disjoint for n > 5 by exhibiting 4 order-7 overlaps in G_2(9) cap RG_1(8), including f = (2,1,6,4,7,3,5).",
+    "why_it_matters": "Refutes the conjectured disjointness of Section 3.2 Costas constructions for n > 5 and shows why priority-based database classification hid the G_2(9) cap RG_1(8) overlap at order 7.",
+    "honest_size": "brick",
+    "honest_size_reason": "Provides an explicit finite-field counterexample family of 4 order-7 permutations in G_2(9) cap RG_1(8) with all field axioms, primitive-root checks, and Heuristic 5 formulas verified from Init in 548 lines of Lean 4.",
+    "if_scaled": "Systematic formal cross-checking of emergent vs generated Costas constructions at higher orders could map all remaining overlaps across algebraic and sporadic Costas families.",
+    "limits": "Disproves Problem 10 at n = 7; orders 32/33 (#2115), Problem 12 (#3155), Costas density/padding (#2495), and Problem 15 are addressed separately."
+  }
+}
