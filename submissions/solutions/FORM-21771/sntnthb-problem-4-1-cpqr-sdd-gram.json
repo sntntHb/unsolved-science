@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21771",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Problem 4.1 (Section 4.1) from 'Linear Systems and Eigenvalue Problems: Open Questions from a Simons Workshop' (arXiv:2602.05394v3), strictly disjoint from PRs #3616, #3488, #4141, #3472, #2329, #1853, and our Problems 2.16, 3.4, and 6.5 submissions. Problem 4.1 asks under what structural assumptions on A in R^{m x n} an efficient greedy or randomized algorithm achieves quasi-optimal polynomial CSSP and RRQR bounds instead of worst-case exponential 2^k growth. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,996 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports) over any ordered field K. We prove that whenever the Gram matrix G = A^T A is symmetric diagonally dominant (SDD), standard greedy Column-Pivoted QR (CPQR, Businger-Golub 1965) preserves SDD across all Schur complements, obeys sharp bounds ||R_{11}^{-1} R_{12}||_inf <= 1 and |(D^{-1} R_{11})^{-1}_{ij}| <= 1 (Form21771Problem41.cpqr_sdd_W_linf_bound, cpqr_sdd_U_bounds), and achieves spectral-norm CSSP (cpqr_sdd_cssp_spectral, zero-SVD proof), Frobenius-norm CSSP (cpqr_sdd_cssp_frobenius), and all four RRQR singular value bounds (cpqr_sdd_rrqr) with polynomial factor mu(n,k) = sqrt(1 + k + k(k+1)(n-k)/2), plus non-triviality witnesses (pathIncidence_sdd_and_singular, unpivoted_fails_on_sdd).",
+  "proof_file": "artifacts/sntnthb-problem-4-1-cpqr-sdd-gram/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-problem-4-1-cpqr-sdd-gram/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2602.05394",
+    "https://github.com/sntntHb/simons-cpqr-sdd-gram-p4-1-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Simons Workshop Problem 4.1 CPQR RRQR CSSP",
+      "arXiv:2602.05394 Problem 4.1 diagonally dominant",
+      "column-pivoted QR SDD Gram matrix RRQR CSSP"
+    ],
+    "claim_delta": "First proof and Lean 4 formalization resolving Problem 4.1 of arXiv:2602.05394v3: standard greedy CPQR eliminates the exponential 2^k blow-up and achieves polynomial spectral/Frobenius CSSP and full RRQR bounds for all SDD-Gram matrices, in 3,996 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 4.1 of arXiv:2602.05394v3: proves standard greedy CPQR achieves polynomial factor mu(n,k) = sqrt(1+k+k(k+1)(n-k)/2) for both spectral/Frobenius CSSP and all four RRQR singular-value bounds on every rectangular matrix with an SDD Gram matrix.",
+    "why_it_matters": "Closes the exponential-vs-polynomial gap for standard Businger-Golub CPQR on a rich singular/ill-conditioned class (including weighted graph incidence matrices and SDD square roots) where unpivoted selection fails arbitrarily badly.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves SDD Schur-complement invariance, sharp triangular-inverse bounds ||W||_inf<=1 and |U_{ij}|<=1, zero-SVD spectral CSSP, Frobenius CSSP, all four RRQR bounds, and non-triviality witnesses from Init in 3,996 lines of Lean 4.",
+    "if_scaled": "If extended to block diagonally dominant or generalized M-matrix Gram structures, this Schur-complement row-sum invariant could certify polynomial CPQR/RRQR guarantees across wider scientific computing matrix classes.",
+    "limits": "Resolves Problem 4.1 for all rectangular matrices with SDD Gram matrices A^T A; other Simons Workshop problems (2.13, 2.15, 2.16, 3.4, 3.9, 4.7, 6.5) are addressed separately."
+  }
+}
