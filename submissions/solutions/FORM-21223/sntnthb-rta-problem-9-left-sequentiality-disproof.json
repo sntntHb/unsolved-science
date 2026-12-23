@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked disproof of Part 1 of RTA Open Problem #9 (Aart Middeldorp, April 1991, RTA List of Open Problems in Rewriting), strictly disjoint from our RTA #29, #49, and #57 submissions. Part 1 asks whether Thatte's (1987) equivalence between left-sequentiality and strong sequentiality for orthogonal constructor-based term rewriting systems (TRSs) extends to all orthogonal TRSs. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,978 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). We exhibit an explicit 5-rule orthogonal left-hand side family L over {F/2, G/2, A/0, B/0, C/0, D/0} (and any signature extension alpha): G(A,A)->rG, F(G(x,B),A)->r2, F(G(B,x),C)->r3, F(B,G(x,B))->r4, F(D,G(B,x))->r5. We prove pairwise non-overlappingness (RTAP9.lhs_non_overlapping) and confluence of every left-equivalent TRS via parallel-reduction diamond (RTAP9.confluent_R, axiom-free), prove L is left-sequential via a semantic Guard/UGuard invariant and RelOB bullet-simulation (RTAP9.left_sequential_L), prove L is not strongly sequential via t0 = F(G(Omega,Omega), G(Omega,Omega)) and four explicit 2-step arbitrary reductions (RTAP9.not_strongly_sequential_L), and combine them in RTAP9.rta_problem_9_part1_disproved.",
+  "proof_file": "artifacts/sntnthb-rta-problem-9-left-sequentiality-disproof/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-rta-problem-9-left-sequentiality-disproof/verify_all.py",
+  "references": [
+    "https://rtaloop.grid.uibk.ac.at/problems/9.html",
+    "https://github.com/sntntHb/rta-open-problem-9-left-sequentiality-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "RTA Open Problem 9 left-sequentiality Middeldorp",
+      "left-sequential strongly sequential orthogonal TRS",
+      "Thatte 1987 left-sequentiality orthogonal counterexample"
+    ],
+    "claim_delta": "First counterexample and Lean 4 formalization disproving Part 1 of RTA Open Problem #9 (Middeldorp 1991), exhibiting a 5-rule orthogonal TRS family that is left-sequential yet not strongly sequential, in 1,978 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Part 1 of RTA Open Problem #9 (Middeldorp 1991): exhibits an explicit 5-rule orthogonal TRS family L that is left-sequential (every left-equivalent TRS is sequential) yet not strongly sequential, separating both notions beyond constructor systems.",
+    "why_it_matters": "Resolves a 35-year-old foundational question in rewriting theory by showing Thatte's (1987) equivalence strictly depends on the constructor discipline and fails for general orthogonal TRSs.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs the 5-rule counterexample family, proves orthogonality and confluence axiom-free via parallel reduction, proves left-sequentiality via Guard/RelOB, and refutes strong sequentiality in 1,978 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to classify confluence-enforced multi-normal-form obstructions across general orthogonal LHSs, this Guard/UGuard framework could inform decidability investigations for Part 2 of RTA Problem #9.",
+    "limits": "Disproves Part 1 of RTA Open Problem #9 (the equivalence question) completely; Part 2 (whether left-sequentiality is decidable for general orthogonal TRSs) remains open."
+  }
+}
