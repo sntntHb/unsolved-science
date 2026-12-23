@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21703",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked unconditional complete disproof of Fourth Smarandache's Conjecture (Eq. 11.1: p_{n+1}^a - p_n^a < 1/n for infinitely many n) and both Subquestions (a) and (b) from Section 11 of Ahmad Sabihi, 'On solutions of some of unsolved problems in number theory, specifically on the distribution of primes' (arXiv:1605.01722v5, originally Florentin Smarandache, Octogon 7(1) 1999, arXiv:0707.2584 Conjecture 4). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,902 lines, 6 main theorems strictly on [propext, Classical.choice, Quot.sound], zero external imports). Using only elementary arithmetic (Euclid's theorem, Bezout's identity, Legendre's valuation formula, central binomial bounds, and prime factorization), we prove the Chebyshev-Erdos bound 2^(p_n - 1) <= p_n^n for all n >= 1 (Form21703.chebyshev_nthPrime_bound) and the explicit polynomial prime bound k^k * p_{n+1}^{k-1} <= n^k for all k >= 2 and n >= thresholdOfNat k (Form21703.nthPrime_poly_bound). In any Archimedean linearly ordered field with real powers, we prove that for EVERY real a > 0 there exists a computable threshold N(a) such that p_{n+1}^a - p_n^a >= 1/n for ALL n >= N(a) (fourth_smarandache_lower_bound), unconditionally refuting Fourth Smarandache's Conjecture (11.1), Subquestion (a), and Subquestion (b) (fourth_smarandache_disproved, fourth_smarandache_part_b_disproved), while proving the trivial regime for all a <= 0 (fourth_smarandache_nonpositive_trivial).",
+  "proof_file": "artifacts/sntnthb-fourth-smarandache-disproof/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-fourth-smarandache-disproof/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1605.01722",
+    "https://arxiv.org/abs/0707.2584",
+    "https://github.com/sntntHb/fourth-smarandache-conjecture-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Fourth Smarandache conjecture p_{n+1}^a - p_n^a < 1/n",
+      "arXiv:1605.01722 Section 11 Fourth Smarandache disproof",
+      "arXiv:0707.2584 Conjecture 4 consecutive primes 1/n"
+    ],
+    "claim_delta": "First valid unconditional disproof of Fourth Smarandache's Conjecture (11.1) and both Subquestions (a)-(b) for all a > 0 (correcting Sabihi's invalid limit argument and refuting his small-a guess), proved via elementary Chebyshev-Erdos bounds in 1,902 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Completely settles Fourth Smarandache's Conjecture (Eq. 11.1) and Subquestions (a)-(b) in arXiv:1605.01722 Section 11: FALSE for every a > 0 (holds for at most finitely many n), and trivially TRUE for every a <= 0.",
+    "why_it_matters": "Provides the first rigorous, elementary, zero-PNT proof with explicit computable thresholds N(a) that p_{n+1}^a - p_n^a >= 1/n eventually for all a > 0, replacing an invalid limit heuristic.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves Euclid's theorem, Legendre's valuation formula, Chebyshev-Erdos bound 2^(p_n-1) <= p_n^n, explicit polynomial prime bounds, and complete classification for all real a in 1,902 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-order prime-gap polynomials, this elementary prime-power lower bound could systematically test and prune other power-gap prime conjectures without requiring the Prime Number Theorem.",
+    "limits": "Completely resolves Section 11 (Fourth Smarandache's Conjecture and Subquestions (a)-(b)) of arXiv:1605.01722; famous classical conjectures discussed in Sections 2-10 (Legendre, Andrica, Cramer, etc.) remain open."
+  }
+}
