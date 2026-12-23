@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20879",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Problem 4 from Leonid Shaikhet, 'Some Unsolved Problems in Stability and Optimal Control Theory of Stochastic Systems' (Mathematics 10(3), 474, 2022, DOI: 10.3390/math10030474, Section 2.4), strictly disjoint from PR #3184 (which addresses Problem 5 on stochastic difference equations). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,397 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For the n-dimensional linear stochastic delay differential equation (21) dx(t) = (A x(t) + B x(t - h)) dt + C(t) x(t) dw(t), using an exponentially weighted Lyapunov-Krasovskii functional V(t) = x(t)^T P x(t) + integral_{t-h}^t exp(-alpha*(t-s)) x(s)^T R x(s) ds, we prove that any strict deterministic LMI M(0) <= -delta I_{2n} yields an explicit exponential margin alpha > 0 with M(alpha) <= 0 (ShaikhetProblem4.deterministic_lmi_implies_exp_lmi), establish the exact differential inequality v'(t) <= (-alpha + gamma(t)) v(t) (lyapunov_krasovskii_diff_ineq) and Gronwall bound (problem4_fundamental_bound), and prove that the Cesaro time-average condition limsup_{t -> infty} (1/t) integral_0^t gamma(s) ds < alpha implies exponential, Lyapunov, and asymptotic mean square stability (problem4_cesaro_exp_mean_square_stability). This resolves slowly fading non-L^2 perturbations (problem4_slowly_fading_stability), strictly subsumes Shaikhet's Theorems 1 and 2 (problem4_subsumes_shaikhet_thm1, problem4_subsumes_shaikhet_thm2), and recovers Shaikhet's Lemma 1 (Condition (20)) with the exact sharp constant alpha = 2a in the scalar delay-free case (problem4_scalar_sharp_recovery).",
+  "proof_file": "artifacts/sntnthb-shaikhet-problem-4-sdde/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-shaikhet-problem-4-sdde/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/math10030474",
+    "https://github.com/sntntHb/shaikhet-sdde-cesaro-stability-p4-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Shaikhet 2022 Problem 4 Cesaro stability delay eq 21",
+      "10.3390/math10030474 Problem 4 slowly fading noise",
+      "Shaikhet SDDE Cesaro mean square stability"
+    ],
+    "claim_delta": "First machine-checked Cesaro time-average stability criterion resolving Shaikhet (2022) Problem 4 for multidimensional SDDE (21) via an exponentially weighted Lyapunov-Krasovskii LMI, covering slowly fading non-L^2 noise and sharply recovering Lemma 1 (alpha = 2a) in 4,397 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 4 of Shaikhet (Mathematics 2022): proves a Cesaro time-average mean square stability theorem for the multidimensional stochastic delay differential equation (21), covering slowly fading perturbations and subsuming Theorems 1-2 and Lemma 1.",
+    "why_it_matters": "Bridges Shaikhet's scalar Cesaro stability lemma (20) and multidimensional delay LMI criteria (22)-(23), removing both uniform supremum and L^2 square-integrability restrictions on the stochastic perturbation C(t).",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs the complete real field, exponential, calculus, Gronwall inequality, finite-dimensional matrix algebra, weighted Lyapunov-Krasovskii LMI, and all 8 main stability theorems in 4,397 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to distributed delays and state-dependent nonlinear stochastic perturbations, this exponentially weighted Lyapunov-Krasovskii framework could unify Cesaro mean square stability across general functional stochastic differential equations.",
+    "limits": "Resolves Problem 4 of Shaikhet (2022) for the multidimensional linear constant-delay equation (21); other problems in the survey (such as Problem 5 in PR #3184) are separate."
+  }
+}
