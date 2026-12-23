@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21844",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Question 1 from Daniel Gerth and Bernd Hofmann, 'A note on open questions asked to analysis and numerics concerning the Hausdorff moment problem' (arXiv:2206.04127), strictly disjoint from PR #3305 (Open Question 2) and our Open Question 3 and Open Question 6 submissions. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 4,867 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For the Hausdorff moment operator B^{(H)} : L^2(0,1) -> l^2, we construct an explicit elementary closed infinite-dimensional stability subspace Y_1 subset R(B^{(H)}) subset l^2 via pairwise disjoint dyadic intervals I_k = [1 - 2r_k, 1 - r_k] (r_k = 10^{-2(k+1)}) and orthonormal step functions psi_k, proving two-sided Riesz basis bounds (1/36)||c||^2 <= ||T(c)||^2 <= (11/9)||c||^2 (HausdorffOQ1.synthOp_bounds) so (B^{(H)})^{-1}|_{Y_1} is bounded with operator norm <= 6 (open_question_1_complete_resolution). We further prove non-uniqueness via infinitely many pairwise trivially intersecting closed infinite-dimensional stability subspaces Y^{(p)} subset Y_1, non-closedness of the range R(B^{(H)}), and non-existence of any maximal closed stability subspace (no_maximal_closed_stability_subspace).",
+  "proof_file": "artifacts/sntnthb-open-question-1-stability-subspace/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-open-question-1-stability-subspace/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2206.04127",
+    "https://github.com/sntntHb/hausdorff-moment-stability-subspace-oq1-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Gerth Hofmann Open Question 1 Hausdorff moment subspace",
+      "arXiv:2206.04127 Open Question 1 inverse continuous",
+      "Hausdorff moment operator infinite dimensional stability"
+    ],
+    "claim_delta": "First explicit construction, structural non-uniqueness and non-maximality analysis, and standalone Lean 4 formalization resolving Open Question 1 of Gerth and Hofmann (arXiv:2206.04127) in 4,867 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Question 1 of Gerth and Hofmann (arXiv:2206.04127): explicitly constructs a closed infinite-dimensional stability subspace Y_1 subset R(B^{(H)}) with ||(B^{(H)})^{-1}|_{Y_1}|| <= 6 and proves non-uniqueness and non-maximality.",
+    "why_it_matters": "Provides an explicit elementary Riesz-basis stability subspace for the severely ill-posed Hausdorff moment operator and clarifies that no unique or maximal closed stability subspace exists.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs reals, l^2, exact Hausdorff moment sequences, Gershgorin/Riesz basis bounds (1/36 to 11/9), closed infinite-dimensional stability subspaces, disjoint family, and non-maximality in 4,867 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to Stieltjes and Hamburger moment operators or general Mellin-type integral operators, this localized step-function Riesz-basis method could explicitly exhibit stability subspaces for other type-I ill-posed operators.",
+    "limits": "Resolves Open Question 1 of arXiv:2206.04127 completely; other open questions in the paper (such as Open Questions 2, 3, and 6) are addressed separately."
+  }
+}
