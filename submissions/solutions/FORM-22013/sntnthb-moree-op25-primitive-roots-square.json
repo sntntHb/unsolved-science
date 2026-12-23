@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22013",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked unconditional affirmative resolution of Open Problem 25 from Pieter Moree, 'Artin's Primitive Root Conjecture - A Survey' (Integers 12A (2012), #A13; arXiv:math/0412262, Section 10), strictly disjoint from PR #1867 (Conjecture 3 on near-primitive roots) and our Open Problem 36 disproof (Farmer-Wilson variant). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,956 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For every odd prime power q = p^k (p odd prime, k >= 1) and every integer a with gcd(a, q) = 1, we prove there exist primitive roots g_1, g_2 modulo q such that a^2 = g_1 * g_2 (mod q) (MoreeOpenProblem25.moree_open_problem_25, moree_open_problem_25_nat). We prove from first principles the existence and surjectivity of a primitive root modulo every odd prime power q = p^k via the Binomial Theorem, Fermat's Little Theorem, Horner polynomial Factor Theorem and Lagrange root bound mod p, and Lifting The Exponent induction (exists_primitive_root_odd_prime_pow), together with the CRT additive decomposition theorem that for every positive even N and every m there exist u, v coprime to N with u + v = 2m (mod N) (exists_coprime_sum_even). Setting N = phi(p^k) = p^(k-1)*(p-1) (even) and a = g^m (mod q) yields primitive roots g_1 = g^u mod q and g_2 = g^v mod q with g_1 * g_2 = a^2 (mod q).",
+  "proof_file": "artifacts/sntnthb-moree-op25-primitive-roots-square/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-moree-op25-primitive-roots-square/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/math/0412262",
+    "https://github.com/sntntHb/moree-open-problem-25-primitive-roots-square-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Moree Open Problem 25 pair of primitive roots a^2",
+      "primitive roots g1 g2 a^2 odd prime power",
+      "arXiv:math/0412262 Open Problem 25 Zhang 1999"
+    ],
+    "claim_delta": "First unconditional machine-checked affirmative proof of Moree (2012) Open Problem 25 for all odd prime powers q = p^k and all units a (without quadratic-residue restriction), via first-principles odd-prime-power primitive roots and even-modulus coprime sum decomposition in 1,956 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 25 of Moree (2012): proves unconditionally that for every odd prime power q = p^k and every integer a coprime to q, a^2 is congruent modulo q to a product g_1 * g_2 of two primitive roots.",
+    "why_it_matters": "Removes both the prime-modulus restriction and the quadratic-residue condition (a/q) = 1 of Zhang (1999), settling Moree's Open Problem 25 in full generality via an exact CRT coprime-sum reduction.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves primitive-root existence for all odd prime powers via LTE and Lagrange's root bound, plus the even-modulus coprime sum CRT theorem and main resolution, in 1,956 lines of Init-only Lean 4.",
+    "if_scaled": "Generalizing the Nagell-type coprime sum decomposition to k-fold sums could yield exact counting formulas for representations of arbitrary r-th powers as products of k primitive roots modulo prime powers.",
+    "limits": "Resolves Open Problem 25 of Moree (2012) completely; other conjectures in Moree's survey (such as Conjecture 3 in PR #1867 and Open Problem 36 in our separate disproof) are addressed separately."
+  }
+}
