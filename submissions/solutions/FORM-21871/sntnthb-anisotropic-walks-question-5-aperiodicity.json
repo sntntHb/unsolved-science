@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21871",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Question 5 (Section 4, p. 11) and Stenlund's Remark 5 conjecture from Endre Csaki and Antonia Foldes (2024), 'Some Open Questions About the Anisotropic Random Walks', Entropy 26(12), 1082 (DOI 10.3390/e26121082), strictly disjoint from Question 1 (PR #3349) and Questions 4 & 6. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 6,259 lines, concrete Cauchy reals with bisection sqrt, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For any 2D anisotropic random walk on Z^2 whose vertical transition probabilities p : Z -> R satisfy Condition (ii) of Theorem 15 (exists omega > 0, forall j, omega <= p j <= 1/2), we prove Stenlund's Condition (iii) (sup_{n >= 0} sqrt(n) * sup_{N >= n} sum_{m=n}^N (P(C_2(2m+2) = 0) - P(C_2(2m+1) = 0)) < infty) holds IF AND ONLY IF the vertical Markov chain C_2 is aperiodic, i.e. exists k : Z, p k < 1/2 (AnisotropicRW.question5_equivalence, theorem15_conditionIII_of_aperiodic, question5_equivalence_arch), proved via a single-impurity Green's function supersolution and discrete maximum principle.",
+  "proof_file": "artifacts/sntnthb-anisotropic-walks-question-5-aperiodicity/AnisotropicWalksQ5.lean",
+  "artifact_file": "artifacts/sntnthb-anisotropic-walks-question-5-aperiodicity/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/e26121082",
+    "https://github.com/sntntHb/anisotropic-walks-aperiodicity-q5-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Csaki Foldes Question 5 aperiodic anisotropic random walk",
+      "Stenlund Remark 5 condition iii equivalent aperiodic",
+      "10.3390/e26121082 Question 5 equivalent condition"
+    ],
+    "claim_delta": "First proof and Lean 4 formalization resolving Question 5 and Stenlund's Remark 5 conjecture in Csaki & Foldes (2024, Entropy 26(12):1082), proving Condition (iii) is equivalent to aperiodicity (exists k, p_k < 1/2) under Condition (ii), in 6,259 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Question 5 and Stenlund's Remark 5 conjecture of Csaki & Foldes (2024, DOI 10.3390/e26121082): proves under Condition (ii) that Stenlund's Condition (iii) holds iff the vertical chain C_2 is aperiodic (exists k, p_k < 1/2).",
+    "why_it_matters": "Replaces the hard-to-check analytic Condition (iii) of Theorem 15 with the sharp single-site condition exists k, p_k < 1/2, showing Condition (iii) is automatic under Conditions (i) and (ii).",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs Cauchy reals, bisection sqrt, Markov transition operators, single-impurity Green's function supersolution, and discrete maximum principle from Init alone in 6,259 lines of Lean 4.",
+    "if_scaled": "If extended to higher-dimensional layered random walks or non-reversible inhomogeneous chains, this single-defect Green's function supersolution method could simplify local limit theorem hypotheses.",
+    "limits": "Settles Question 5 and Stenlund's Remark 5 conjecture under Condition (ii); Question 1 (PR #3349) and Questions 4 & 6 are addressed separately."
+  }
+}
