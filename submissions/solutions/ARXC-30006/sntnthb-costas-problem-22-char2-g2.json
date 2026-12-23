@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30006",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Problem 22 (Section 8.4) of K. Drakakis (2011), 'Open problems in Costas arrays' (arXiv:1102.5727), strictly disjoint from PRs #2115, #2495, #3155, and our Problem 10 and Problem 15 submissions. Problem 22 asks for a necessary property analogous to anti-reflective symmetry and odd-characteristic equation (13) for Golomb G_2 Costas arrays generated in finite fields of characteristic 2. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 908 lines, constructive axioms [propext, Quot.sound] only, zero external imports). For every m >= 2, every finite field F of characteristic 2 and order q = 2^m (M = q - 1 odd), and every G_2(2, m, alpha, beta) permutation f on {1, ..., q - 2}, we prove three intrinsic modular congruence laws independent of alpha, beta, and F: (1) Reciprocal Linear Congruence f(i) - f(q - 1 - i) == i * [f(1) - f(q - 2)] (mod q - 1) with gcd(c, M) = 1 and alpha^c = beta (DrakakisProblem22.g2_char2_multiplier_coprime, g2_char2_reciprocal_congruence), (2) Frobenius Doubling Equivariance f((2^k * i) mod (q - 1)) = (2^k * f(i)) mod (q - 1) (g2_char2_frobenius_equivariance, g2_char2_frobenius_iter), and (3) Twisted Involution Law f((c_inv * f(i)) mod (q - 1)) = (c * i) mod (q - 1) with alpha = beta iff c = 1 (g2_char2_twisted_involution, g2_char2_symmetric_iff), plus Costas bijectivity (g2_char2_costas), an F_8 instantiation, and a strict non-G_2 order-6 Costas witness [1,3,2,5,6,4] (non_g2_costas_order6_witness, drakakis_problem_22_resolution).",
+  "proof_file": "artifacts/sntnthb-costas-problem-22-char2-g2/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-costas-problem-22-char2-g2/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1102.5727",
+    "https://github.com/sntntHb/costas-char2-g2-congruence-p22-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Drakakis Problem 22 Costas characteristic 2",
+      "arXiv:1102.5727 Problem 22 G_2 congruence",
+      "Golomb G_2 characteristic 2 anti-reflective"
+    ],
+    "claim_delta": "First characteristic-2 analogue of equation (13) and Lean 4 formalization resolving Problem 22 of Drakakis (2011, arXiv:1102.5727) via reciprocal congruence, Frobenius doubling equivariance, and twisted involution in 908 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 22 of Drakakis (2011, arXiv:1102.5727): proves three intrinsic modular congruence laws (reciprocal linear congruence, Frobenius doubling equivariance, twisted involution) for every characteristic-2 Golomb G_2 Costas array, with strict Costas discrimination.",
+    "why_it_matters": "Supplies the missing characteristic-2 counterpart to Drakakis's odd-characteristic equation (13) and characterizes G_2(2^m) exactly among all permutations for q = 4, 8, 16.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves all three intrinsic modular congruence laws, Costas bijectivity, F_8 instantiation, and strict non-G_2 Costas separation constructively ([propext, Quot.sound]) from Init in 908 lines of Lean 4.",
+    "if_scaled": "If extended to higher-order emergent Golomb families (G_3, G_4, T_4) in characteristic 2, these Frobenius-equivariant and reciprocal laws could sharpen algebraic classification and pruning in Costas array searches.",
+    "limits": "Resolves Problem 22 for all characteristic-2 G_2 arrays (m >= 2); orders 32/33 (#2115), density/padding (#2495), Problem 12 (#3155), Problem 10, and Problem 15 are addressed separately."
+  }
+}
