@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30042",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Section 3, Problem 4 from Shaoshi Chen and Manuel Kauers, 'Some Open Problems related to Creative Telescoping' (arXiv:1609.03768; JSSC 30(1):154-172, 2017), strictly disjoint from Problem 12 (PR #2640) and Problem 17 (PR #2111). Problem 4 asks to derive bounds for the bit size of telescopers for hyperexponential terms. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,753 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). We prove a weighted Siegel lemma (HyperExpBitSize.weighted_siegel_lemma, weighted_siegel_bitsize) and apply it to the bivariate hyperexponential creative-telescoping linear system for general terms h(x,y) = c_0(x,y) exp(a/b) prod c_l^{e_l/m} over Z[x,y] across the entire order-degree region E < V_P + V_Q (HyperExpData.hyperexp_telescoper_bitsize_bound, siegelBitBound_le_split), establishing explicit coefficient bit-length bounds yielding O(D^5(log D + tau)) at minimal order and the higher-order trade-off O(D(log D + tau)) (total bit size O(D^4(log D + tau))) at Delta = Omega(D^3).",
+  "proof_file": "artifacts/sntnthb-hyperexp-telescoper-bitsize-p4/HyperExpBitSizeP4.lean",
+  "artifact_file": "artifacts/sntnthb-hyperexp-telescoper-bitsize-p4/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1609.03768",
+    "https://github.com/sntntHb/hyperexp-telescoper-bitsize-p4-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Chen Kauers Problem 4 bit size hyperexponential",
+      "bit size telescoper hyperexponential creative telescoping",
+      "arXiv:1609.03768 Problem 4 bit size"
+    ],
+    "claim_delta": "First explicit coefficient bit-size bounds and Lean 4 proof resolving Problem 4 of Chen & Kauers (arXiv:1609.03768) for general bivariate hyperexponential telescopers via a weighted Siegel lemma across the full order-degree region, in 3,753 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 4 of Chen & Kauers (arXiv:1609.03768): derives explicit coefficient bit-length and total bit-size bounds for telescopers of general bivariate hyperexponential terms across the entire order-degree region via a weighted Siegel lemma.",
+    "why_it_matters": "Provides the first input-parameter bit-size bounds for hyperexponential creative telescoping, quantifying the order-degree-height trade-off between minimal-order and higher-order telescopers.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs bivariate Z[x,y] polynomial arithmetic, weighted Siegel lemma, certificate operator non-vanishing, and explicit bit-length bounds from Init alone in 3,753 lines of Lean 4.",
+    "if_scaled": "If extended to multivariate or q-hyperexponential terms, this weighted Siegel-lemma framework could yield certified bit-complexity bounds for broader symbolic integration algorithms.",
+    "limits": "Settles Problem 4 for bivariate hyperexponential terms; Problem 12 (#2640) and Problem 17 (#2111) are addressed separately."
+  }
+}
