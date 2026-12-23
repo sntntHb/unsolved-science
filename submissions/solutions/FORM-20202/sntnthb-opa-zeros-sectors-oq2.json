@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20202",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked negative resolution of Open Question 2 from C. Beneteau and R. Centner (2021), 'A survey of optimal polynomial approximants, applications to digital filter design, and related open problems' (arXiv:2102.01725), strictly disjoint from Open Question 6 (PR #3638). Open Question 2 asks whether for a cyclic function f in H^2_omega and zeta on the unit circle T there is a sector with vertex at zeta devoid of zeros of optimal polynomial approximants (OPAs), or more generally whether there are regions or rays that the zeros avoid. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 6,858 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). We construct an explicit cyclic function f = 1/g in l^1 subset H^2 (g(z) = 1 + sum c_k z^{n_k}, sum |c_k| <= 1/2) whose OPAs {q_n} exist uniquely (Form20202.opa_exists_unique), have all zeros strictly outside the closed unit disk (opa_zeros_outside_closed_disk), yet have zeros dense in the entire exterior {|z| > 1} (dense_exterior_zeros_cyclic_H2). Consequently, no open sector with vertex at any zeta in T meeting {|z| > 1} and no nonempty exterior open region is devoid of OPA zeros (no_zero_free_exterior_sector, no_zero_free_exterior_open_region, outward_sector_meets_exterior).",
+  "proof_file": "artifacts/sntnthb-opa-zeros-sectors-oq2/OPAZerosSectorsOQ2.lean",
+  "artifact_file": "artifacts/sntnthb-opa-zeros-sectors-oq2/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2102.01725",
+    "https://github.com/sntntHb/opa-exterior-zeros-dense-oq2-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Beneteau Centner Open Question 2 OPA zeros sector",
+      "optimal polynomial approximants sector devoid of zeros",
+      "arXiv:2102.01725 zeros dense exterior"
+    ],
+    "claim_delta": "First construction and Lean 4 proof resolving Open Question 2 of Beneteau & Centner (2021, arXiv:2102.01725) negatively in H^2, producing a cyclic function f = 1/g in l^1 subset H^2 whose OPA zeros are dense in the entire exterior {|z| > 1}, in 6,858 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Question 2 of Beneteau & Centner (2021, arXiv:2102.01725) negatively in H^2: constructs a cyclic function f = 1/g in l^1 subset H^2 whose OPA zeros are dense in {|z| > 1}, ruling out any zero-free exterior sector or open region.",
+    "why_it_matters": "Shows that beyond the universal disk exclusion {|z| <= 1}, OPA zeros of cyclic Hardy-space functions need not avoid any exterior sector, ray, or open region near any boundary point.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs complex analysis, H^2, unique OPAs, lacunary g(z), exterior zero density, and non-existence of zero-free exterior sectors/regions from Init alone in 6,858 lines of Lean 4.",
+    "if_scaled": "If adapted to weighted Dirichlet-type spaces D_alpha, this lacunary perturbation framework could probe sharp zero-accumulation envelopes for optimal polynomial approximants across general reproducing kernel Hilbert spaces.",
+    "limits": "Resolves Open Question 2 in H^2 (omega = 1); Open Question 6 (beta=1/m phase transition) is addressed separately in PR #3638."
+  }
+}
