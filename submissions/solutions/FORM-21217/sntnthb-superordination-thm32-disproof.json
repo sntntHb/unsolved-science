@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21217",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked two-part resolution of Theorem 3.2 (Conjecture) from Saibah Siregar, Maslina Darus, and Teodor Bulboaca, 'Open Problem for General Class of Superordination-Preserving Convex Integral Operator' (Journal of Quality Measurement and Analysis, Vol. 7, No. 2, 2011, pp. 39-47; OpenAlex W2135719717). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,354 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). First, we disprove the intended (unnormalized) Theorem 3.2 over every linearly ordered field R (in particular R = real numbers, Complex R = C) via an explicit rational counterexample (FORM21217.theorem_3_2_unnormalized_disproved): alpha = beta = 1, gamma = delta = 30, varphi = 1, phi(z) = (1 + (9/10 + i/5)z)/(1 + (7/10)z), g(z) = z, f(z) = (13/10)z, giving u(z) = z, v(z) = (13/10)z, U(z) = z(1+az)/(1+bz), V(z) = (13/10)U(z), where every hypothesis (parameters, nonvanishing phi/varphi, Briot-Bouquet class K, characterizing differential equation (6), Condition (4), univalence of v and V via an exact sum-of-squares certificate, and u prec v) holds on the unit disk U, yet U is not subordinate to V at z0 = -19/20 - (1/10)i in U (certified with a 691x rational root-exclusion margin). Second, we prove that the literal normalized statement in Lemma 3.2 (forcing f'(0) = g'(0) = 1) degenerates via the equality case of the Schwarz Lemma to u = v and U = V identically on U (FORM21217.theorem_3_2_literal_normalized_degeneracy).",
+  "proof_file": "artifacts/sntnthb-superordination-thm32-disproof/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-superordination-thm32-disproof/verify_all.py",
+  "references": [
+    "https://openalex.org/W2135719717",
+    "https://github.com/sntntHb/superordination-convex-integral-thm32-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Siregar Darus Bulboaca Superordination Integral 2011",
+      "Theorem 3.2 superordination convex integral disproof",
+      "OpenAlex W2135719717 JQMA 7 2 39-47"
+    ],
+    "claim_delta": "First disproof of the unnormalized Theorem 3.2 conjecture (via an exact rational SOS & 691x root-exclusion counterexample) and proof of Schwarz-Lemma degeneracy of the literal normalized version in Siregar-Darus-Bulboaca (2011) in 1,354 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Theorem 3.2 (Conjecture) of Siregar, Darus, and Bulboaca (JQMA 2011): disproves the intended unnormalized statement with an explicit rational counterexample and proves the literal normalized statement collapses to U = V.",
+    "why_it_matters": "Shows that Condition (4) alone does not preserve differential superordination under the general convex integral operator without additional boundary/subordination-chain hypotheses, and identifies a normalization degeneracy in Lemma 3.2.",
+    "honest_size": "wall",
+    "honest_size_reason": "Verifies all differential superordination hypotheses, exact SOS univalence certificate, 691x rational root-exclusion counterexample, and Schwarz-Lemma normalization degeneracy in 1,354 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to other Miller-Mocanu superordination-preserving integral operator conjectures, this algebraic SOS and root-exclusion method could systematically audit sharp parameter thresholds on the unit disk.",
+    "limits": "Addresses Theorem 3.2 (the sole open problem/conjecture) of Siregar, Darus, and Bulboaca (JQMA 2011) under both unnormalized and literal normalized readings."
+  }
+}
