@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20879",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked complete negative resolution of Problem 6 (Section 3.2, Equation (27)) from Leonid Shaikhet, 'Some Unsolved Problems in Stability and Optimal Control Theory of Stochastic Systems' (Mathematics 10(3), 474, 2022, DOI: 10.3390/math10030474), strictly disjoint from PR #3184 (Problem 5), Zenodo 25034622 (Problem 4), Zenodo 24702337 (which only enlarged a sufficient region), and our Problem 7 submission. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,252 lines, 12 theorems strictly on [propext, Classical.choice, Quot.sound], zero external imports). For the continuous-time stochastic difference-integral equation x(t + h) = a*x(t) + b*int_{t-h}^t x(s) ds + sigma*x(t)*xi(t + h) (Eq. 27), where xi(t) is an F_t-measurable stationary noise with E[xi(t)]=0, E[xi(t)^2]=1, and xi(t+h) independent of F_t, we prove that NO predicate P(a, b, h, sigma) depending solely on the parameters (a, b, h, sigma) can be both necessary and sufficient for asymptotic mean-square stability or mean-square stability (ShaikhetProblem6.no_parameter_only_ns_condition). Across the entire nonempty open region a = 0, 0 < b*h < 1/sqrt(2), 1 - (b*h)^2/2 < sigma^2 < 1 - (b*h)^4 (open_region_split), the strictly stationary piecewise-constant Rademacher noise family xi_K(t) exhibits exponential mean-square instability at K = 1 (k1_telescoping_sum, k1_exponential_growth, k1_unbounded) and exponential mean-square stability for sufficiently large K (k_block_decay, k_global_decay), with exact rational witness (a, b, h, sigma) = (0, 1/2, 1, 19/20) giving K=1 excess delta = 11/400 > 0 and K=100 contraction q = 79283/80000 < 1 (witness_k1_excess_eq, witness_k100_contraction_eq).",
+  "proof_file": "artifacts/sntnthb-shaikhet-problem-6-no-param-ns/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-shaikhet-problem-6-no-param-ns/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/math10030474",
+    "https://doi.org/10.15559/24-vmsta253",
+    "https://github.com/sntntHb/shaikhet-problem6-no-param-ns-stability-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Shaikhet 2022 Problem 6 difference-integral Eq 27",
+      "10.15559/24-vmsta253 distributed delay stability",
+      "10.5281/zenodo.24702337 Shaikhet sufficient region"
+    ],
+    "claim_delta": "First proof that no parameter-only necessary and sufficient mean-square stability condition P(a,b,h,sigma) exists for Shaikhet (2022) Problem 6 / Eq. (27), showing sub-delay autocorrelation splits stability across an open region (witness (0,1/2,1,19/20)) in 2,252 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Settles Shaikhet (2022) Problem 6 negatively: proves that mean-square stability of Eq. (27) genuinely depends on the sub-delay noise autocorrelation r(tau) for |tau| < h, ruling out any parameter-only N&S condition P(a,b,h,sigma).",
+    "why_it_matters": "Explains why Lyapunov-functional approaches seeking parameter-only N&S stability criteria for Eq. (27) stalled for over a decade, pinpointing sub-delay noise correlation as an unavoidable structural invariant.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the Rademacher noise family xi_K, K=1 telescoping exponential divergence, large-K block-orthogonal contraction, open-region split, exact rational witness, and impossibility theorem in 2,252 lines of Lean 4.",
+    "if_scaled": "If extended to general stationary kernels r(tau), this autocorrelation-splitting analysis could characterize the exact functional stability boundary for continuous-time stochastic difference equations with distributed delays.",
+    "limits": "Settles Problem 6 (Section 3.2, Eq. (27)) of Shaikhet (2022) completely; other problems in the survey (such as Problem 5 in PR #3184 and Problem 7 in our separate submission) are addressed separately."
+  }
+}
