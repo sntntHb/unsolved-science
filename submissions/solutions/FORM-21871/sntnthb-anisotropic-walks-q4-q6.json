@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21871",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Question 4, Open Question 6, and the periodic-walk Condition (iii) problem (Section 4, p. 9) from Endre Csaki and Antonia Foldes (2024), 'Some Open Questions About the Anisotropic Random Walks', Entropy 26(12), 1082 (DOI 10.3390/e26121082), strictly excluding Question 1 / recurrence (PR #3349). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,665 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For the broad class of uniformly elliptic, syndetic (bounded-gap non-half) anisotropic random walks (omega <= p_k <= 1/2 for all k in Z, with every block of length L containing a site p_j <= 1/2 - eps), we prove Condition (iii) of Theorem 15 holds unconditionally (AnisotropicWalk.syndetic_satisfies_condition_iii, syndetic_satisfies_condition_iii_sqrt), strictly extending the lazy class (L=1, eps=1/4) and covering both all periodic walks and non-periodic bounded-gap/Sturmian walks. Consequently, every periodic anisotropic random walk satisfies Conditions (i), (ii), and (iii) of Theorem 15 (periodic_satisfies_condition_iii, periodic_satisfies_all_theorem15_conditions), proving every periodic walk is periodic-like and Theorem 15 strictly generalizes Theorem 12.",
+  "proof_file": "artifacts/sntnthb-anisotropic-walks-q4-q6/AnisotropicWalksQ4Q6.lean",
+  "artifact_file": "artifacts/sntnthb-anisotropic-walks-q4-q6/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/e26121082",
+    "https://github.com/sntntHb/anisotropic-walks-periodic-condition-iii-q4-q6-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Csaki Foldes anisotropic random walks Question 4 Question 6",
+      "10.3390/e26121082 Theorem 15 periodic-like",
+      "anisotropic random walk condition iii syndetic periodic"
+    ],
+    "claim_delta": "First proof and Lean 4 formalization resolving Open Questions 4 and 6 of Csaki & Foldes (2024, Entropy 26(12):1082), proving Condition (iii) of Theorem 15 for all uniformly elliptic syndetic walks and hence showing every periodic walk is periodic-like so Theorem 15 strictly generalizes Theorem 12, in 3,665 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Question 4, Open Question 6, and the periodic-walk Condition (iii) problem of Csaki & Foldes (2024, DOI 10.3390/e26121082): proves Condition (iii) for all uniformly elliptic syndetic walks and shows Theorem 15 strictly generalizes Theorem 12.",
+    "why_it_matters": "Unifies Theorems 12 and 15 of Csaki & Foldes (2024) by proving every periodic anisotropic random walk is periodic-like and extends Condition (iii) far beyond lazy walks to general syndetic and quasi-periodic walks.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves Condition (iii) for uniformly elliptic syndetic and periodic walks polymorphically over any LinearOrderedField with constructive Q certification in 3,665 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to unbounded-gap or random-environment anisotropic walks on Z^2, this discrete Nash-type decay framework could yield certified return-probability criteria beyond bounded-gap configurations.",
+    "limits": "Settles Open Questions 4 and 6 and the periodic-walk Condition (iii) question; Question 1 (recurrence/return constants) is addressed separately in PR #3349."
+  }
+}
