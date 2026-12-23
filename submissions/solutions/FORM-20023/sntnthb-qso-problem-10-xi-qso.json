@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20023",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Problem 10 (Section 7, F-QSO) from R. N. Ganikhodzhaev, F. M. Mukhamedov, and U. A. Rozikov, 'Quadratic Stochastic Operators and Processes: Results and Open Problems' (arXiv:0902.4207; IDA-QP 2011), strictly disjoint from Problem 12 (PR #3649). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,217 lines, parametric over any ArchimedeanOrderedField with constructive RatF witness, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For any m >= 0, q >= 1, partition xi = {E_1,...,E_q} of E = {1,...,m}, and xi-QSO V : S^m -> S^m on E_0 = E u {0} with P_{ij,k} = 0 for all k in E whenever i, j in E_p u {0}, we prove the sharp one-step quadratic contraction S(V(x)) <= ((q-1)/q) S(x)^2 (Problem10.xiQSO_one_step_contraction), doubly-exponential convergence S(V^n(x)) <= ((q-1)/q)^(2^n - 1) S(x)^(2^n) and ||V^n(x) - e_0||_1 <= 2((q-1)/q)^n -> 0 (xiQSO_doubly_exponential_bound, xiQSO_converges_to_e0), uniqueness of the fixed point e_0 (xiQSO_unique_fixed_point), exact sharpness for every q >= 1 and surjective partition (xiQSO_sharpness), and necessity of the empty-body condition P_{0j,k} = 0 via an explicit S^1 counterexample (empty_body_interaction_necessary).",
+  "proof_file": "artifacts/sntnthb-qso-problem-10-xi-qso/XiQSOProblem10.lean",
+  "artifact_file": "artifacts/sntnthb-qso-problem-10-xi-qso/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/0902.4207",
+    "https://github.com/sntntHb/qso-xi-qso-problem10-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ganikhodzhaev Mukhamedov Rozikov Problem 10 xi-QSO",
+      "arXiv:0902.4207 Problem 10 Theorem 5",
+      "F-QSO partition xi-QSO empty body convergence"
+    ],
+    "claim_delta": "First proof and Lean 4 formalization of Problem 10 of Ganikhodzhaev-Mukhamedov-Rozikov (arXiv:0902.4207), establishing the sharp doubly-exponential contraction rate (q-1)/q, global convergence to e_0, sharpness witness, and necessity of P_{0j,k}=0 in 2,217 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 10 of Ganikhodzhaev-Mukhamedov-Rozikov (arXiv:0902.4207): proves every xi-QSO on E u {0} satisfies Theorem 5 with sharp doubly-exponential rate (q-1)/q, global convergence to e_0, and sharp necessity of P_{0j,k} = 0.",
+    "why_it_matters": "Extends the F-QSO extinction theorem from 2-class sex-partitioned populations to arbitrary q-class partitions with exact doubly-exponential convergence rate and sharp necessity boundary.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves the one-step quadratic contraction, doubly-exponential l1 convergence, uniqueness of e_0, exact sharpness for all q >= 1, and S^1 necessity counterexample over any ArchimedeanOrderedField in 2,217 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to non-homogeneous or time-dependent xi-QSO chains and infinite-state partitions, this constructive quadratic-contraction framework could certify quantitative extinction rates in multi-type evolutionary dynamics.",
+    "limits": "Settles Problem 10 for arbitrary finite partitions xi of E; Problem 12 (regularity threshold) is addressed separately in PR #3649."
+  }
+}
