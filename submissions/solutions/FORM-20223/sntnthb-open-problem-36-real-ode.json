@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Problem 36 from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, 'On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory' (Journal of Neutrosophic and Fuzzy Systems, Vol. 3, No. 2, pp. 37-42, 2022, DOI: 10.54216/jnfs.030204), strictly disjoint from all other FORM-20223 submissions (including PRs #3749, #5014-#5047, and our Open Problems 22 and 27 submissions). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 5,336 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For every n >= 1 over the n-cyclic refined neutrosophic real algebra F_n(I), we construct the explicit Real Wedderburn-Fourier isomorphism F_n(I) = F^{r(n)} x (F[i])^{floor((n-1)/2)} (CyclicNeutrosophicODE.invWedderburn_wedderburn, wedderburn_invWedderburn), prove the sharp n >= 3 real AH-isometry obstruction (no_real_ah_isometry_ge3), establish general ODE decoupling (ode_iff_wedderburn) and the intrinsic n-cyclic exponential exp_A (cexpA_zero, cexpA_add, cexpA_isUnit, cexpA_line_deriv), prove global existence and uniqueness for homogeneous, non-homogeneous, and time-varying first-order linear ODEs (linear_homog_ivp_unique, linear_nonhomog_ivp_unique, time_varying_linear_ode_unique), establish the sharp n <= 2 vs n >= 3 oscillatory periodicity dichotomy (no_periodic_first_order_le2, exists_periodic_first_order_ge3), classify singular zero-divisor DAE degeneracy versus unit-leading uniqueness (singular_ode_dae_inconsistent, singular_ode_dae_nonunique, unit_leading_ode_unique), solve second-order linear ODEs with characteristic-polynomial root explosion (second_order_exp_sol_iff, second_order_ivp_unique_distinct_roots, char_poly_root_count_ge4), and prove the sharp n <= 2 vs n >= 3 involution-coupled ODE y' = y* saddle dichotomy (star_ode_le2, star_ode_ge3_saddle).",
+  "proof_file": "artifacts/sntnthb-open-problem-36-real-ode/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-open-problem-36-real-ode/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-real-ode-op36-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "n-cyclic refined neutrosophic real differential eq",
+      "10.54216/jnfs.030204 Open Problem 36 ODE",
+      "Alrida Basheer Ahmad Ali Open Problem 36"
+    ],
+    "claim_delta": "First canonical Real Wedderburn-Fourier theory of n-cyclic refined neutrosophic real ODEs for all n >= 1 (Open Problem 36 of JNFS 2022), proving global IVP uniqueness, sharp n >= 3 oscillatory and star-ODE saddle dichotomies, DAE zero-divisor splitting, and second-order root explosion in 5,336 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 36 of Alrida Basheer, Ahmad, and Ali (JNFS 2022): gives a complete algebraic and analytic description of n-cyclic refined neutrosophic real ODEs over F_n(I) for all n >= 1 with 24 machine-checked theorems.",
+    "why_it_matters": "Proves that n-cyclic refined neutrosophic ODEs exhibit genuinely new phase-space phenomena at n >= 3 (periodic first-order orbits, singular DAE splitting, >= 4 characteristic roots, and involution saddle dynamics) absent for n <= 2.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the Real Wedderburn-Fourier isomorphism, n-cyclic exponential, first- and second-order linear ODEs, DAE degeneracy, oscillatory periodicity, and star-ODE saddle dichotomies in 5,336 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to partial differential equations and nonlinear Picard-Lindelof flows over F_n(I), this Wedderburn-Fourier decoupling could systematically classify dynamical systems on finite-dimensional commutative neutrosophic algebras.",
+    "limits": "Resolves Open Problem 36 of JNFS 2022 for all n >= 1 over complete ordered real fields; other open problems in the paper (such as OP14, OP22, OP27, OP31) are addressed separately."
+  }
+}
