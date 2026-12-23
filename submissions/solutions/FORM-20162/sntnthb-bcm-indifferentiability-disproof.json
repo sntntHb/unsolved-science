@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20162",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked Lean 4 (v4.36.0, Init-only, 1,151 lines, 4 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only) resolution of the Backward Chaining Mode (BCM) indifferentiability open problem from Andreeva, Mennink, and Preneel (2015), 'Open Problems in Hash Function Security' (DCC 77(2-3), pp. 611-631, DOI 10.1007/s10623-015-0096-0, Section 3, p. 7; disjoint from PR #2319 on Section 5 sum-capture). We prove that BCM (Andreeva-Preneel, SAC 2008) is NOT indifferentiable from a random oracle for any n >= 1, b >= n, t + 1 <= b, IV in {0,1}^n, and fixed/public key K = (K1, K2, K3): (1) Exact algebraic length-extension identity (bcm_length_extension, plus arbitrary-length bcm_length_extension_general for b >= 2n) mapping any 1-block message m1 to a 3-block message M'(m1) whose BCM digest is computed from BCM_F(K, m1) in 2 compression-function calls with message-independent constants; (2) Explicit 4-query distinguisher (2 hash queries, 2 F queries) accepting with probability 1 in the real world (BCM_F, F) and at most q_S / 2^b + 1 / 2^n in the ideal world (R, S^R) against every unbounded adaptive stateful randomized simulator S making at most q_S = q1 + q2 queries to R, giving advantage >= 1 - q_S / 2^b - 1 / 2^n (bcm_not_indifferentiable, bcm_not_indifferentiable_randomized, canonicalDomain). Verified by verify_all.py across 600 trials up to (n=256, b=512, t=64) and exhaustive small-domain counting checks.",
+  "proof_file": "artifacts/sntnthb-bcm-indifferentiability-disproof/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-bcm-indifferentiability-disproof/verify_all.py",
+  "references": [
+    "https://doi.org/10.1007/s10623-015-0096-0",
+    "https://github.com/sntntHb/bcm-hash-indifferentiability-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Andreeva Preneel Backward Chaining Mode indifferentiability",
+      "BCM hash domain extender length extension random oracle",
+      "Andreeva Mennink Preneel 2015 Section 3 BCM PRO"
+    ],
+    "claim_delta": "First indifferentiability analysis and disproof for Backward Chaining Mode (BCM, Andreeva-Preneel SAC 2008), resolving the Section 3 (p. 7) open problem of Andreeva-Mennink-Preneel (2015) with a 4-query distinguisher and information-theoretic bound in 1,151 lines of Init-only Lean 4 (disjoint from PR #2319)."
+  },
+  "impact": {
+    "what": "Proves Backward Chaining Mode (BCM) is not indifferentiable from a random oracle via an explicit 4-query distinguisher achieving advantage >= 1 - q_S / 2^b - 1 / 2^n against any adaptive stateful randomized simulator.",
+    "why_it_matters": "Resolves the open indifferentiability status of BCM noted in Andreeva-Mennink-Preneel (2015, Section 3), showing that despite preserving CR, Pre, and Sec, BCM suffers from a 2-call algebraic length-extension attack.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes exact BCM with ls-pad, 1-block and general (b >= 2n) length-extension identities, finite-domain oracle counting, and adaptive randomized simulator bounds in 1,151 lines of Init-only Lean 4.",
+    "if_scaled": "If extended with domain-separated finalization or prefix-free padding, this formal indifferentiability framework could evaluate patched multi-property-preserving domain extenders.",
+    "limits": "Applies to the standard keyed/unkeyed public-parameter BCM construction of Andreeva and Preneel (SAC 2008) in the random-oracle indifferentiability model; secret-key PRF/MAC settings where K is hidden from the distinguisher are outside the public-key indifferentiability scope."
+  }
+}
