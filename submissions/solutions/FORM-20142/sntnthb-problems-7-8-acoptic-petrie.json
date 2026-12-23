@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20142",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Problems 7 and 8 (Section 4, pp. 340-341) from Daniel Pellicer (2012), 'Developments and open problems on chiral polytopes' (Ars Mathematica Contemporanea 5(2):333-354), strictly disjoint from PR #3428 (Problem 10) and our Problems 6, 9, 13, 21, 24, 25-26, 33, and 34 submissions. Problem 7 asks for conditions under which the Petrie scheme of a chiral d-polytope is acoptic; Problem 8 asks for conditions under which its Petrie path is a polygon. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,395 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For even rank d = 2m >= 4, we prove the left (resp. right) Petrie scheme is acoptic iff <psi_L> cap G_j = {1} (resp. <psi_R>) for all j in Fin d, and the Petrie path is a polygon iff the same holds for j in {0, 1} (PellicerPetrie.ChiralPolytope.problem7_even_left, problem7_even_right, problem8_even_left, problem8_even_right). For odd rank d = 2m+1 >= 3, we prove an exact 3-condition iff characterization with the two-step Petrie automorphism alpha_L and explicit odd-step face-shift elements gamma_j^L (problem7_odd_left, problem8_odd_left). We also prove rank-3 left-right symmetry (rank3_acoptic_left_iff_right, rank3_polygon_left_iff_right), strict chirality and complete gcd(b-c, b+c) > 1 classification of all chiral toroidal polyhedra {4,4}_{b,c} (torus44_strictly_chiral, torus44_acoptic_iff, torus44_polygon_iff), and concrete witnesses {4,4}_{3,1} (acoptic) and {4,4}_{2,1} (non-acoptic, proving independence of the even-odd coset condition).",
+  "proof_file": "artifacts/sntnthb-problems-7-8-acoptic-petrie/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-problems-7-8-acoptic-petrie/verify_all.py",
+  "references": [
+    "https://amc-journal.eu/index.php/amc/article/view/254",
+    "https://github.com/sntntHb/chiral-polytope-acoptic-petrie-p7-8-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Pellicer Problem 7 acoptic Petrie scheme chiral",
+      "Pellicer Problem 8 Petrie path polygon chiral",
+      "chiral polytope acoptic Petrie scheme conditions"
+    ],
+    "claim_delta": "First exact necessary-and-sufficient algebraic characterization and Lean 4 formalization of Problems 7 and 8 of Pellicer (2012) across all even and odd ranks d >= 3, with rank-3 left-right symmetry and complete {4,4}_{b,c} classification in 2,395 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problems 7 and 8 of Pellicer (2012): proves exact iff group-theoretic criteria for acoptic Petrie schemes and polygonal Petrie paths of chiral d-polytopes in all even and odd ranks d >= 3, plus complete classification of chiral {4,4}_{b,c}.",
+    "why_it_matters": "Provides exact stabilizer-intersection tests distinguishing even and odd ranks, proves rank-3 left-right symmetry, and shows via {4,4}_{2,1} that the odd-rank even-odd coset disjointness condition is genuinely independent.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves even-rank and odd-rank iff characterizations for Problems 7 and 8, rank-3 left-right symmetry, strict chirality and exact gcd(b-c,b+c)>1 classification of {4,4}_{b,c}, and sharpness witnesses from Init in 2,395 lines of Lean 4.",
+    "if_scaled": "If extended to k-orbit polytopes and generalized Petrie-type zigzags, this stabilizer-intersection and coset-disjointness framework could classify acoptic duals across broader abstract polytope families.",
+    "limits": "Resolves Problems 7 and 8 of Pellicer (2012) for all chiral d-polytopes (d >= 3); other problems in the survey (such as 6, 9, 10, 13, 21, 24-26, 33, 34) are addressed separately."
+  }
+}
