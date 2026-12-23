@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21789",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of the open question in Section 4.3 of M. Vanicat, E. Bertin, V. Lecomte, and E. Ragoucy (2021), 'Mapping current and activity fluctuations in exclusion processes: consequences and open questions' (arXiv:2011.02202, SciPost Phys. 10, 028), together with the complete global MFT phase diagram and correction of the Section 4.3 inequality inversion / SSEP claim. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 2,160 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). First, without assuming additivity, an exact pointwise excess identity proves particle-hole symmetry is NOT broken for all lambda > 0 (covering the entire mapping-inaccessible range lambda > nu_1^2 / 2, Form21789.mft_no_symmetry_breaking_open_regime). Second, under additivity, Cauchy-Schwarz and the Dirichlet Poincare inequality prove no symmetry breaking for all lambda >= -pi^2 / 2 (static_no_symmetry_breaking_ge_neg_half_cP). Third, a Rayleigh-quotient construction and concrete Boole-quadrature witness on Q prove symmetry breaking for lambda < -pi^2 / 2 for ALL nu_1 including SSEP nu_1 = 0 at lambda = -6 (symmetry_breaking_general_rayleigh, ssep_symmetry_breaking_at_neg6), refuting the claim of no symmetry breaking in open SSEP and diagnosing the inverted inequality (nu_2 + r)^2 < nu_2^2 - c_P.",
+  "proof_file": "artifacts/sntnthb-wasep-activity-symmetry-sec4-3/WasepActivitySymmetry.lean",
+  "artifact_file": "artifacts/sntnthb-wasep-activity-symmetry-sec4-3/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2011.02202",
+    "https://github.com/sntntHb/wasep-activity-symmetry-sec4-3-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Vanicat Bertin Lecomte Ragoucy particle-hole 2011.02202",
+      "WASEP activity particle-hole symmetry SSEP",
+      "arXiv:2011.02202 Section 4.3 symmetry breaking"
+    ],
+    "claim_delta": "First complete proof resolving the Section 4.3 lambda > nu_1^2/2 open question of Vanicat-Bertin-Lecomte-Ragoucy (2021, arXiv:2011.02202), proving the exact phase boundary lambda = -pi^2/2 for all nu_1, refuting the no-symmetry-breaking claim for SSEP, and diagnosing the Section 4.3 inequality inversion in 2,160 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Section 4.3 of Vanicat et al. (2021, arXiv:2011.02202): proves no symmetry breaking for lambda >= -pi^2/2 (incl. lambda > nu_1^2/2), proves symmetry breaking for lambda < -pi^2/2 for all nu_1 incl. SSEP, and fixes the Section 4.3 sign inversion.",
+    "why_it_matters": "Completes the global MFT particle-hole symmetry phase diagram of the activity-conditioned open WASEP across all (nu_1, lambda) in R^2 and corrects both the inverted instability inequality and the SSEP claim.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves pointwise MFT excess identity, Cauchy-Schwarz and Poincare stability, Rayleigh symmetry-breaking witnesses on Q, and exact mapping equivalence across 12 axiom-checked theorems in 2,160 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to asymmetric boundary reservoirs rho_a != rho_b or multi-species exclusion processes, this algebraic MFT excess-functional framework could certify dynamical phase-transition boundaries in broader driven diffusive systems.",
+    "limits": "Settles Section 4.3 for equal boundary densities rho_a = rho_b = 1/2 across all (nu_1, lambda) in R^2; unequal-boundary and finite-size microscopic corrections are outside scope."
+  }
+}
