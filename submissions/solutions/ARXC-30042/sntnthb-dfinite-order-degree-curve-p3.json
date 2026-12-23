@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXC-30042",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Problem 3 (Section 3, 'Order-Degree Curves') of Shaoshi Chen and Manuel Kauers, 'Some Open Problems related to Creative Telescoping' (arXiv:1609.03768), strictly disjoint from PR #2640 (Problem 12), PR #2111 (Problem 17), and our Problem 4 submission. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,772 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). For every characteristic-zero field K, every rank m >= 1, every bivariate D-finite system q D_x f = M_x f, q D_y f = M_y f with polynomial denominator q != 0 and degree parameters B_x = max(alpha_x, beta_x), B_y = max(alpha_y, beta_y), Gamma_x = max(alpha_x, gamma_x), Gamma_y = max(alpha_y - 1, gamma_y), and every order r >= m(Gamma_y + 1), we prove the existence of a nonzero telescoper P = sum_{i=0}^r c_i(x) D_x^i in K[x][D_x] of x-degree at most d(r) = floor((m(Gamma_y + 1) B_x r + m Gamma_x B_y r - m Gamma_x Gamma_y) / (r + 1 - m(Gamma_y + 1))) when B_y >= 1 (and floor(m B_x r / (r + 1 - m)) when B_y = 0) together with a polynomial certificate vector w in K[x,y]^m (DFiniteODC.dfinite_order_degree_curve). We also prove differential-module soundness q^r (P f_0) = q D_y(w^T f) - (r - 1)(D_y q)(w^T f) (telescoper_soundness), the exact hyperbolic asymptote decomposition (order_degree_curve_hyperbola), and monotonicity in r (order_degree_curve_antitone).",
+  "proof_file": "artifacts/sntnthb-dfinite-order-degree-curve-p3/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-dfinite-order-degree-curve-p3/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1609.03768",
+    "https://github.com/sntntHb/dfinite-order-degree-curve-p3-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "order-degree curve D-finite creative telescoping",
+      "arXiv:1609.03768 Problem 3 D-finite",
+      "Chen Kauers order-degree curve general D-finite"
+    ],
+    "claim_delta": "First explicit order-degree curve and Lean 4 formalization for creative telescoping of general bivariate D-finite functions of arbitrary rank m >= 1 over any characteristic-zero field, resolving Problem 3 of arXiv:1609.03768 in 3,772 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 3 of Chen & Kauers (arXiv:1609.03768): establishes an explicit hyperbolic order-degree curve d(r) for creative telescoping of general rank-m bivariate D-finite systems over any char-0 field, with differential-module soundness.",
+    "why_it_matters": "Generalizes hyperexponential (rank 1) order-degree curves to arbitrary-rank D-finite systems by eliminating certificate-kernel degeneracy via a polynomial Wronskian and injective coordinate projection.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves the full rank-m order-degree curve, zero-fraction polynomial Wronskian lemma, injective K[x]-projection, differential-module soundness, hyperbolic decomposition, and monotonicity from Init in 3,772 lines of Lean 4.",
+    "if_scaled": "If extended to q-difference and multivariate Ore-algebra systems, this Wronskian-projection counting framework could yield sharp order-degree curves for general holonomic creative telescoping.",
+    "limits": "Resolves Problem 3 of arXiv:1609.03768 for bivariate differential D-finite systems over characteristic-zero fields; discrete shift/q-shift analogues and other problems (#2640, #2111, Problem 4) are separate."
+  }
+}
