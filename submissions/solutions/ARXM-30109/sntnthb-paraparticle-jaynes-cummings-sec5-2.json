@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXM-30109",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Section 5.2 (pp. 15-16) from K. Kanakoglou (2012), 'Gradings, Braidings, Representations, Paraparticles: some open problems' (arXiv:1210.2348, Axioms 1(2):74-98), strictly disjoint from PR #3967 (which covers Section 3 gradings/braidings/R-matrices/bosonizations and Section 4 graded multinomials). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,690 lines, zero external imports, 14 headline theorems using zero axioms and 6 using strictly [propext, Classical.choice, Quot.sound]). Across all four mixed paraparticle algebras P_BF^(1,1), P_FB^(1,1), SCR^(1,1), and SAR^(1,1) over any commutative ring with 1/2 and order-p Fock-like representations V^(p) (all p >= 1), we prove: (1) hidden u(1|1) supersymmetry in P_BF^(1,1) and P_FB^(1,1) (pbf_Hinteract_sq, pfb_HinteractComm_sq); (2) interaction vanishing dichotomy H_dyn = H_free in SAR^(1,1) and H_dyn^comm = H_free in SCR^(1,1); (3) universal no-transition theorem for H_free on every weight space V_{m,n}; (4) exact 2D Jaynes-Cummings diagonalization and complete Fock-space doublet decomposition of V^(p) with p-independent Rabi frequency sqrt((omega_f - omega_b)^2 + 4*lambda^2*M); and (5) symbolic multi-level coupling witness (C+)^2 |2,0,alpha> = -2(p-2)|0,2,alpha> for H_dyn* at all p >= 3.",
+  "proof_file": "artifacts/sntnthb-paraparticle-jaynes-cummings-sec5-2/ParaparticleJC.lean",
+  "artifact_file": "artifacts/sntnthb-paraparticle-jaynes-cummings-sec5-2/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1210.2348",
+    "https://github.com/sntntHb/paraparticle-jaynes-cummings-sec5-2-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kanakoglou Jaynes-Cummings paraparticle 1210.2348",
+      "paraparticle Jaynes-Cummings P_BF P_FB H_dyn",
+      "arXiv:1210.2348 Section 5.2 Hamiltonian spectrum"
+    ],
+    "claim_delta": "First exact spectral decomposition, hidden u(1|1) supersymmetry proof, interaction vanishing dichotomy, and p >= 3 multi-level coupling witness resolving Section 5.2 of Kanakoglou (2012, arXiv:1210.2348) across all four mixed paraparticle algebras and all Fock orders p >= 1, in 1,690 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Section 5.2 of Kanakoglou (2012, arXiv:1210.2348): proves hidden u(1|1) SUSY, exact 2D Jaynes-Cummings diagonalization across V^(p) (all p >= 1), interaction vanishing in SAR/SCR, no-transition for H_free, and multi-level coupling for H_dyn* at p >= 3.",
+    "why_it_matters": "Determines which mixed paraparticle algebras support nontrivial Jaynes-Cummings radiation-matter transitions and gives the exact closed-form spectrum and Fock-space decomposition for every order p >= 1.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves u(1|1) SUSY identities, interaction vanishing, complete order-p Fock doublet decompositions, and symbolic p >= 3 multi-level coupling over arbitrary commutative rings with 1/2 in 1,690 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to multi-mode mixed paraparticle algebras P_BF^(m,n), this algebraic supersymmetry and Fock-sector decomposition framework could classify exact solvability in higher-rank parastatistical quantum optics models.",
+    "limits": "Settles Section 5.2 for single-mode mixed paraparticle algebras (1,1); Section 3 gradings/braidings/bosonizations and Section 4 graded multinomials are covered separately in PR #3967."
+  }
+}
