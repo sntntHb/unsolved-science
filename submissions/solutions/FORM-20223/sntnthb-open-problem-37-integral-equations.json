@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of Open Problem 37 ('Describe n-cyclic refined neutrosophic integral equations') from A. Alrida Basheer, Katy D. Ahmad, and Rozina Ali, 'On Some Open Problems About n-Cyclic Refined Neutrosophic Rings And Number Theory' (Journal of Neutrosophic and Fuzzy Systems, Vol. 3, No. 2, pp. 37-42, 2022, DOI: 10.54216/jnfs.030204), strictly disjoint from all other FORM-20223 submissions (including PRs #3749, #5014-#5047, Zenodo 25550976 on OP25/28/29, and our Open Problems 22, 27, and 36 submissions). Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 7,671 lines, 28 flagship theorems strictly on [propext, Classical.choice, Quot.sound], zero external imports). For every n >= 1 over F_n(I), we establish the Real Wedderburn-Fourier isomorphism (CyclicNeutrosophicIE.invWedderburn_wedderburn, wedderburn_invWedderburn), the sharp n >= 3 AH-isometry obstruction (no_real_ah_isometry_ge3), Riemann integration and FTC (hasRiemannIntegral_iff_wedderburn, ftc_riemann_of_unif_deriv), Fredholm second-kind decoupling, Banach contraction uniqueness, rank-1 resolvent, partial zero-divisor resonance, and the sharp n <= 2 vs n >= 3 skew-kernel invertibility dichotomy (fredholm2_iff_wedderburn, fredholm2_unique_contraction, fredholm2_rank1_resolvent, fredholm2_partial_resonance_ge1, fredholm2_no_skew_kernel_le2, fredholm2_skew_kernel_always_invertible_ge3), Volterra second-kind global uniqueness, resolvents, and n >= 3 periodic dichotomy (volterra2_unique_global, volterra2_const_kernel_resolvent, volterra2_no_periodic_le2, volterra2_exists_periodic_ge3), Volterra first-kind unit solvability vs zero-divisor ill-posedness (volterra1_unit_kernel_sol, volterra1_zd_illposed_ge1), the star-Volterra n >= 3 saddle dichotomy (star_volterra_le2, star_volterra_ge3_saddle), and nonlinear Fredholm/Volterra Hammerstein uniqueness (fredholm_hammerstein_unique, volterra_hammerstein_unique_global).",
+  "proof_file": "artifacts/sntnthb-open-problem-37-integral-equations/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-open-problem-37-integral-equations/verify_all.py",
+  "references": [
+    "https://doi.org/10.54216/jnfs.030204",
+    "https://github.com/sntntHb/neutrosophic-integral-equations-op37-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "n-cyclic refined neutrosophic integral equations",
+      "10.54216/jnfs.030204 Open Problem 37 integral",
+      "Alrida Basheer Ahmad Ali Open Problem 37"
+    ],
+    "claim_delta": "First canonical Real Wedderburn-Fourier theory of n-cyclic refined neutrosophic integral equations (Fredholm, Volterra 1st/2nd kind, star-Volterra, and Hammerstein) for all n >= 1 (Open Problem 37 of JNFS 2022) in 7,671 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Problem 37 of Alrida Basheer, Ahmad, and Ali (JNFS 2022): gives a complete algebraic and analytic theory of Fredholm, Volterra, star-Volterra, and Hammerstein integral equations over F_n(I) for all n >= 1.",
+    "why_it_matters": "Proves sharp n <= 2 vs n >= 3 structural dichotomies in skew-kernel Fredholm invertibility, periodic Volterra solutions, zero-divisor ill-posedness, and involution-coupled saddle dynamics.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes the Real Wedderburn-Fourier isomorphism, Riemann integration, FTC, Fredholm/Volterra/Hammerstein uniqueness, resolvents, partial resonance, and sharp n >= 3 dichotomies in 7,671 lines of Lean 4.",
+    "if_scaled": "Extending this Wedderburn-Fourier operator decoupling to singular and integro-differential equations over F_n(I) could classify general integral operators on commutative neutrosophic algebras.",
+    "limits": "Resolves Open Problem 37 of JNFS 2022 for all n >= 1 over complete ordered real fields; other open problems in the paper (such as OP14, OP22, OP27, OP31, OP36) are addressed separately."
+  }
+}
