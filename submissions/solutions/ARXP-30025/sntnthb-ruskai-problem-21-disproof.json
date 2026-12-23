@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "ARXP-30025",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked disproof of Problem 21 (Section 5.6) from Mary Beth Ruskai (2007), 'Some Open Problems in Quantum Information Theory' (arXiv:0708.1902), strictly disjoint from existing PRs #2169, #3010, and #3902. Problem 21 asks whether all counter-examples to multiplicativity of maximal output p-norms have non-negative completely bounded (CB) entropy and/or zero coherent information. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,337 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Master theorem RuskaiProblem21.ruskai_problem_21_disproved constructs the explicit 6-dimensional unital CPTP channel Phi = W_3 tensor I_2 : M_6(C) -> M_6(C) and proves: (1) for every 6x6 density matrix rho, Tr(Phi(rho)^5) <= 1/16, achieved with equality by rho_0 = |0><0| so nu_5(Phi)^5 = 1/16; (2) on the pure entangled state rho_ent in M_36(C), Tr(((Phi tensor Phi)(rho_ent))^5) = 43/10368 > 1/256 = (nu_5(Phi)^5)^2, strictly violating multiplicativity at p = 5; and (3) on the maximally entangled state rho_Bell in M_36(C), the Choi state Q = (I_6 tensor Phi)(rho_Bell) satisfies Q^dag = Q, Tr(Q) = 1, Q^2 = (1/3) Q while Phi(I_6/6) = I_6/6, giving S_CB(Phi) <= log 3 - log 6 = -log 2 < 0 and I_c(Phi) >= log 6 - log 3 = +log 2 > 0.",
+  "proof_file": "artifacts/sntnthb-ruskai-problem-21-disproof/RuskaiProblem21.lean",
+  "artifact_file": "artifacts/sntnthb-ruskai-problem-21-disproof/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/0708.1902",
+    "https://github.com/sntntHb/ruskai-cb-entropy-multiplicativity-p21-disproof-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Ruskai Problem 21 CB entropy coherent information",
+      "arXiv:0708.1902 Problem 21 multiplicativity",
+      "CB entropy multiplicativity counterexample"
+    ],
+    "claim_delta": "First explicit and machine-checked disproof of Ruskai (2007, arXiv:0708.1902) Problem 21 via Phi = W_3 tensor I_2, simultaneously exhibiting strict p=5 multiplicativity violation (43/10368 > 1/256), S_CB(Phi) <= -log 2 < 0, and I_c(Phi) >= +log 2 > 0, in 3,337 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Disproves Problem 21 of Ruskai (2007, arXiv:0708.1902): constructs the explicit 6D unital CPTP channel Phi = W_3 tensor I_2 violating p=5 multiplicativity while having S_CB(Phi) <= -log 2 < 0 and I_c(Phi) >= +log 2 > 0.",
+    "why_it_matters": "Rules out non-negative CB entropy and vanishing coherent information as structural obstructions to maximal output p-norm multiplicativity violations.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs complex matrix algebra, PSD/Schur bounds, CPTP/unitality proofs, exact p=5 single- and two-copy norm bounds, and Choi-state entropy bounds from Init alone in 3,337 lines of Lean 4.",
+    "if_scaled": "If applied to tensor products of Werner-Holevo and identity or degradable channels across other norms p > 1, this constructive Lean 4 matrix-channel framework could certify further capacity-vs-multiplicativity separations.",
+    "limits": "Disproves Problem 21 for p = 5 multiplicativity; other open problems in arXiv:0708.1902 (including PRs #2169, #3010, #3902) are outside scope."
+  }
+}
