@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-20725",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked affirmative resolution of Problem 3 (Section 3, p. 12) from J. M. Kim and B. Zheng (2020), 'History, Developments and Open Problems on Approximation Properties', Mathematics 8(7), 1117 (DOI 10.3390/math8071117). Problem 3 asks: for 1 < q < infty and a Banach space X, if X* has the (sum l_q)_{c_0}-AP, does X have the q-AP? Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 8,434 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports), constructing Cauchy reals, Young/Holder/Minkowski inequalities, Zorn's lemma, Hahn-Banach separation and extension, Banach duals, E-AP, q-AP, and Cantor-paired c_0-direct sums. For ANY countable family (F_k) of Banach spaces with normalized 1-unconditional bases, we prove: (1) sub-basis monotonicity ((sum F_k)_{c_0}-AP implies c_0-AP, hasEAP_c0_of_c0_sum_family); (2) Grothendieck duality for c_0-AP via Hahn-Banach and Abel square-root rescaling (hasEAP_c0_of_dual); and (3) every q-compact set is totally bounded and hence c_0-compact (has_qAP_of_hasEAP_c0), yielding Form20725.problem3_resolution, problem3_implies_c0AP, and problem3_resolution_general.",
+  "proof_file": "artifacts/sntnthb-kim-zheng-problem-3-ap/KimZhengProblem3AP.lean",
+  "artifact_file": "artifacts/sntnthb-kim-zheng-problem-3-ap/verify_all.py",
+  "references": [
+    "https://doi.org/10.3390/math8071117",
+    "https://github.com/sntntHb/kim-zheng-c0-sum-lq-ap-problem3-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Kim Zheng Approximation Properties Problem 3",
+      "c_0-sum l_q approximation property dual q-AP",
+      "E-approximation property c_0-AP Grothendieck duality"
+    ],
+    "claim_delta": "First proof and Lean 4 formalization of Problem 3 of Kim & Zheng (2020, Mathematics 8(7):1117), proving (sum F_k)_{c_0}-AP on X* implies c_0-AP and q-AP on X for all 1 < q < infty and any family (F_k) with normalized 1-unconditional bases, in 8,434 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Problem 3 of Kim & Zheng (2020, DOI 10.3390/math8071117) affirmatively: proves that if X* has the (sum F_k)_{c_0}-AP (in particular (sum l_q)_{c_0}-AP), then X has the c_0-AP and hence the q-AP for every 1 < q < infty.",
+    "why_it_matters": "Settles the E-AP duality question for c_0-direct sums of l_q spaces via a general sub-basis monotonicity and Grothendieck duality mechanism for c_0-AP.",
+    "honest_size": "wall",
+    "honest_size_reason": "Constructs R, Holder/Minkowski, Zorn's lemma, Hahn-Banach separation/extension, E-AP, q-AP, Abel rescaling, and Grothendieck compactness from Init alone in 8,434 lines of Lean 4.",
+    "if_scaled": "If applied to other Schauder-basis E-approximation properties, this constructive Hahn-Banach and sub-basis monotonicity framework could classify further dual-to-predual AP transfer theorems.",
+    "limits": "Settles Problem 3 (and its general c_0-sum family extension); other open problems in Kim & Zheng (2020) are outside scope."
+  }
+}
