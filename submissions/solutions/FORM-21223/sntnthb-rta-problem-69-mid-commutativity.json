@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21223",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked resolution of the unification type of mid-commutativity M = { (x + y) + (u + v) = (x + u) + (y + v) } and a sharp syntactic-type lower bound for RTA Open Problem #69 (Kirchner and Zhang, June 1993) in the RTA List of Open Problems (FORM-21223), strictly disjoint from our RTA #9 Part 1, #29, #49, and #57 (PR #5042) submissions. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 1,516 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). Over any type C of constants (including elementary unification C = Empty and arbitrary constants), we prove that every finite M-unification problem has a minimal complete set of M-unifiers via well-foundedness of the strict instantiation preorder using a lexicographic term-size/variable-multiplicity measure (MidComm.midComm_exists_minCompleteSet), while the single elementary equation x0 + x1 =?_M x2 + x3 has an infinite family of pairwise incomparable minimal M-unifiers built from rigid right-comb terms (MidComm.midComm_no_finite_completeSet), completely establishing that the unification type of mid-commutativity is infinitary omega (MidComm.midComm_unification_type_infinitary). Using the same rigid right-comb family, we further prove that M is not 1-syntactic (syntactic type >= 2 for every finite sound presentation E' of =_M; MidComm.midComm_not_one_syntactic).",
+  "proof_file": "artifacts/sntnthb-rta-problem-69-mid-commutativity/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-rta-problem-69-mid-commutativity/verify_all.py",
+  "references": [
+    "https://rtaloop.cs.tau.ac.il/problems/69.html",
+    "https://github.com/sntntHb/rta-open-problem-69-mid-commutativity-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "mid-commutativity unification type infinitary RTA 69",
+      "medial entropic bisymmetry unification type",
+      "RTA Open Problem 69 Kirchner Zhang syntactic"
+    ],
+    "claim_delta": "First proof and Lean 4 formalization determining the unification type of mid-commutativity M as infinitary (omega) over arbitrary constants and proving M is not 1-syntactic, resolving the unification-type question of RTA Open Problem #69 in 1,516 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves the unification type of mid-commutativity M = { (x+y)+(u+v) = (x+u)+(y+v) } in RTA Open Problem #69 as infinitary (omega) for both elementary and with-constants unification, and proves M is not 1-syntactic.",
+    "why_it_matters": "Settles the unification-type classification of the medial/mid-commutativity equational theory posed by Kirchner and Zhang (1993) and rules out 1-syntactic finite presentations.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes full term algebra, M-equivalence, well-founded instantiation preorder, infinite rigid right-comb minimal unifier family, infinitary unification type, and non-1-syntacticity in 1,516 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-arity interchange laws and distributivity axioms, this rigid right-comb obstruction method could classify unification types and syntactic-type lower bounds for related non-associative equational theories.",
+    "limits": "Completely resolves the unification type of mid-commutativity (infinitary omega) and proves syntactic type >= 2; decidability of M-unification, exact finite vs. infinite syntactic type n >= 2, and syntactic types of distributivity and three-way commutativity remain open."
+  }
+}
