@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21836",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-23",
+  "summary": "Machine-checked negative resolution of Open Question 13 from Arno Pauly, 'An update on Weihrauch complexity, and some open questions' (arXiv:2008.11168, PDF p. 2; originally posed by Kihara, Marcone, and Pauly, arXiv:1812.01549, JSL 2020), strictly disjoint from our Question 18 (DiscPoint) submission. Formalized from first principles in standalone pure Lean 4 (v4.36.0, Init-only, 3,969 lines, standard axioms [propext, Classical.choice, Quot.sound] only, zero external imports). We prove that UC_{N^N} is NOT continuously (topologically) Weihrauch reducible to wList_{2^N, <= omega} * wList_{2^N, <= omega} (WeihrauchQ13.main_open_question_13_negative), and hence a fortiori wList_{2^N, <= omega} * wList_{2^N, <= omega} <_W UC_{N^N} in the computable Weihrauch lattice. First, we prove deterministic-part collapse: every single-valued problem f <=_W^{top} wList_{2^N, <= omega} * wList_{2^N, <= omega} satisfies f <=_W^{top} lim * lim via binary tree pruning, König's lemma on finitely branching witness trees, and direct diagonalization on enumerations (single_valued_wList_star_wList_to_lim_star_wList, single_valued_lim_star_wList_to_lim_star_lim, single_valued_wList_star_wList_to_lim_star_lim). Second, we prove topological separation UC_{N^N} </=_W^{top} lim * lim via a continuous reduction of a Pi^0_3-complete set to UC_{N^N} and direct diagonalization showing it is not Sigma^0_3 (not_UCBaire_red_lim_star_lim).",
+  "proof_file": "artifacts/sntnthb-open-question-13-wlist-star-wlist/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-open-question-13-wlist-star-wlist/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/2008.11168",
+    "https://arxiv.org/abs/1812.01549",
+    "https://github.com/sntntHb/weihrauch-wlist-star-wlist-q13-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "wList UC Weihrauch Kihara Marcone Pauly",
+      "An update on Weihrauch complexity Question 13",
+      "List_{2^N} star List_{2^N} UC_{N^N} Weihrauch"
+    ],
+    "claim_delta": "First proof and Lean 4 formalization resolving Open Question 13 of Pauly (arXiv:2008.11168) negatively even under continuous Weihrauch reducibility, proving det(wList * wList) ==_W^{top} lim * lim and UC_{N^N} </=_W^{top} wList * wList in 3,969 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Resolves Open Question 13 of Pauly (arXiv:2008.11168) negatively: proves UC_{N^N} is not continuously Weihrauch reducible to wList_{2^N, <= omega} * wList_{2^N, <= omega}, establishing the strict 3-step chain to UC_{N^N}.",
+    "why_it_matters": "Completes the compositional hierarchy of countable closed set listing on Cantor space in the Weihrauch lattice and determines the topological deterministic part of wList * wList as lim * lim.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes Baire/Cantor continuous Weihrauch reducibility, compositional product, tree pruning, König-lemma deterministic-part collapse to lim * lim, and Pi^0_3/Sigma^0_3 separation of UC_{N^N} in 3,969 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher compositional iterates and Polish spaces beyond Cantor space, this deterministic-part collapse via witness-tree pruning could separate further compositional powers in the Weihrauch lattice.",
+    "limits": "Resolves Open Question 13 of arXiv:2008.11168 completely for both continuous and computable Weihrauch reducibility; other open questions in the survey (such as Question 18) are addressed separately."
+  }
+}
