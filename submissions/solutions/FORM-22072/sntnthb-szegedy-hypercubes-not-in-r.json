@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-22072",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-24",
+  "summary": "Machine-checked Lean 4 (v4.36.0, Init-only, 3,899 lines, 5 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only) resolution of Balazs Szegedy's Section 8 hypercube conjecture from 'An information theoretic approach to Sidorenko's conjecture' (arXiv:1406.6738v3, Jan 2015, p. 11): 'We conjecture that in high enough dimension [hypercubes] are not in R and thus the class of thick graphs is bigger then R.' Under Szegedy's literal Definitions 4.1, 5.1, and 5.2 of reflection complexes, forest-gluing class C, its frame class R = {F(M) : M in C}, and thick graphs: (1) Hypercube non-membership for ALL n >= 4 (SzegedyHypercube.hypercube_not_in_R): any strict last forest-gluing step M2 = r_{L,X}(M1) with F(M2) ~ Q_n yields pairwise disjoint nonempty B, B', X* with N(B) subset X*, Q_n[X*] a forest, and a twin bijection sigma: B -> B' preserving edges to X*; since distinct vertices in Q_n share at most 2 common neighbors, every v in B has |N(v) cap B| >= n - 2, forcing every x in N(B) to have |N(x) cap N(B)| >= n - 2 >= 2, contradicting acyclicity of Q_n[X*] (sharpening the paper's incidental remark about dimensions 4 and 5); (2) Sharp threshold characterization (SzegedyHypercube.hypercube_in_R_iff): for all n >= 1, Q_n in R iff n <= 3, with explicit constructions of Q_1, Q_2, Q_3 in C; (3) Inclusion R subset Thick (SzegedyHypercube.inClassR_implies_thick, formalizing Szegedy Lemmas 5.1-5.2 & Theorem 5.2); (4) Thickness of all hypercubes (SzegedyHypercube.hypercube_is_thick via C_4-subdivision / K_2-prism closure) and strict separation R subsetneq Thick witnessed by Q_n for every n >= 4 (SzegedyHypercube.szegedy_conjecture_resolved). Verified by verify_all.py including exhaustive 65,536-subset verification on Q_4.",
+  "proof_file": "artifacts/sntnthb-szegedy-hypercubes-not-in-r/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-szegedy-hypercubes-not-in-r/verify_all.py",
+  "references": [
+    "https://arxiv.org/abs/1406.6738",
+    "https://github.com/sntntHb/szegedy-hypercubes-not-in-r-thick-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Szegedy hypercubes class R thick graphs Sidorenko",
+      "Szegedy 1406.6738 reflection complexes hypercube",
+      "forest gluing reflection complex hypercube Q_n"
+    ],
+    "claim_delta": "First proof of Szegedy's Section 8 conjecture (arXiv:1406.6738v3) that high-dimensional hypercubes Q_n are not in R and hence R is strictly contained in Thick, establishing the exact threshold Q_n in R iff n <= 3 and formalizing R subsetneq Thick in 3,899 lines of Init-only Lean 4."
+  },
+  "impact": {
+    "what": "Proves Q_n in R iff n <= 3, Q_n in Thick for all n >= 1, and R subsetneq Thick, resolving Szegedy's Section 8 conjecture on hypercubes and thick graphs in 3,899 lines of Init-only Lean 4.",
+    "why_it_matters": "Settles the structural separation between Szegedy's forest-gluing reflection-complex class R and the broader entropy-based class of thick graphs, and identifies the exact dimension threshold n = 4.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes b-hypergraphs, reflection complexes, forest-gluing class C/R, thick graphs, R subset Thick, Q_n in Thick, explicit Q_1-Q_3 witnesses, and Q_n not in R for all n >= 4 in 3,899 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to higher-dimensional grids and Cayley graphs of abelian 2-groups, this boundary-degree obstruction could classify which bipartite reflection graphs lie in R versus Thick.",
+    "limits": "Applies to Szegedy's literal Definition 5.2 of R = {F(M) : M in C} (strict forest-gluing reflection complexes without taking proper subgraphs); Sidorenko's conjecture for general bipartite graphs remains open."
+  }
+}
