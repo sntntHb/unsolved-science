@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "PHYS-20135",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-24",
+  "summary": "Machine-checked Lean 4 (v4.36.0, Init-only, 2,691 lines, 4 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only) resolution of Open Problem 7 (p. 7) from B. Aguirre-Hernandez et al., 'Open Problems Related to the Hurwitz Stability of Polynomials Segments' (Math. Probl. Eng. 2018, Art. 2075903, DOI 10.1155/2018/2075903; strictly disjoint from Open Problem 1 [Bialas 2005] and Open Problems 2 & 6 covered by PR #3190): 'Describe the cases when k_0 = k_min.' Proving from first principles the imaginary-axis bilinear identity Re(conj(p_0(iw))(p_0(iw) + k p_1(iw))) = sum_{j=0}^n (z_j + k e_j) (w^2)^{n-j} (master_imag_identity), boundary-crossing (boundary_crossing), and Hurwitz openness (hurwitz_open) for ALL degrees n >= 1: (1) Theorem 10 strict-degree case (deg(p_0) = n > deg(p_1), E_{(n,n-1)} c > 0): k_min <= k_0 and k_0 = k_min iff k_0 = -a_n / c_n (open_problem_7_strict_degree); (2) General semipositive case (E_{(n,n-1)} c >= 0, c_n >= 0): k_min <= k_0 and k_0 = k_min iff c_n > 0 and k_0 = -a_n / c_n (open_problem_7_general_semipos); (3) Remark 14 equal-degree case (deg(p_0) = deg(p_1) = n, E_{(n,n)} c > 0): k_min <= k_0 and k_0 = k_min iff k_0 = -1/c_0 or k_0 = -a_n / c_n (open_problem_7_equal_degree). Verified by verify_all.py across 100 exact rational identity checks, Examples 11 & 12, and 1,091 random Hurwitz pairs (n = 2..5) with 0 exceptions.",
+  "proof_file": "artifacts/sntnthb-hurwitz-segment-op7/OpenProblem7.lean",
+  "artifact_file": "artifacts/sntnthb-hurwitz-segment-op7/verify_all.py",
+  "references": [
+    "https://doi.org/10.1155/2018/2075903",
+    "https://github.com/sntntHb/hurwitz-polynomial-segment-op7-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Aguirre-Hernandez Open Problem 7 Hurwitz k_0 k_min",
+      "Hurwitz stability polynomial segments k_0 equals k_min",
+      "Theorem 10 Remark 14 minimum left extreme Hurwitz"
+    ],
+    "claim_delta": "First exact necessary-and-sufficient characterization of k_0 = k_min across all degrees n >= 1 in the strict-degree (Theorem 10), general semipositive, and equal-degree (Remark 14) regimes, resolving Open Problem 7 of Aguirre-Hernandez et al. (2018) in 2,691 lines of Init-only Lean 4 (disjoint from PR #3190)."
+  },
+  "impact": {
+    "what": "Characterizes k_0 = k_min for Hurwitz polynomial rays p_0 + k p_1 across all degrees n >= 1: iff k_0 = -a_n / c_n (strict degree), iff c_n > 0 and k_0 = -a_n / c_n (semipositive), and iff k_0 = -1/c_0 or -a_n / c_n (equal degree).",
+    "why_it_matters": "Resolves Open Problem 7 of Aguirre-Hernandez et al. (2018), showing that the matrix bound k_0 is tight (equals k_min) if and only if instability occurs at a real boundary crossing (zero root or degree drop) rather than a nonzero imaginary crossing.",
+    "honest_size": "wall",
+    "honest_size_reason": "Proves IVT, Hurwitz openness, boundary crossing, the exact imaginary-axis bilinear identity, Theorem 10, and all three necessary-and-sufficient characterizations of k_0 = k_min in 2,691 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to multi-parameter polynomial polytopes and Schur-stable discrete-time segments, this imaginary-axis positivity and boundary-crossing framework could identify exactness conditions for matrix stability bounds.",
+    "limits": "Resolves Open Problem 7 completely for all degrees n >= 1 in the Theorem 10, semipositive, and Remark 14 settings; Open Problems 3-5 and 8-10 of Aguirre-Hernandez et al. (2018) are separate problems."
+  }
+}
