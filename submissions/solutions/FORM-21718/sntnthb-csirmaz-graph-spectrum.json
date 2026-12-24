@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "problem_id": "FORM-21718",
+  "contribution_type": "solution",
+  "github_handle": "sntntHb",
+  "models_or_engines": [
+    "gemini",
+    "lean4"
+  ],
+  "agent": "antigravity",
+  "date": "2026-12-24",
+  "summary": "Machine-checked Lean 4 (v4.36.0, Init-only, 2,630 lines, 8 audited main theorems, standard axioms [propext, Classical.choice, Quot.sound] only) resolution of Slide 23 Open Problems 1 & 2 and CECC'08 Abstract Conjecture (c) from Laszlo Csirmaz (2008), 'Secret sharing schemes: solved & unsolved problems' (CECC'08, Graz, OpenAlex W2296497478; strictly disjoint from Slide 25 / PR #2739). For every d >= 1 and k >= 2, let G_{d,k} = (Q_d x P_k)* be the finite graph on k*2^(d+1) vertices obtained by attaching a private degree-1 leaf to each vertex of Q_d x P_k. We prove the exact optimal worst-case information ratio R(G_{d,k}) = (d + 4)/2 - 1/k = (k*(d + 4) - 2)/(2*k) (CsirmazGraphSpectrum.inGraphSpectrum_G): (1) Lower bound via a unified gluing lemma for Shannon polymatroids in any linearly ordered abelian group (lower_bound_worst_case); (2) Upper bound via an explicit perfect XOR secret sharing scheme over Bool (F_2) with 2k-bit secret, k*(d+4) - 2 bit core shares, 2k-bit leaf shares, unique XOR reconstruction on every edge, and an explicit involutive bijection proving unconditional perfect secrecy on every independent set (scheme_share_length, scheme_reconstruction_unique, scheme_perfect_secrecy). Consequences: (a) Slide 23 Open Problem 1 (csirmaz_slide23_problem1): G_{1,3} (12 vertices) has exact ratio 13/6, not in {1} U {2 - 1/m} U {m/2}; (b) Slide 23 Open Problem 2 (csirmaz_slide23_problem2_half_integers): every half-integer n/2 >= 5/2 is a limit point via R(G_{n-4,k}) = n/2 - 1/k -> n/2; (c) CECC'08 Abstract Conjecture (c) (csirmaz_abstract_conjecture_c): every integer m >= 3 is a limit point via R(G_{2m-4,k}) = m - 1/k -> m (combining with trees 2 - 1/k -> 2 for m = 2). Verified by verify_all.py across 8 (d,k) pairs.",
+  "proof_file": "artifacts/sntnthb-csirmaz-graph-spectrum/Solution.lean",
+  "artifact_file": "artifacts/sntnthb-csirmaz-graph-spectrum/verify_all.py",
+  "references": [
+    "https://openalex.org/W2296497478",
+    "https://github.com/sntntHb/csirmaz-graph-secret-sharing-spectrum-lean4"
+  ],
+  "novelty": {
+    "class": "new_result",
+    "searched": [
+      "Csirmaz 2008 graph spectrum secret sharing limit point",
+      "Gyarmati Ligeti secret sharing information ratio spectrum",
+      "graph secret sharing worst case ratio 13/6 limit point"
+    ],
+    "claim_delta": "First exact graph secret sharing information ratios outside {1} U {2-1/m} U {m/2} (R(G_{1,3}) = 13/6) and first proof that every half-integer >= 5/2 (and every integer >= 3) is a limit point of the graph spectrum, resolving Csirmaz (2008) Slide 23 Open Problems 1-2 and Abstract Conjecture (c) in 2,630 lines of Init-only Lean 4 (disjoint from PR #2739)."
+  },
+  "impact": {
+    "what": "Proves R((Q_d x P_k)*) = (d + 4)/2 - 1/k exactly for all d >= 1, k >= 2, yielding the new spectrum value 13/6 and proving every half-integer >= 5/2 (and every integer >= 3) is a limit point of the graph secret sharing spectrum.",
+    "why_it_matters": "Resolves Slide 23 Open Problems 1 and 2 and Abstract Conjecture (c) of Csirmaz (2008) using pure F_2 XOR schemes and a unified Shannon-polymatroid gluing lemma.",
+    "honest_size": "wall",
+    "honest_size_reason": "Formalizes Shannon-polymatroid gluing lower bounds over arbitrary ordered abelian groups, explicit F_2 XOR schemes with involutive perfect secrecy, R(G_{1,3}) = 13/6, and half-integer/integer limit points in 2,630 lines of Init-only Lean 4.",
+    "if_scaled": "If extended to products of general core graphs with trees or higher-rank polymatroids, this leaf-augmented gluing construction could determine whether every rational >= 3/2 is a limit point of the graph spectrum.",
+    "limits": "Settles Slide 23 Open Problems 1 and 2 and Abstract Conjecture (c) for all half-integers >= 5/2 and all integers >= 3 (m = 2 holds via Csirmaz-Tardos trees, while 1 is isolated); whether the graph spectrum is dense in [2, infinity) remains open."
+  }
+}
